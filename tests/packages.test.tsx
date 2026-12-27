@@ -8,7 +8,7 @@ import palette from '../docs/brand/assets/palette.json'
 import documents from '../apps/docs/.content/pages.json'
 import catalog from '../docs/product/components/component-catalog.json'
 import design from '../packages/tokens/design.json'
-import base from '../docs/product/foundations/base.json'
+import base from '../docs/brand/primitives/base.json'
 
 test('context tokens resolve from shared defaults and agree with CSS and Tailwind', () => {
   const css = readFileSync('packages/tokens/tokens.css', 'utf8')
@@ -84,8 +84,10 @@ test('component guidance is indexed from its documentation', () => {
 })
 test('design.philosophy: the document index includes the Hero caption', () => {
   const intro = documents.find((entry) => entry.ruleIds.some((id) => id === 'design.philosophy'))
-  assert.equal(intro?.url, '/brand/guidelines/introduction/')
+  assert.equal(intro?.url, '/brand/primitives/introduction/')
   assert.match(intro.search, /Industrial precision, digital simplicity/)
+  for (const commitment of ['Layered systems', 'Engineering clarity', 'Restrained AI'])
+    assert.match(intro.search, new RegExp(commitment))
 })
 test('field associations, native options and alert urgency', () => {
   const html = renderToStaticMarkup(
@@ -164,6 +166,48 @@ test('registry and skill exports', () => {
   }
   for (const id of ['design', 'accessibility', 'dashboard', 'marketing', 'icons'])
     assert.ok(read(`websoft9-${id}.md`).includes(`name: websoft9-${id}\n`))
+})
+
+test('llms.txt indexes main docs, all patterns and components, and API definitions', () => {
+  const text = readFileSync('apps/docs/public/llms.txt', 'utf8')
+  const origin = 'https://design.websoft9.com'
+  assert.match(text, /^# Websoft9 Design System\n/)
+  for (const path of [
+    '/brand/',
+    '/marketing/',
+    '/product/',
+    '/resources/',
+    '/brand/primitives/introduction/',
+    '/brand/primitives/tokens/',
+    '/brand/assets/motion/',
+    '/product/patterns/',
+    '/product/components/',
+    '/resources/registry/',
+  ])
+    assert.ok(text.includes(`${origin}${path}`), path)
+  const patterns = JSON.parse(readFileSync('docs/product/patterns/pattern-catalog.json', 'utf8'))
+  for (const pattern of patterns.patterns) {
+    assert.ok(
+      text.includes(`[${pattern.en}](${origin}/product/patterns/${pattern.id}/)`),
+      pattern.id,
+    )
+  }
+  for (const component of catalog.available) {
+    const slug = component.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
+    assert.ok(text.includes(`[API](${origin}/r/${slug}.json)`), component.name)
+    assert.ok(text.includes(`\`${component.package}\``), component.name)
+  }
+  for (const file of [
+    'registry.json',
+    'component-catalog.json',
+    'pattern-catalog.json',
+    'object-catalog.json',
+    'design.json',
+    'tokens.css',
+    'theme.css',
+    'release-manifest.json',
+  ])
+    assert.ok(text.includes(`${origin}/${file}`), file)
 })
 
 test('governance.release: manifest versions and paths match the distributed assets', () => {

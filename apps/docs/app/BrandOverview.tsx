@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { Button } from '@websoft9/ui'
 import elements from '../.content/brand-elements.json'
 import cover from '../.content/social-cover.json'
+import { AssetDownload } from './AssetDownload'
+import { fileStem, svgDimensions } from './asset-utils'
 import './brand-overview.css'
 
 const compositions = [
@@ -36,7 +38,7 @@ export function BrandOverviewHero({ children }: { children: ReactNode }) {
       <div className="brand-overview-copy">
         {children}
         <Button asChild>
-          <a href="/brand/guidelines/introduction/">
+          <a href="/brand/primitives/introduction/">
             Read the brand introduction <ArrowRight aria-hidden="true" />
           </a>
         </Button>
@@ -49,31 +51,50 @@ export function BrandOverviewHero({ children }: { children: ReactNode }) {
 export function FoldedStackCompositions() {
   return (
     <div className="brand-compositions">
-      {compositions.map(({ id, title, description, asset }) => (
-        <figure key={id}>
-          <BrandStack compact={id === 'folded-stack-compact'} />
-          <figcaption>
-            <strong>{title}</strong>
-            <p>{description}</p>
-            <a href={`/elements/${asset.file}`} download>{`Download ${title.toLowerCase()} SVG`}</a>
-          </figcaption>
-        </figure>
-      ))}
+      {compositions.map(({ id, title, description, asset }) => {
+        const { width, height } = svgDimensions(asset.svg, 640, 460)
+        const label = title.toLowerCase()
+        return (
+          <figure key={id}>
+            <BrandStack compact={id === 'folded-stack-compact'} />
+            <figcaption>
+              <strong>{title}</strong>
+              <p>{description}</p>
+              <AssetDownload
+                href={`/elements/${asset.file}`}
+                fileName={fileStem(asset.file)}
+                width={width}
+                height={height}
+                name={label}
+              >
+                {`Download ${label}`}
+              </AssetDownload>
+            </figcaption>
+          </figure>
+        )
+      })}
     </div>
   )
 }
 
 export function SocialCoverExample() {
+  const { width, height } = svgDimensions(cover.svg, 1500, 500)
   return (
     <figure className="brand-social-cover">
       <div className="brand-social-art" dangerouslySetInnerHTML={{ __html: cover.svg }} />
       <figcaption>
         <span>1500 × 500 px · English</span>
-        <Button asChild variant="outline">
-          <a href={`/templates/${cover.file}`} download>
-            <Download aria-hidden="true" /> Download social cover SVG
-          </a>
-        </Button>
+        <AssetDownload
+          className="w9-btn"
+          triggerVariant="outline"
+          href={`/templates/${cover.file}`}
+          fileName={fileStem(cover.file)}
+          width={width}
+          height={height}
+          name="social cover"
+        >
+          <Download size={20} aria-hidden="true" /> Download social cover
+        </AssetDownload>
       </figcaption>
     </figure>
   )

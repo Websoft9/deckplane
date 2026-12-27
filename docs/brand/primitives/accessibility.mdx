@@ -1,0 +1,37 @@
+---
+id: accessibility
+title: Accessibility
+order: 105
+icon: Accessibility
+---
+
+Apply [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) to the website, product console and documentation. Review complete tasks with real content, including errors and changes of state.
+
+## Structure and names
+
+- Use landmarks, meaningful heading order and descriptive links. Give data tables headers that identify their rows and columns.
+- Use links for navigation and buttons for actions. Prefer native HTML controls. Give each control an accessible name that includes its visible label, or a descriptive name for an icon-only control. Pair selection with a visible indicator and an accessible state, such as `aria-selected` for tabs. Expose expanded and disabled states to assistive technology.
+- Give informative images a text alternative and decorative images empty alternative text. Caption spoken audio in prerecorded video. See [image guidance](/brand/assets/image/) and [motion guidance](/brand/assets/motion/).
+
+## Keyboard and focus
+
+- Make all actions usable by keyboard. Provide a non-dragging alternative for drag interactions. Give hover-only controls and information an equivalent way to reach them by keyboard and touch.
+- Follow a meaningful focus order and keep the focus indicator visible. Ensure sticky headers, banners and overlays do not hide the focused control. Provide a way to bypass repeated navigation.
+- When a modal opens, move focus into it. Support Escape and restore focus to the trigger on close, or to the next logical control if the trigger is gone. See [Dialog](/product/components/dialog/) for component behavior.
+
+## Readability and input
+
+- Follow the [Brand contrast rules](/brand/primitives/colors/#themes-and-contrast): at least 4.5:1 for normal text and 3:1 for large text and essential visual information in controls. Check both themes. Convey status and errors with text or another visible cue in addition to color.
+- Verify text at 200% zoom and reflow at 320 CSS px. Keep content and actions reachable without two-dimensional scrolling, except where a two-dimensional layout is essential, such as a data table.
+- Use pointer targets of at least 24 × 24 CSS px or meet a WCAG exception, such as sufficient spacing. Honor reduced-motion preferences and keep the final state and feedback available without animation.
+
+## Forms and feedback
+
+- Give fields persistent labels. Identify required fields, associate instructions and errors with their controls, and explain how to correct invalid input. Preserve entries when users can retry.
+- Make important status updates available to assistive technology without moving focus just to announce them. Explain unavailable actions nearby and keep that explanation readable.
+
+## Verification
+
+**Check:** Complete a representative task by keyboard and with a screen reader. Check focus, labels, errors and announcements. Repeat in both themes, at narrow widths and 200% zoom, with touch and reduced motion where relevant. Use automated checks to supplement manual review.
+
+For examples and design review techniques, see [Primer Accessibility](https://primer.style/accessibility/).

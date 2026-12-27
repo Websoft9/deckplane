@@ -280,6 +280,10 @@
   background: var(--w9-color-surface);
   color: var(--w9-color-primary);
 }
+.element-download svg {
+  width: var(--w9-size-icon-md);
+  height: var(--w9-size-icon-md);
+}
 .element-download:hover {
   background: var(--w9-color-wash);
   color: var(--w9-color-primary-hover);
@@ -363,7 +367,7 @@
   border-radius: var(--w9-radius-lg);
   background: linear-gradient(135deg, var(--w9-color-wash), var(--w9-color-surface));
 }
-.element-frame svg {
+.element-art svg {
   display: block;
   width: 100%;
   height: auto;

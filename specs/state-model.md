@@ -19,7 +19,7 @@ An application detail view may join facts from an instance, a server and the lat
 1. An attempt starts Pending, moves to In progress and ends Succeeded, Failed or Cancelled. A retry has a new identity. Keep the previous attempt and the last confirmed release visible. Only a separate activation observation changes the displayed active release.
 2. If the host disconnects, show Disconnected. Mark the previous runtime observation as stale with its timestamp or use Unknown if no measurement exists. Do not infer Stopped. If an axis is inapplicable (for example, runtime hidden by a SaaS provider), omit it.
 3. Unknown, unavailable and denied have different meanings. Map unmapped provider codes to Unknown. A permission failure can require hiding the entire record. A missing CPU reading has no meter; a measured zero has a zero-valued meter. Preserve numeric units and sample times.
-4. Announce progress politely and urgent failures once. Preserve keyboard focus, inputs and redacted evidence. Show the failed step and a permitted recovery action. Test `object.state`, `deployment.failed`, `interaction.feedback` and `resource.missing-reading`.
+4. Announce progress politely and urgent failures once. Preserve keyboard focus, inputs and redacted evidence. Show the failed step and a permitted recovery action. Test `object.state`, `deployment.failed` and `resource.missing-reading`.
 
 ## Compatibility
 

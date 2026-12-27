@@ -24,9 +24,9 @@ async function revealNavLink(page: Page, key: string) {
 test('design.philosophy and design.principles: keep the hero and principle examples', async ({
   page,
 }) => {
-  await page.goto('/brand/guidelines/introduction/')
+  await page.goto('/brand/primitives/introduction/')
   await expect(page.locator('.industrial-hero')).toContainText('Industrial minimalism')
-  await page.goto('/brand/guidelines/principles/')
+  await page.goto('/brand/primitives/principles/')
   await expect(page.locator('.doc').getByRole('heading', { level: 2 })).toHaveCount(10)
   await expect(page.locator('.principle-examples')).toHaveCount(10)
   await expect(page.locator('.principle-case[data-kind="good"]')).toHaveCount(10)
@@ -74,7 +74,7 @@ test('brand.identity keeps the approved definition and the two domains', async (
   const expected = 'Websoft9 is an AI-driven unified control panel for applications and infrastructure.'
   const { domains, headline } = positioning
   expect(Object.keys(domains).sort()).toEqual(['applications', 'infrastructure'])
-  await page.goto('/brand/guidelines/introduction/')
+  await page.goto('/brand/primitives/introduction/')
   await expect(page.locator('main')).toContainText(expected)
   for (const term of ['self-hosted', 'SaaS', 'AI applications', 'servers', 'containers', 'storage', 'networks', 'cloud resources'])
     await expect(page.locator('main')).toContainText(term)
@@ -95,14 +95,14 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
     'href',
     'https://github.com/Websoft9/rackit/edit/main/docs/brand/index.mdx',
   )
-  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
+  for (const name of ['Primitives', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
   }
-  await expect(page.locator('aside a[href="/brand/guidelines/"]')).toHaveCount(0)
-  await expect(page.locator('aside a[href="/brand/guidelines/introduction/"]')).toBeVisible()
+  await expect(page.locator('aside a[href="/brand/primitives/"]')).toHaveCount(0)
+  await expect(page.locator('aside a[href="/brand/primitives/introduction/"]')).toBeVisible()
   await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Overview', exact: true })).toHaveCount(0)
   await expect(page.locator('.topic-list')).toHaveCount(0)
@@ -112,7 +112,7 @@ test('brand.elements and brand.templates link to downloadable artwork', async ({
   const main = page.locator('main')
   await main.getByRole('link', { name: 'Elements', exact: true }).click()
   await expect(page).toHaveURL(/\/brand\/assets\/elements\/#folded-stack-compositions$/)
-  for (const name of ['Download full composition SVG', 'Download compact composition SVG']) {
+  for (const name of ['Download full composition', 'Download compact composition']) {
     const link = main.getByRole('link', { name })
     await expect(link).toHaveAttribute('download', '')
     const response = await page.request.get((await link.getAttribute('href'))!)
@@ -121,7 +121,7 @@ test('brand.elements and brand.templates link to downloadable artwork', async ({
   }
   await main.getByRole('link', { name: 'social cover', exact: true }).click()
   await expect(page).toHaveURL(/\/brand\/assets\/templates\/#social-cover$/)
-  const cover = main.getByRole('link', { name: 'Download social cover SVG' })
+  const cover = main.getByRole('link', { name: 'Download social cover' })
   await expect(cover).toHaveAttribute('download', '')
   const response = await page.request.get((await cover.getAttribute('href'))!)
   expect(response.ok()).toBe(true)
@@ -130,18 +130,61 @@ test('brand.elements and brand.templates link to downloadable artwork', async ({
   expect(svg).toContain('viewBox="0 0 508 128"')
   expect(svg).toContain('viewBox="0 0 640 460"')
 })
-test('Brand navigation, assets and interaction examples', async ({ page }) => {
-  await page.goto('/brand/guidelines/introduction/')
+test('asset downloads offer PNG dimensions or direct SVG download', async ({ page }) => {
+  await page.goto('/brand/assets/diagrams/')
+  const trigger = page.getByRole('link', { name: 'Download Control loop' })
+  await trigger.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('radio', { name: /PNG/ })).toBeChecked()
+  const width = dialog.getByLabel(/^Width/)
+  const height = dialog.getByLabel(/^Height/)
+  await expect(width).toHaveValue('360')
+  await expect(height).toHaveValue('220')
+  await width.fill('720')
+  await expect(height).toHaveValue('440')
+  await height.fill('110')
+  await expect(width).toHaveValue('180')
+  const pngPromise = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Download PNG' }).click()
+  expect((await pngPromise).suggestedFilename()).toBe('control-loop-flow.png')
+  await expect(dialog).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  const svgPromise = page.waitForEvent('download')
+  await page.getByRole('dialog').getByRole('radio', { name: /SVG/ }).click()
+  expect((await svgPromise).suggestedFilename()).toBe('control-loop-flow.svg')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+})
+test('illustration downloads use PNG dimensions or direct SVG download', async ({ page }) => {
+  await page.goto('/brand/assets/illustrations/')
+  const trigger = page.getByRole('button', { name: 'Download Application stack' })
+  await trigger.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByLabel(/^Width/)).toHaveValue('320')
+  await expect(dialog.getByLabel(/^Height/)).toHaveValue('220')
+  const pngPromise = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Download PNG' }).click()
+  expect((await pngPromise).suggestedFilename()).toBe('websoft9-illustration-app.png')
+  await expect(dialog).toHaveCount(0)
+  await trigger.click()
+  const svgPromise = page.waitForEvent('download')
+  await page.getByRole('dialog').getByRole('radio', { name: /SVG/ }).click()
+  expect((await svgPromise).suggestedFilename()).toBe('websoft9-illustration-app.svg')
+})
+test('Brand navigation and assets', async ({ page }) => {
+  await page.goto('/brand/primitives/introduction/')
   const group = page.getByRole('button', { name: 'Visual Assets', exact: true })
-  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
+  for (const name of ['Primitives', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
   }
-  await page.locator('aside a[href="/brand/guidelines/values/"]').click()
+  await page.locator('aside a[href="/brand/primitives/values/"]').click()
   await expect(page.locator('.doc > h1')).toHaveText('Design values')
-  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
+  for (const name of ['Primitives', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -151,7 +194,7 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await group.click()
   await expect(group).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toHaveCount(0)
-  await page.locator('aside a[href="/brand/guidelines/introduction/"]').click()
+  await page.locator('aside a[href="/brand/primitives/introduction/"]').click()
   await expect(page.locator('.doc > h1')).toHaveText('Brand introduction')
   await expect(group).toHaveAttribute('aria-expanded', 'false')
   await group.click()
@@ -177,10 +220,6 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
     'mark-white',
   ])
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
-  await (await revealNavLink(page, 'interaction')).click()
-  await expect(page.getByRole('button', { name: 'Deploy app' })).toBeDisabled()
-  await page.getByRole('tab', { name: 'Settings' }).press('ArrowRight')
-  await expect(page.getByRole('tab', { name: 'History' })).toHaveAttribute('aria-selected', 'true')
 })
 test('content.terms keeps app identity across views, themes and widths', async ({ page }) => {
   await page.goto('/product/templates/marketplace/')
@@ -208,7 +247,7 @@ test('content.terms keeps app identity across views, themes and widths', async (
 test('ui.context, layout.density and type.hierarchy isolate density and share action states', async ({
   page,
 }) => {
-  await page.goto('/product/foundations/layout/')
+  await page.goto('/brand/primitives/tokens/')
   const panels = page.locator('.context-comparison section')
   await expect(panels).toHaveCount(2)
   for (const width of [1440, 375, 320]) {
@@ -296,13 +335,13 @@ test.describe('documentation language', () => {
     await page.addInitScript(() => {
       localStorage.lang = 'zh'
     })
-    await page.goto('/product/foundations/internationalization/')
+    await page.goto('/brand/primitives/internationalization/')
     await expect(page.getByRole('heading', { name: 'Internationalization' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Language' })).toHaveCount(0)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.getByRole('navigation', { name: 'Documentation language' })).toHaveCount(0)
-    await page.goto('/product/foundations/typography/')
-    await expect(page.locator('main p').first()).toContainText('Websoft9 Cloud Apps')
+    await page.goto('/brand/primitives/typography/')
+    await expect(page.locator('main .type-sample').first()).toContainText('Websoft9 Cloud Apps')
   })
 })
 test('field.validation, form.choice and form.multiline keep user input', async ({ page }) => {
@@ -372,7 +411,7 @@ test('alert.priority, confirm.destructive and table.row-action preserve focus', 
   await expect(trigger).toBeFocused()
 })
 test('brand.values, brand.style and ui.context use the English guidance', async ({ page }) => {
-  await page.goto('/brand/guidelines/values/')
+  await page.goto('/brand/primitives/values/')
   for (const value of ['Clear', 'Accessible', 'Unified', 'Reliable'])
     await expect(page.getByRole('heading', { name: value })).toBeVisible()
   await page.goto('/brand/editorial/style/')
@@ -387,7 +426,7 @@ test('i18n.layout, brand.localization and product.localization', async ({ page }
   for (const width of [320, 375, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     for (const theme of ['light', 'dark']) {
-      await page.goto('/product/foundations/internationalization/')
+      await page.goto('/brand/primitives/internationalization/')
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
       await expect(page.locator('main button[lang]')).toHaveCount(6)
       await expect(page.locator('main [lang="ar"] bdi').first()).toHaveText('web-01')
@@ -499,6 +538,7 @@ test('all pages render and examples work', async ({ page }) => {
   await page.getByLabel('Message', { exact: true }).fill('CPU?')
   await page.getByLabel('Send', { exact: true }).click()
   await expect(page.getByRole('log')).toContainText('32%')
+  await expect(page.getByRole('log')).toContainText('Confirm before')
   expect(errors).toEqual([])
 })
 test('automated accessibility checks', async ({ page }) => {
@@ -507,6 +547,7 @@ test('automated accessibility checks', async ({ page }) => {
   for (const hash of new Set([
     'overview',
     'colors',
+    'accessibility',
     'button',
     'dialog',
     'dashboard',

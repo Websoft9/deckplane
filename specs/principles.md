@@ -2,7 +2,7 @@
 
 ## Industrial minimalism
 
-See [Rackit’s design philosophy](../docs/brand/guidelines/introduction.mdx) and [Design principles](../docs/brand/guidelines/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Rackit artwork and illustrates a concept, not a deployment topology.
+See [Rackit’s design philosophy](../docs/brand/primitives/introduction.mdx) and [Design principles](../docs/brand/primitives/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Rackit artwork and illustrates a concept, not a deployment topology. Industrial minimalism narrows to three commitments: layered systems (show application, runtime and infrastructure relationships), engineering clarity (flat surfaces, 1px rules, exact units, restrained shadows) and restrained AI (state and evidence first, proposals separate from actions, confirmation required).
 
 Apply `design.philosophy` and `design.principles` with `object.state` and `ui.context`. For the [AppOS update example](product-research/appos.md), verify:
 
@@ -27,7 +27,7 @@ Apply `design.philosophy` and `design.principles` with `object.state` and `ui.co
 | `product`       | Dashboard, Table, DeploymentStatus, ResourceUsage, Tabs    | Prioritize readings, status and actions. Confirm high-risk operations and preserve context on failure.                            |
 | `documentation` | Contents, headings, examples, code and next steps          | Link directly to sections and keep text selectable. On narrow screens, confine horizontal scrolling to code and table containers. |
 
-Choose the `data-w9` context first. Use [context spacing](foundations.md) for panels, rows and sections. Use `line` for component boundaries and `control` for interactive controls. Apply the `sm`, `md`, `lg` and `pill` radius tokens to compact elements, buttons, groups and badges respectively. Default transitions to 150ms and respect reduced-motion preferences.
+Choose the `data-w9` context first. Use [context spacing](foundations.md) for panels, rows and sections. Use `line` for component boundaries and `control` for interactive controls. Apply the `sm`, `md`, `lg` and `pill` radius tokens to compact elements, buttons, groups and badges respectively. Reserve `shadow-sm` for overlapping transient surfaces; do not use shadows for static structure. Default transitions to 150ms and respect reduced-motion preferences.
 
 ## Cloud interfaces
 

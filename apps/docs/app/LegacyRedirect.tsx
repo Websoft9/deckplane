@@ -3,7 +3,10 @@ import { useEffect } from 'react'
 
 export default function LegacyRedirect({ to }: { to: string }) {
   useEffect(() => {
-    location.replace(to + location.search + location.hash)
+    const target = new URL(to, location.origin)
+    target.search = location.search
+    if (location.hash) target.hash = location.hash
+    location.replace(target.href)
   }, [to])
   return (
     <main>

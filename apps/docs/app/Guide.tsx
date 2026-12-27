@@ -9,7 +9,7 @@ import {
 import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { documents } from '../.content'
 import type { MDXComponents } from 'mdx/types'
-import { Button, Table, Tabs } from '@websoft9/ui'
+import { Button, Table } from '@websoft9/ui'
 import design from '@websoft9/tokens/design.json'
 import uiPackage from '../../../packages/ui/package.json'
 import shared from '../.content/shared.json'
@@ -31,9 +31,11 @@ import { ElementGallery, PatternGallery, ElementComposition } from './Elements'
 import { DiagramGallery } from './Diagrams'
 import { EmailSignatureExample } from './TemplateExamples'
 import { BrandOverviewHero, FoldedStackCompositions, SocialCoverExample } from './BrandOverview'
+import { AssetDownload } from './AssetDownload'
+import { fileStem } from './asset-utils'
 
 const { terms } = shared
-const { context: modes, dark, light, duration, text } = design
+const { context: modes, dark, light, text, space } = design
 const palette = { light, dark }
 
 const app = { name: 'PostgreSQL', version: '17', status: 'Running' } as const
@@ -155,6 +157,17 @@ export function ContextComparison({ zh }: { zh: boolean }) {
   )
 }
 
+const logoDimensions: Record<string, { width: number; height: number }> = {
+  '/websoft9.svg': { width: 508, height: 128 },
+  '/mark.svg': { width: 118, height: 128 },
+  '/websoft9-stacked.svg': { width: 380, height: 270 },
+  '/websoft9-wordmark.svg': { width: 360, height: 66 },
+  '/websoft9-black.svg': { width: 508, height: 128 },
+  '/websoft9-white.svg': { width: 508, height: 128 },
+  '/mark-black.svg': { width: 118, height: 128 },
+  '/mark-white.svg': { width: 118, height: 128 },
+}
+
 function guideBlocks(page: string, zh: boolean) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   const instant = '2026-05-14T08:30:00Z'
@@ -192,15 +205,17 @@ function guideBlocks(page: string, zh: boolean) {
     ),
     LogoGallery: () => {
       const download = (href: string, en: string, zhLabel: string) => (
-        <a
+        <AssetDownload
           className="logo-download"
-          download
           href={href}
-          aria-label={t(`Download ${en}`, `下载${zhLabel}`)}
+          fileName={fileStem(href.slice(1))}
+          {...logoDimensions[href]}
+          name={en}
+          ariaLabel={t(`Download ${en}`, `下载${zhLabel}`)}
           title={t('Download logo', '下载标志')}
         >
-          <Download size={18} aria-hidden="true" />
-        </a>
+          <Download size={20} aria-hidden="true" />
+        </AssetDownload>
       )
       const tile = (
         key: string,
@@ -439,32 +454,35 @@ function guideBlocks(page: string, zh: boolean) {
         </div>
       </>
     ),
-    Interaction: () => (
+    Spacing: () => (
       <>
-        <div className="demo">
-          <Tabs
-            key={zh ? 'zh' : 'en'}
-            label={t('Deployment', '部署')}
-            items={{
-              [t('Settings', '设置')]: (
-                <>
-                  <Button disabled>{t('Deploy app', '部署应用')}</Button>
-                  <p>{t('Select a server to enable deployment.', '选择服务器后即可部署。')}</p>
-                </>
-              ),
-              [t('History', '历史')]: t('No deployments yet.', '暂无部署记录。'),
-            }}
-          />
-          <Button asChild variant="outline">
-            <a href="/product/components/button/">{t('Explore button states', '查看按钮状态')}</a>
-          </Button>
-          <p>
-            {t(
-              'Hover or focus the link. Keyboard focus has a visible outline. Hover feedback takes ',
-              '悬停或聚焦链接。键盘焦点有清晰轮廓。悬停反馈时长为 ',
-            )}
-            {duration.fast.$value.value} ms{t(' with motion enabled.', '（已开启动效时）。')}
+        {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
+          <p key={k}>
+            --w9-space-{k} · {space[k].$value.value}px{' '}
+            <span
+              style={{
+                display: 'inline-block',
+                width: `var(--w9-space-${k})`,
+                height: 12,
+                background: 'var(--w9-color-primary)',
+              }}
+            />
           </p>
+        ))}
+      </>
+    ),
+    Radius: () => (
+      <>
+        <div className="w9-grid">
+          {['sm', 'md', 'lg', 'pill'].map((k) => (
+            <div
+              key={k}
+              className="w9-panel"
+              style={{ borderRadius: `var(--w9-radius-${k})`, boxShadow: 'var(--w9-shadow-sm)' }}
+            >
+              --w9-radius-{k}
+            </div>
+          ))}
         </div>
       </>
     ),

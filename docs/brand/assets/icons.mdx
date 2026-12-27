@@ -7,7 +7,7 @@ ruleIds:
   - brand.icons
 ---
 
-Interface icons use third-party [Lucide](https://lucide.dev/icons/) through `lucide-react`; Rackit defines usage rules, not a general icon set. The gallery below shows Lucide icons. Websoft9-specific symbols use the [websoft9-icons](/websoft9-icons.md) skill; see [Icons](/product/foundations/icons/) for implementation code.
+Interface icons use third-party [Lucide](https://lucide.dev/icons/) through `lucide-react`; Rackit defines usage rules, not a general icon set. The gallery below shows Lucide icons. Websoft9-specific symbols use the [websoft9-icons](/websoft9-icons.md) skill.
 
 ## Icon set
 
@@ -52,7 +52,7 @@ Do not replace a clear Lucide match with a custom icon. Record the product need,
 
 - Mark decorative icons beside visible text `aria-hidden="true"`.
 - Give standalone icons and icon-only controls an accessible name with `aria-label`; expose selected, pressed or expanded state when applicable.
-- Keep interactive targets at least 24 × 24 CSS px with spacing, and keep focus visible. Follow the accessibility guidance.
+- Keep interactive targets at least 24 × 24 CSS px with spacing, and keep focus visible. Follow the [accessibility guidance](/brand/primitives/accessibility/).
 - Import named icons from `lucide-react` so unused symbols stay out of the bundle. Do not inline copied path data.
 - If a symbol truly needs a custom icon, record its source and usage beside the component, and keep the same grid and stroke rules.
 

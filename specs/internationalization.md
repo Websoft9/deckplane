@@ -1,15 +1,12 @@
 # Internationalization
 
-English defines the design contract and is the only documentation language. Consumers choose locales, own message catalogs and translate their interfaces. Browser locale, demo preferences and legacy `?translation=zh` links do not change the documentation language. Open `/product/foundations/internationalization/` for localized UI examples.
+English defines the design contract and is the only documentation language. Consumers choose locales, own message catalogs and translate their interfaces. Browser locale, demo preferences and legacy `?translation=zh` links do not change the documentation language. Open `/brand/primitives/internationalization/` for localized UI examples.
 
 Use the [published guides](../docs/product/content/localization.mdx) as the English source. For migration from earlier rule downloads, see the [changelog](../docs/resources/changelog.mdx).
 
 ## Shared foundations · `i18n.layout`
 
-- Respect explicit language choices. Resolve supported locale, base language and application fallback in that order. Mark fallback passages with their actual `lang`. Select region, time zone and currency independently.
-- Provide whole messages through labels, children and accessible name props. Include icon labels, validation, empty states and live announcements. Keep the visible label in the accessible name.
-- Use logical margins and padding. Set `dir` at the appropriate boundary, isolate mixed-direction names with `bdi`, and keep keyboard order consistent with reading order. Mirror navigation arrows; preserve logos, code and media controls.
-- Let labels wrap before hiding an action. Test German expansion, CJK font fallback and line breaks, and Arabic shaping. Review at 320, 375 and 1440 CSS pixels, both themes and 200% zoom. Check keyboard access and spoken labels with native readers.
+Use the [Brand internationalization rules](../docs/brand/primitives/internationalization.mdx). Verify at 320, 375 and 1440 CSS px, in both themes and at 200% zoom, with keyboard access and spoken labels.
 
 ## Marketing UI · `brand.localization`
 

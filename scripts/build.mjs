@@ -4,7 +4,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { registryItems } from './registry.mjs'
 import palette from '../docs/brand/assets/palette.json' with { type: 'json' }
-import base from '../docs/product/foundations/base.json' with { type: 'json' }
+import base from '../docs/brand/primitives/base.json' with { type: 'json' }
 import { buildContent } from '../apps/docs/content.mjs'
 await buildContent()
 const write = (file, text) => writeFileSync(file, text + '\n')
@@ -92,6 +92,7 @@ rmSync(`${pub}/design-rules.json`, { force: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
 const catalogs = {}
+const catalogData = {}
 for (const [name, directory] of Object.entries({
   'component-catalog': 'components',
   'object-catalog': 'objects',
@@ -102,6 +103,7 @@ for (const [name, directory] of Object.entries({
   const data = JSON.parse(read(source))
   json(`${pub}/${file}`, data)
   catalogs[name] = { file, version: data.version }
+  catalogData[name] = data
 }
 const skills = ['design', 'accessibility', 'marketing', 'dashboard', 'icons'].map((skill) => {
   const file = `websoft9-${skill}.md`
@@ -247,6 +249,144 @@ json(`${pub}/registry.json`, {
   items,
 })
 
+const origin = 'https://design.websoft9.com'
+const docs = JSON.parse(read('apps/docs/.content/pages.json'))
+const docByKey = new Map(docs.map((page) => [page.key, page]))
+const docBySlug = new Map(docs.map((page) => [page.url.split('/').filter(Boolean).at(-1), page]))
+const docLink = (label, key) => {
+  const page = docByKey.get(key)
+  if (!page) throw Error(`Missing llms.txt document: ${key}`)
+  return `- [${label}](${origin}${page.url})`
+}
+const slugify = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
+const itemNames = new Set(items.map((item) => item.name))
+const mainDocs = [
+  ['Start here', [
+    ['Brand overview', '/brand/'],
+    ['Marketing UI', '/marketing/'],
+    ['Product UI', '/product/'],
+    ['Product UI or Marketing UI?', 'ui-contexts'],
+    ['Brand introduction', 'brand-introduction'],
+    ['Design values', 'brand-values'],
+    ['Design principles', 'design-principles'],
+    ['Design tokens', 'design-tokens'],
+    ['Accessibility', 'accessibility'],
+    ['Product UI installation', 'installation'],
+    ['Marketing UI installation', '/marketing/get-started/installation/'],
+    ['Resources', '/resources/'],
+  ]],
+  ['Brand', [
+    ['Brand voice', 'brand-voice'],
+    ['Writing style', 'brand-style'],
+    ['Glossary', 'brand-glossary'],
+    ['Colors', 'brand-colors'],
+    ['Typography', 'brand-typography'],
+    ['Internationalization', 'internationalization'],
+    ['Logo', 'brand'],
+    ['Elements', 'brand-elements'],
+    ['Illustrations', 'brand-illustrations'],
+    ['Diagrams', 'brand-diagrams'],
+    ['Icons', 'brand-icons'],
+    ['Motion', 'brand-motion'],
+    ['Templates', 'brand-templates'],
+    ['Image', 'brand-imagery'],
+  ]],
+  ['Marketing UI', [
+    ['Marketing UI introduction', 'marketing-introduction'],
+    ['From discovery to deployment', 'marketing-patterns'],
+    ['Brand localization', 'brand-localization'],
+    ['Foundations', '/marketing/foundations/'],
+    ['Colors', '/marketing/foundations/colors/'],
+    ['Typography', '/marketing/foundations/typography/'],
+    ['Layout and spacing', '/marketing/foundations/layout/'],
+    ['Motion', '/marketing/foundations/motion/'],
+    ['Elements', '/marketing/elements/'],
+    ['Components', '/marketing/components/'],
+    ['Sections', 'brand-blocks'],
+    ['Templates', '/marketing/templates/'],
+    ['Marketing page', 'marketing'],
+  ]],
+  ['Product UI', [
+    ['Product UI introduction', 'product-introduction'],
+    ['Foundations', '/product/foundations/'],
+    ['Colors', 'colors'],
+    ['Typography', 'typography'],
+    ['Layout and density', 'layout'],
+    ['Components', '/product/components/'],
+    ['Cloud components', '/product/cloud-components/'],
+    ['Data visualization', '/product/data-visualization/'],
+    ['Objects', '/product/objects/'],
+    ['Object catalog', 'object-catalog'],
+    ['Object representations', 'object-views'],
+    ['Relationships', 'object-relations'],
+    ['State dimensions', 'object-states'],
+    ['Component gaps', 'object-gaps'],
+    ['Business patterns', '/product/patterns/'],
+    ['Templates', '/product/templates/'],
+    ['Dashboard', 'dashboard'],
+    ['Marketplace', 'marketplace'],
+    ['Customer portal', 'customer-portal'],
+    ['AI chat', 'ai-chat'],
+    ['Documentation template', 'documentation'],
+    ['Content', '/product/content/'],
+    ['UI writing', 'ui-writing'],
+    ['Cloud terminology', 'terminology'],
+    ['Product localization', 'product-localization'],
+    ['Dates and prices', 'formats'],
+  ]],
+  ['Resources', [
+    ['Registry', 'registry'],
+    ['Agent skills', 'skills'],
+    ['Reference pages', 'reference-pages'],
+    ['Changelog', 'changelog'],
+    ['Storybook', `${origin}/storybook/`],
+  ]],
+]
+const patternLines = catalogData['pattern-catalog'].patterns.map(
+  (pattern) =>
+    `- [${pattern.en}](${origin}/product/patterns/${pattern.id}/) — Objects: ${pattern.objects.join(', ')}. Steps: ${pattern.steps.join(' → ')}. Controls: ${pattern.controls.join(', ')}. Recovery: ${pattern.recovery}`,
+)
+const componentLines = catalogData['component-catalog'].available.map((component) => {
+  const slug = slugify(component.name)
+  if (!itemNames.has(slug)) throw Error(`Missing registry item for llms.txt: ${component.name}`)
+  const page = docBySlug.get(slug)
+  const name = page ? `[${component.name}](${origin}${page.url})` : `**${component.name}**`
+  return `- ${name} ([API](${origin}/r/${slug}.json)) — ${component.use} Package: \`${component.package}\`.`
+})
+write(
+  `${pub}/llms.txt`,
+  [
+    '# Websoft9 Design System',
+    '',
+    '> Rackit is the shared design system for Websoft9 brand, marketing pages and product UIs.',
+    '> Use the linked documentation before generating UI or code. Guidance is English-only; examples use local sample data.',
+    '> Verify capabilities and package versions against the target release.',
+    '',
+    ...mainDocs.flatMap(([heading, links]) => [
+      `## ${heading}`,
+      ...links.map(([label, key]) =>
+        key.startsWith('http') ? `- [${label}](${key})` : docLink(label, key),
+      ),
+      '',
+    ]),
+    '## Patterns',
+    ...patternLines,
+    '',
+    '## Components',
+    ...componentLines,
+    '',
+    '## API definitions',
+    `- [Registry](${origin}/registry.json) — Installable UI, component and block source items. Component API links use ${origin}/r/<name>.json.`,
+    `- [Component catalog](${origin}/component-catalog.json) — Packages, ownership, providers and usage for all components.`,
+    `- [Pattern catalog](${origin}/pattern-catalog.json) — Objects, controls, steps and recovery rules for all patterns.`,
+    `- [Object catalog](${origin}/object-catalog.json) — Managed objects, state dimensions and relationships.`,
+    `- [Design tokens (DTCG JSON)](${origin}/design.json) — Shared tokens and context modes.`,
+    `- [CSS variables](${origin}/tokens.css) — Framework-independent custom properties.`,
+    `- [Theme CSS](${origin}/theme.css) — Shared component and layout styles.`,
+    `- [Release manifest](${origin}/release-manifest.json) — Package versions, source revision and published assets.`,
+  ].join('\n'),
+)
+
 const packages = {}
 for (const pkg of ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui']) {
   const { name, version } = JSON.parse(read(`packages/${pkg}/package.json`))
@@ -277,6 +417,7 @@ json(`${pub}/release-manifest.json`, {
     'theme.css',
     ...brandAssets,
     'registry.json',
+    'llms.txt',
     ...skills,
     ...iconFiles.map((file) => `icons/${file}`),
     ...elementFiles.map((file) => `elements/${file}`),

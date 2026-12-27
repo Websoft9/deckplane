@@ -483,7 +483,7 @@ export default function Docs({
                     ))}
                 </div>
                 <h1>{pageSource?.title}</h1>
-                <DocumentBody key={id} id={id} dark={dark} />
+                <DocumentBody key={id} id={id} />
                 {pageSource?.url === domain.url
                   ? domain.id !== 'brand' &&
                     domain.groups.map((g) => (

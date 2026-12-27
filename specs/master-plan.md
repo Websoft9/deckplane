@@ -1,8 +1,8 @@
 # Websoft9 design system plan
 
-Read [Rackit’s design philosophy](../docs/brand/guidelines/introduction.mdx). Apply `design.philosophy` and `design.principles` before styling a view.
+Read [Rackit’s design philosophy](../docs/brand/primitives/introduction.mdx). Apply `design.philosophy` and `design.principles` before styling a view.
 
-Start with the [approved Websoft9 positioning](../docs/brand/guidelines/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
+Start with the [approved Websoft9 positioning](../docs/brand/primitives/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 
 People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
 
@@ -38,7 +38,7 @@ Start at `/resources/ui-contexts/` to choose a UI. [Primer](https://primer.style
 | Density and expression | Spacious sections, one primary destination, editorial imagery                               | Compact readings, predictable landmarks, precise units and states                                                       |
 | Change policy          | Campaign composition may vary. Review claims, destinations, artwork rights and translation. | Keep control placement, keyboard paths and APIs stable. Test workflows and supply migration steps for breaking changes. |
 
-`/brand/` is the identity and writing toolkit for both. `/product/foundations/` supplies shared tokens, interaction conventions and accessibility. `documentation` remains the reading context. In the marketplace, use Marketing UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Use full paths for articles and reserve fragments for headings. Preserve legacy home hashes through browser redirects.
+Brand owns the [shared foundations](foundations.md). Marketing UI and Product UI document how to apply them in their respective tasks. `documentation` remains the reading context. In the marketplace, use Marketing UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Use full paths for articles and reserve fragments for headings. Preserve legacy home hashes through browser redirects.
 
 ## Reference pages
 

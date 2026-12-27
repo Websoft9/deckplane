@@ -1,0 +1,42 @@
+---
+id: design-tokens
+title: Design tokens
+order: 80
+icon: CodeXml
+ruleIds:
+  - layout.density
+---
+
+Design tokens give names to decisions shared across websites, consoles and documentation. Import `@websoft9/styles/theme.css` once, or download the [CSS variables](/tokens.css) and [design tool data](/design.json).
+
+In design tools that import DTCG tokens, use `@websoft9/tokens/design.json`. Map `light` and `dark` to modes of the same semantic variables, and import color scales, dimensions and fonts by group.
+
+In the repository, `docs/brand/primitives/base.json` defines shared defaults and context overrides. Add a shared default before overriding a token. `docs/brand/assets/palette.json` defines the blue scale and semantic colors. Run `pnpm prepare:site` to generate the token JSON, CSS variables and Tailwind mappings.
+
+## Choose by purpose
+
+Use `--w9-color-ink` for main text and `--w9-color-surface` for its background. Set `data-theme="light"` or `data-theme="dark"` on the document root. Check the pair in both [color themes](/brand/primitives/colors/#themes-and-contrast).
+
+## Choosing page density
+
+Set `data-w9` at the boundary where the task changes: `marketing` for discovery, `product` for readings and operations, and `documentation` for prose. Each boundary resolves its own type, spacing and control height from the shared tokens. The theme, focus ring and meaning of actions stay consistent.
+
+<ContextComparison />
+
+A portal inherits its DOM container’s context. Set the default context on the body, and apply the intended context to portaled content when it differs. Use `min-height` for controls so labels can wrap.
+
+The same `--w9-space-md` and `--w9-text-body` adapt to the task. In design tools, import `context.product`, `context.marketing` and `context.documentation` as density modes. In Tailwind v4, utilities such as `text-w9-title`, `leading-w9-body`, `min-h-w9-control` and `gap-w9-md` adapt to the nearest context.
+
+## Spacing
+
+Use `--w9-space-section` between sections and smaller spacing tokens within groups. Use `w9-grid` for equal columns and `w9-row` for wrapping actions. The grid stacks when two 200 px columns and their gap no longer fit. Keep reading and keyboard order aligned; contain horizontal scrolling within tables or code when it is needed.
+
+<Spacing />
+
+## Radius and shadows
+
+Use the shared `--w9-radius-*` tokens for corners. Define static structure with `line` and 1px borders. Reserve `--w9-shadow-sm` for overlapping, transient surfaces such as menus, popovers and dialogs; do not add shadows to static buttons, cards or panels. Distinguish layers with `surface`, `wash` and `accent` from the [color guide](/brand/primitives/colors/).
+
+<Radius />
+
+**Check:** At 320, 375 and 1440 CSS px and with text zoomed to 200%, verify that translated labels wrap, actions remain visible, and a context change preserves the theme and focus indicator.

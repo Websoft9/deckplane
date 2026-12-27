@@ -45,7 +45,7 @@ Only `title` is required. Use lowercase letters, digits and hyphens for path seg
 
 The first subfolder groups related topics. Put each page in the folder for its section and URL, and give every section an `index.mdx` whose `title` and `order` label the group. Set `render: false` on a folder `index.mdx` when it should supply only group metadata and no rendered Overview page, route or sidebar link. Use `group` only when a page must stay at another path, such as the permanent `/brand/assets/logo/` download page that belongs to Visual identity in the sidebar. Navigation order defaults to 1000. Optional `description` and `icon` fields provide page metadata and a sidebar icon. Preserve any `id` when moving a file: it connects rules, demos and legacy links independently of the URL. [Legacy paths](apps/docs/legacy.json) cover the old `/docs/` structure. Old home hashes such as `/#button` still open the canonical article in a browser.
 
-Use `.mdx` for trusted React examples. See [Colors](docs/product/foundations/colors.mdx) for token data and [Button](docs/product/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and write shared guidance in `docs/`. Put page metadata and reusable values in frontmatter; keep requirements and checks in the Markdown body. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
+Use `.mdx` for trusted React examples. See [Colors](docs/brand/primitives/colors.mdx) for token data and [Button](docs/product/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and write shared guidance in `docs/`. Put page metadata and reusable values in frontmatter; keep requirements and checks in the Markdown body. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
 
 ## Build and test
 
@@ -132,7 +132,7 @@ For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.
 
 - [Continuous governance](specs/governance.md) covers contribution review, compatibility, deprecation and consumer feedback. Use [Changelog](http://localhost:4173/resources/changelog/) and `release-manifest.json` in the site or installation kit to identify the build and match it to your package versions.
 - [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Guidance for people and agents](docs/resources/skills.mdx).
-- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `/product/foundations/internationalization/`, `/marketing/get-started/localization/`, `/product/content/localization/` and `/product/content/terminology/`.
+- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `/brand/primitives/internationalization/`, `/marketing/get-started/localization/`, `/product/content/localization/` and `/product/content/terminology/`.
 - [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)
 - [Agent instructions](AGENTS.md). Copy the four skill directories under `.agents/skills/` or reference a verified Git tag in the consuming project's manifest.
 - Code is licensed under [Apache-2.0](LICENSE). See the [brand guidelines](packages/brand/README.md) for trademark terms.

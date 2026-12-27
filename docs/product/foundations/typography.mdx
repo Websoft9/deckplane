@@ -3,18 +3,14 @@ id: typography
 title: "Typography"
 order: 10
 icon: Type
-ruleIds:
-  - type.hierarchy
 ---
 
-<TypeScale />
-
-Body line height: 1.6 for product and marketing, 1.72 for documentation.
-
-`font: var(--w9-text-body)/var(--w9-leading-body) var(--w9-font-sans);`
+Apply the [Brand type scale](/brand/primitives/typography/#hierarchy-and-scale) in the `product` context.
 
 ## Setting a reading hierarchy
 
-Use display for a short campaign headline, title for sections, body for instructions and sm for dense readings. Use regular weight for prose, semibold for actions and monospace for commands and logs.
+Lead with the resource name and its state. Use the title role for section headings and the body role for explanations and recovery steps.
 
-**Check:** Check heading order independently of size. Allow Chinese headings to wrap with normal letter spacing at 200% zoom.
+Use the small role for secondary readings and timestamps. Use tabular numerals for comparable values and the Brand monospace role for literal commands, logs and identifiers.
+
+**Check:** At 200% zoom, are the resource name, state and recovery action readable without relying on their size alone?

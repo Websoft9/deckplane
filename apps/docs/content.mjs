@@ -130,12 +130,17 @@ export async function buildContent() {
   }
   for (const [from, to] of Object.entries(redirects)) {
     if (urls.has(from)) throw Error(`Redirect source is a document: ${from}`)
-    if (!urls.has(to)) throw Error(`Missing redirect target for ${from}: ${to}`)
+    if (!entries.some((entry) => entry.url === to.split('#')[0]))
+      throw Error(`Missing redirect target for ${from}: ${to}`)
   }
   const legacyTargets = new Map([
     ['introduction', 'brand-introduction'],
     ['brand-culture', 'brand-values'],
     ['brand-visual', 'brand-colors'],
+    ['spacing', 'design-tokens'],
+    ['radius', 'design-tokens'],
+    ['icons', 'brand-icons'],
+    ['interaction', 'accessibility'],
   ])
   for (const key of Object.values(legacy).flat()) {
     const target = legacyTargets.get(key) ?? key

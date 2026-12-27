@@ -4,7 +4,7 @@ The published [Brand documentation](../docs/brand/index.mdx) is the source for b
 
 ## Product positioning
 
-See the [brand introduction](../docs/brand/guidelines/introduction.mdx) for the approved definition, campaign headline and management domains. See [brand values](../docs/brand/guidelines/values.mdx) for design values.
+See the [brand introduction](../docs/brand/primitives/introduction.mdx) for the approved definition, campaign headline, management domains and design direction: layered systems, engineering clarity and restrained AI. See [brand values](../docs/brand/primitives/values.mdx) for design values.
 
 ## Identity and voice
 
@@ -12,7 +12,7 @@ See [Brand voice](../docs/brand/editorial/voice.mdx) and [Writing style](../docs
 
 ## Visual assets
 
-Use the [logo download and guidance](../docs/brand/assets/logo.mdx), [visual elements guidance](../docs/brand/assets/elements.mdx), [diagram guidance](../docs/brand/assets/diagrams.mdx), [icon guidance](../docs/brand/assets/icons.mdx), [motion guidance](../docs/brand/assets/motion.mdx), [template guidance](../docs/brand/assets/templates.mdx), [illustration guidance](../docs/brand/assets/illustrations.mdx), [guidelines index](../docs/brand/guidelines/index.mdx) and [tokens reference](../docs/product/foundations/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
+Use the [logo download and guidance](../docs/brand/assets/logo.mdx), [visual elements guidance](../docs/brand/assets/elements.mdx), [diagram guidance](../docs/brand/assets/diagrams.mdx), [icon guidance](../docs/brand/assets/icons.mdx), [motion guidance](../docs/brand/assets/motion.mdx), [template guidance](../docs/brand/assets/templates.mdx), [illustration guidance](../docs/brand/assets/illustrations.mdx), [primitives index](../docs/brand/primitives/index.mdx) and [tokens reference](../docs/brand/primitives/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
 
 ## AppOS evidence and implications for future objects
 

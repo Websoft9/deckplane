@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from 'react'
 import { Download } from 'lucide-react'
+import { AssetDownload } from './AssetDownload'
 
 const c = {
   glass: '#f4faff',
@@ -856,7 +857,7 @@ const illustrations = [
   },
 ] as const
 
-function downloadSvg(name: string, title: string, svg: SVGSVGElement) {
+function serializeIllustration(title: string, svg: SVGSVGElement) {
   const clone = svg.cloneNode(true) as SVGSVGElement
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   clone.setAttribute('width', '320')
@@ -867,15 +868,7 @@ function downloadSvg(name: string, title: string, svg: SVGSVGElement) {
   titleElement.textContent = title
   clone.insertBefore(titleElement, clone.firstChild)
   const source = new XMLSerializer().serializeToString(clone)
-  const blob = new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${source}`], {
-    type: 'image/svg+xml',
-  })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `websoft9-illustration-${name}.svg`
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${source}`
 }
 
 function IllustrationCard({ id, title, note, Art }: (typeof illustrations)[number]) {
@@ -890,18 +883,22 @@ function IllustrationCard({ id, title, note, Art }: (typeof illustrations)[numbe
           <strong>{title}</strong>
           <span>{note}</span>
         </div>
-        <button
-          type="button"
+        <AssetDownload
           className="illustration-download"
-          aria-label={`Download ${title} as SVG`}
-          title="Download SVG"
-          onClick={() => {
+          fileName={`websoft9-illustration-${id}`}
+          width={320}
+          height={220}
+          name={title}
+          ariaLabel={`Download ${title}`}
+          title={`Download ${title}`}
+          svgSource={() => {
             const svg = frame.current?.querySelector('svg')
-            if (svg) downloadSvg(id, title, svg)
+            if (!svg) throw new Error('The illustration is unavailable.')
+            return serializeIllustration(title, svg)
           }}
         >
-          <Download size={18} aria-hidden="true" />
-        </button>
+          <Download size={20} aria-hidden="true" />
+        </AssetDownload>
       </figcaption>
     </figure>
   )

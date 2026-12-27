@@ -73,7 +73,7 @@ export const BrandLogos = () => (
 )
 export const BrandOverview = {
   args: { density: 'documentation' },
-  render: () => <Content id="/brand/" dark={false} />,
+  render: () => <Content id="/brand/" />,
 }
 export const BrandCompositions = {
   args: { density: 'documentation', page: 'brand-elements' },
@@ -120,7 +120,7 @@ export const DesignGuides = {
   args: { page: 'brand-introduction' },
   argTypes: { page: { control: 'select', options: pages.filter((entry) => entry.ruleIds.length).map((entry) => entry.key) } },
   render: ({ page }: { page: string }) => (
-    <Content id={page} dark={false} />
+    <Content id={page} />
   ),
 }
 export const AppAcrossViews = () => (

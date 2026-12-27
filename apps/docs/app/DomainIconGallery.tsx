@@ -1,5 +1,7 @@
 import { Download } from 'lucide-react'
 import domainIcons from '../.content/domain-icons.json'
+import { AssetDownload } from './AssetDownload'
+import { fileStem, svgDimensions } from './asset-utils'
 
 const order = [
   'unified-control-panel',
@@ -47,6 +49,7 @@ export function DomainIconGallery() {
         <tbody>
           {icons.map(({ id, file, svg }) => {
             const { label, note } = captions[id] ?? { label: id, note: '' }
+            const { width, height } = svgDimensions(svg, 24, 24)
             return (
               <tr key={id}>
                 <td>
@@ -61,15 +64,18 @@ export function DomainIconGallery() {
                 </td>
                 <td>{note}</td>
                 <td>
-                  <a
+                  <AssetDownload
                     className="domain-icon-download"
                     href={`/icons/${file}`}
-                    download
-                    aria-label={`Download ${label} SVG`}
-                    title="Download SVG"
+                    fileName={fileStem(file)}
+                    width={width}
+                    height={height}
+                    name={label}
+                    ariaLabel={`Download ${label}`}
+                    title={`Download ${label}`}
                   >
-                    <Download size={18} aria-hidden="true" />
-                  </a>
+                    <Download size={20} aria-hidden="true" />
+                  </AssetDownload>
                 </td>
               </tr>
             )

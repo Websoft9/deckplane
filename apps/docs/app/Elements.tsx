@@ -1,5 +1,7 @@
 import { Download } from 'lucide-react'
 import brandElements from '../.content/brand-elements.json'
+import { AssetDownload } from './AssetDownload'
+import { fileStem, svgDimensions } from './asset-utils'
 
 type Caption = { label: string; note: string }
 
@@ -79,6 +81,7 @@ function Gallery({ items, className = 'element-gallery' }: { items: typeof brand
     <div className={className}>
       {items.map(({ id, file, svg }) => {
         const { label, note } = captions[id] ?? { label: id, note: '' }
+        const { width, height } = svgDimensions(svg, 280, 160)
         return (
           <figure key={id} className="element-card">
             <div className="element-frame">
@@ -87,15 +90,18 @@ function Gallery({ items, className = 'element-gallery' }: { items: typeof brand
                 aria-hidden="true"
                 dangerouslySetInnerHTML={{ __html: svg }}
               />
-              <a
+              <AssetDownload
                 className="element-download"
                 href={`/elements/${file}`}
-                download
-                aria-label={`Download ${label} SVG`}
-                title="Download SVG"
+                fileName={fileStem(file)}
+                width={width}
+                height={height}
+                name={label}
+                ariaLabel={`Download ${label}`}
+                title={`Download ${label}`}
               >
-                <Download size={18} aria-hidden="true" />
-              </a>
+                <Download size={20} aria-hidden="true" />
+              </AssetDownload>
             </div>
             <figcaption>
               <div className="element-caption">

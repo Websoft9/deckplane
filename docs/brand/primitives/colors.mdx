@@ -5,7 +5,7 @@ order: 60
 icon: Palette
 ---
 
-The color system connects brand artwork with the interface. A blue scale carries the brand identity, while semantic color roles describe how color behaves in the website, console and documentation. Rackit exposes both through shared tokens, so a role keeps its meaning in [light and dark themes](/product/foundations/colors/).
+The color system connects brand artwork with the interface. A blue scale carries the brand identity, while semantic color roles describe how color behaves in the website, console and documentation. Rackit exposes both through shared tokens, so a role keeps its meaning in [light and dark themes](#themes-and-contrast).
 
 ## Websoft9 blue
 
@@ -29,7 +29,7 @@ Use the scale to build hierarchy in artwork: lighter steps for background layers
 
 ## Semantic color roles
 
-Use semantic tokens in product interfaces instead of choosing scale steps directly. The same roles switch values between themes while their names and meanings stay stable. The table lists each suffix; prefix it with `--w9-color-` (for example, `ink` is `--w9-color-ink`).
+Use semantic tokens in interfaces instead of choosing scale steps directly. The same roles switch values between themes while their names and meanings stay stable. The table lists each suffix; prefix it with `--w9-color-` (for example, `ink` is `--w9-color-ink`).
 
 | Role | Tokens | Pair with | Use for |
 | --- | --- | --- | --- |
@@ -51,11 +51,15 @@ color: var(--w9-color-on-primary);
 
 Keep `on-primary` paired with the primary fill and `on-danger` paired with the danger fill, including hover and active states. Use the focus ring in `primary` and keep it visible. Reserve `warning` and `danger` for messages that need attention; do not use them as decorative accents.
 
+### Layer surfaces
+
+Keep layered hierarchy readable without elevation. Use `surface` for the main reading layer, `wash` or `accent` for grouped and nested areas, and `line` for boundaries between layers. Reserve status colors for state and keep primary action color for the next action.
+
 <BrandPalette />
 
 ## Themes and contrast
 
-Set `data-theme="light"` or `data-theme="dark"` on the document root, including for portaled dialogs. Check both themes independently instead of assuming one set of values works for the other. For theme values and data in design tools, see [Design tokens](/product/foundations/tokens/); for implementation roles, see [Colors](/product/foundations/colors/).
+Set `data-theme="light"` or `data-theme="dark"` on the document root, including for portaled dialogs. Check both themes independently instead of assuming one set of values works for the other. See [Design tokens](/brand/primitives/tokens/) or download the [DTCG color and token data](/design.json).
 
 <ThemeComparison />
 

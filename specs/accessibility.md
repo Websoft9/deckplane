@@ -1,5 +1,7 @@
 # WCAG 2.2 AA checks
 
+Use the [Brand accessibility guidance](../docs/brand/primitives/accessibility.mdx) as the shared contract.
+
 Run `pnpm test`, `pnpm build` and `pnpm e2e` before merging. Automated checks cover semantic colors, axe rules on selected pages and dialogs, focus restoration, search, themes, mobile navigation and visual snapshots.
 
 Linux Chrome reference images live in `tests/docs.spec.ts-snapshots/`. For intentional visual changes, run `pnpm e2e --update-snapshots` and review each image.

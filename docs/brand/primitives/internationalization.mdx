@@ -1,0 +1,38 @@
+---
+id: internationalization
+title: "Internationalization"
+order: 110
+icon: Languages
+ruleIds:
+  - i18n.layout
+---
+
+Use this shared language and direction contract across marketing pages, product workspaces and documentation. For task-specific content, see [marketing campaign localization](/marketing/get-started/localization/) and [product localization](/product/content/localization/).
+
+<LocaleExamples />
+
+## Choose the language
+
+Respect an explicit language choice. Resolve the supported locale, base language and application fallback in that order. Mark fallback passages with their actual `lang`. Select region, time zone and currency independently from the interface language.
+
+## Write complete messages
+
+Let the application supply complete messages, accessible names and locale preferences. Translate whole messages with named placeholders instead of joining translated fragments. Include the visible label in the accessible name, and use the same glossary for visible and assistive text.
+
+Keep product names, versions, status codes, paths and identifiers unchanged and format them as code where appropriate.
+
+## Set direction and layout
+
+Set `lang` and `dir` at the boundary they describe. Use logical spacing and let labels wrap before hiding an action. Mirror directional navigation arrows in RTL, but preserve logos, code and media controls. Isolate embedded identifiers with `bdi`:
+
+```html
+<p lang="ar" dir="rtl">فشل النشر على الخادم <bdi dir="ltr">web-01</bdi>.</p>
+```
+
+See [Latin and Chinese typography](/brand/primitives/typography/#latin-and-chinese) for font fallback and line breaks, and [Accessibility](/brand/primitives/accessibility/) for names, zoom and reflow.
+
+## Check a locale
+
+Check German text expansion, Chinese and Japanese font fallback and line breaks, and Arabic shaping. Confirm that long labels still wrap and that every action remains reachable by keyboard. Read mixed-direction text aloud with a screen reader and verify that identifiers keep their original order.
+
+**Check:** At 320 px, 375 px and 1440 px in both themes and at 200% zoom, can you read the longest label, navigate by keyboard and distinguish `web-01` in Arabic without losing its order?

@@ -104,6 +104,11 @@ const legacyAliases = new Map([
   ['introduction', 'brand-introduction'],
   ['brand-culture', 'brand-values'],
   ['brand-visual', 'brand-colors'],
+  ['spacing', 'design-tokens'],
+  ['radius', 'design-tokens'],
+  ['brand-layout', 'design-tokens'],
+  ['icons', 'brand-icons'],
+  ['interaction', 'accessibility'],
 ])
 
 export function legacyUrl(raw: string, preferred?: string | null) {

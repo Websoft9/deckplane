@@ -1,5 +1,7 @@
 import { Download } from 'lucide-react'
 import brandDiagrams from '../.content/brand-diagrams.json'
+import { AssetDownload } from './AssetDownload'
+import { fileStem, svgDimensions } from './asset-utils'
 
 const order = [
   'control-loop-flow',
@@ -38,6 +40,7 @@ export function DiagramGallery() {
     <div className="element-gallery diagram-gallery">
       {diagrams.map(({ id, file, svg }) => {
         const { label, note } = captions[id] ?? { label: id, note: '' }
+        const { width, height } = svgDimensions(svg, 360, 220)
         return (
           <figure key={id} className="element-card">
             <div className="element-frame">
@@ -46,15 +49,18 @@ export function DiagramGallery() {
                 aria-hidden="true"
                 dangerouslySetInnerHTML={{ __html: svg }}
               />
-              <a
+              <AssetDownload
                 className="element-download"
                 href={`/diagrams/${file}`}
-                download
-                aria-label={`Download ${label} SVG`}
-                title="Download SVG"
+                fileName={fileStem(file)}
+                width={width}
+                height={height}
+                name={label}
+                ariaLabel={`Download ${label}`}
+                title={`Download ${label}`}
               >
-                <Download size={18} aria-hidden="true" />
-              </a>
+                <Download size={20} aria-hidden="true" />
+              </AssetDownload>
             </div>
             <figcaption>
               <div className="element-caption">

@@ -70,7 +70,6 @@
   background: var(--w9-color-surface);
   color: var(--w9-color-ink);
   border: 1px solid var(--w9-color-line);
-  box-shadow: var(--w9-shadow-sm);
 }
 .w9-btn[data-variant='primary']:not(:disabled):hover {
   background: var(--w9-color-primary-hover);

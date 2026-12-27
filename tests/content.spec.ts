@@ -87,6 +87,16 @@ test('old article paths and home hashes redirect to canonical pages', async ({ p
     ['/#components', '/product/'],
     ['/#brand-ui/colors', '/marketing/foundations/colors/'],
     ['/docs/foundations/colors/?area=brand-ui', '/marketing/foundations/colors/'],
+    [
+      '/product/foundations/tokens/?source=docs#adjust-density',
+      '/brand/primitives/tokens/?source=docs#adjust-density',
+    ],
+    ['/product/foundations/spacing/?source=docs', '/brand/primitives/tokens/?source=docs#spacing'],
+    ['/product/foundations/accessibility/', '/brand/primitives/accessibility/'],
+    ['/product/foundations/interaction/', '/brand/primitives/accessibility/'],
+    ['/brand/guidelines/interaction/', '/brand/primitives/accessibility/'],
+    ['/brand/guidelines/introduction/', '/brand/primitives/introduction/'],
+    ['/brand/guidelines/layout/', '/brand/primitives/tokens/#choosing-page-density'],
     ['/docs/components/button/#usage', '/product/components/button/#usage'],
     ['/#button', '/product/components/button/'],
   ]) {
@@ -117,13 +127,24 @@ test('Each article has an independent HTML export and title', async ({ request }
 test('Folder index documents with render false keep metadata without an Overview route', async ({
   request,
 }) => {
-  for (const url of ['/brand/guidelines/', '/brand/editorial/', '/brand/assets/']) {
+  for (const url of ['/brand/primitives/', '/brand/editorial/', '/brand/assets/']) {
     expect(pages.some((page) => page.url === url)).toBe(false)
     expect((await request.get(url)).status()).toBe(404)
   }
 })
 
-test('interaction.feedback: Markdown search, sticky headings and legacy links', async ({ page }) => {
+test('llms.txt is published at the site root for agents', async ({ request }) => {
+  const response = await request.get('/llms.txt')
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['content-type']).toContain('text/plain')
+  const text = await response.text()
+  expect(text).toContain('# Websoft9 Design System')
+  expect(text).toContain('https://design.websoft9.com/product/patterns/deployment/')
+  expect(text).toContain('https://design.websoft9.com/r/button.json')
+  expect(text).toContain('https://design.websoft9.com/registry.json')
+})
+
+test('Markdown search, sticky headings and legacy links', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 })
   await page.goto('/product/installation/')
   const menu = page.getByRole('navigation', { name: 'On this page' })
@@ -139,10 +160,10 @@ test('interaction.feedback: Markdown search, sticky headings and legacy links', 
   await page.keyboard.press('Control+k')
   await page.getByRole('textbox').fill('Industrial precision, digital simplicity')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL('/brand/guidelines/introduction/')
+  await expect(page).toHaveURL('/brand/primitives/introduction/')
   await expect(page.locator('.doc')).toContainText('Industrial precision, digital simplicity')
   await page.goto('/?translation=zh#introduction')
-  await expect(page).toHaveURL('/brand/guidelines/introduction/')
+  await expect(page).toHaveURL('/brand/primitives/introduction/')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page.locator('.doc')).toContainText('Industrial precision, digital simplicity')
 })

@@ -19,6 +19,10 @@ ruleIds:
 
 This release removes the `/design-rules.json` download. Update Rackit [agent skills](/resources/skills/) together with the site or installation kit. Follow the relevant [brand](/brand/), [marketing](/marketing/) or [product](/product/) page instead of reading `guides` or `rules` from JSON. For offline use, read the same Markdown and MDX under `docs/` in the matching kit. Consumers that still require the JSON contract can use the previous release and its matching skills.
 
+## Shared foundations now live in Brand
+
+Use [Brand design tokens](/brand/primitives/tokens/) and the related Brand primitives as the shared reference. The Marketing UI and Product UI foundations explain how to apply it. Old article links redirect, and published token names, values and package paths stay the same. Repository scripts that read the token source directly should use `docs/brand/primitives/base.json`.
+
 ## Using guidance or assets for a specific WDS version
 
 Use the build manifest to match package versions, catalogs and assets to a source revision. For copied registry source, record the source commit or release tag.

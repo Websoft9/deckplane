@@ -60,7 +60,6 @@ import {
   Activity,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import design from '@websoft9/tokens/design.json'
 import registryNames from '../public/items.json'
 import shared from '../.content/shared.json'
 import { localized } from './localized'
@@ -72,7 +71,6 @@ import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
 
 const { positioning } = shared
-const { blue, dark: darkColors, light, space } = design
 const icons: Record<string, LucideIcon> = {
   Accessibility,
   Activity,
@@ -121,7 +119,12 @@ const icons: Record<string, LucideIcon> = {
 }
 export const pages = entries.map((p) => ({ ...p, icon: icons[p.icon] ?? BookOpen }))
 function Chat() {
-  const [messages, set] = useState([{ role: 'Assistant', text: 'Ask about the demo server.' }])
+  const [messages, set] = useState([
+    {
+      role: 'Assistant',
+      text: 'web-01 is running PostgreSQL 17. CPU usage is 32%. Storage usage is unknown. I will not change the server without your confirmation.',
+    },
+  ])
   return (
     <Cloud.AiChat
       messages={messages}
@@ -129,7 +132,10 @@ function Chat() {
         set([
           ...messages,
           { role: 'You', text },
-          { role: 'Assistant', text: 'Demo: web-01 is running. CPU usage is 32%.' },
+          {
+            role: 'Assistant',
+            text: 'Current state: web-01 is running. Evidence: CPU 32%, measured just now. Storage usage is unknown. Proposed action: review logs before retrying the update. Confirm before I change the server.',
+          },
         ])
       }
     />
@@ -377,7 +383,7 @@ function RegistryCommand() {
   useEffect(() => setOrigin(location.origin), [])
   return <Code>{`npx shadcn@latest add ${origin}/r/app-card.json`}</Code>
 }
-export function Content({ id, dark }: { id: string; dark: boolean }) {
+export function Content({ id }: { id: string }) {
   if (id === '/brand/') return <Guide page={id} zh={false} />
   if (!Object.hasOwn(examples, id) && entries.some((page) => page.key === id && page.ruleIds.length))
     return <Guide page={id} zh={false} />
@@ -475,71 +481,6 @@ export function Content({ id, dark }: { id: string; dark: boolean }) {
               <a href="/applications/">Open console →</a>
             </Button>
           </section>
-        </div>
-      </>
-    ),
-    Palette: () => (
-      <>
-        {Object.entries({ semantic: dark ? darkColors : light, blue }).map(
-          ([k, colors]) => (
-            <section key={k}>
-              <h2>{k}</h2>
-              <div className="swatches">
-                {Object.entries(colors).map(([key, token]) => {
-                  if (typeof token === 'string') return null
-                  const { hex } = token.$value
-                  return (
-                    <div key={key}>
-                      <i style={{ background: hex }} />
-                      {key}
-                      <small>{hex}</small>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          ),
-        )}
-      </>
-    ),
-    Spacing: () => (
-      <>
-        {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
-          <p key={k}>
-            --w9-space-{k} · {space[k].$value.value}px{' '}
-            <span
-              style={{
-                display: 'inline-block',
-                width: `var(--w9-space-${k})`,
-                height: 12,
-                background: 'var(--w9-color-primary)',
-              }}
-            />
-          </p>
-        ))}
-      </>
-    ),
-    Radius: () => (
-      <>
-        <div className="w9-grid">
-          {['sm', 'md', 'lg', 'pill'].map((k) => (
-            <div
-              key={k}
-              className="w9-panel"
-              style={{ borderRadius: `var(--w9-radius-${k})`, boxShadow: 'var(--w9-shadow-sm)' }}
-            >
-              --w9-radius-{k}
-            </div>
-          ))}
-        </div>
-      </>
-    ),
-    Icons: () => (
-      <>
-        <div className="w9-row">
-          {pages.map(({ key, icon: Icon }) => (
-            <Icon key={key} />
-          ))}
         </div>
       </>
     ),
