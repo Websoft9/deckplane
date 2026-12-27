@@ -132,7 +132,7 @@ For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.
 
 - [Continuous governance](specs/governance.md) covers contribution review, compatibility, deprecation and consumer feedback. Use [Changelog](http://localhost:4173/resources/changelog/) and `release-manifest.json` in the site or installation kit to identify the build and match it to your package versions.
 - [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Guidance for people and agents](docs/resources/skills.mdx).
-- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `/product/foundations/internationalization/`, `/marketing/patterns/localization/`, `/product/content/localization/` and `/product/content/terminology/`.
+- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `/product/foundations/internationalization/`, `/marketing/get-started/localization/`, `/product/content/localization/` and `/product/content/terminology/`.
 - [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)
 - [Agent instructions](AGENTS.md). Copy the four skill directories under `.agents/skills/` or reference a verified Git tag in the consuming project's manifest.
 - Code is licensed under [Apache-2.0](LICENSE). See the [brand guidelines](packages/brand/README.md) for trademark terms.

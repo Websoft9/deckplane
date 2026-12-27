@@ -117,7 +117,7 @@ export function LocaleExamples({ page }: { page: string }) {
       </p>
       <p>Read the message from the right. The server ID and port keep their original order.</p>
       <p>
-        <a href="/marketing/patterns/localization/">Brand localization</a> ·{' '}
+        <a href="/marketing/get-started/localization/">Brand localization</a> ·{' '}
         <a href="/product/content/localization/">Product localization</a>
       </p>
     </div>

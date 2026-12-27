@@ -1,0 +1,21 @@
+---
+title: Layout
+order: 10
+icon: LayoutGrid
+---
+
+Keep one task inside each [component](/marketing/components/) and reuse the same slots and alignment across instances. A component owns its internal layout; the surrounding [section](/marketing/sections/layout/) owns headings and spacing between groups.
+
+## Internal structure
+
+Order identity, state, supporting detail and action. In an [App card](/product/cloud-components/app-card/), keep the name, version and state together and place the action at a consistent edge. Use the same field order in every repeated item so visitors can compare cards, plans or testimonials without re-reading each one.
+
+## Repeated units
+
+Use `w9-grid` for equal columns and `w9-row` for wrapping actions. Let a component grow with its content; do not fix its height in a way that clips a long translated name or status. Stack cards before shrinking text. Keep the primary action of the group visible when the grid becomes one column.
+
+## Keep boundaries
+
+Keep page navigation and the primary destination outside the component. Keep the section heading and section spacing outside it too so a [template](/marketing/templates/layout/) can reorder sections without changing the component.
+
+**Check:** Replace an item with a longer name and translated status. The component keeps its field order and action reachable, and the surrounding grid stays aligned.

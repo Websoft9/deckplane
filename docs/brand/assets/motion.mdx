@@ -1,0 +1,100 @@
+---
+id: brand-motion
+title: "Motion"
+order: 65
+icon: Activity
+ruleIds:
+  - brand.motion
+---
+
+Motion shows what changed and where it went. In Rackit it serves feedback and continuity rather than decoration: it confirms an action, keeps a result in context and makes a change easier to follow. Use it sparingly across interfaces, [visual elements](/brand/assets/elements/), [illustrations](/brand/assets/illustrations/), [diagrams](/brand/assets/diagrams/) and recorded brand material. Motion never carries meaning alone; the state, result and next action stay readable when motion is off.
+
+Related guidance: [Interaction states](/product/foundations/interaction/) · [Motion on marketing pages](/marketing/foundations/motion/) · [Accessibility](/product/foundations/accessibility/) · [Design tokens](/product/foundations/tokens/)
+
+## Principles
+
+- **Show one change at a time.** Help people follow one cause and one result. Do not animate every item in a list, stagger a whole page or run several competing effects.
+- **Move for feedback or continuity.** Use motion for hover, press, selection, disclosure and orientation. Do not use it to decorate a quiet surface, repeat brand shapes or fill a wait.
+- **Keep the final state stable.** The result must be the same with or without animation. Hold the final frame, keep layout bounds steady and never move the control a person is about to press.
+- **Stay quick and quiet.** Use the shared short timing token and restrained easing. Avoid bounce, elastic, spring, parallax, scroll-jacking and continuous loops.
+- **Respect each person’s setting.** Reduced motion removes transitions, not information, focus or feedback.
+
+## Timing and easing
+
+Rackit exposes one shared duration for short feedback:
+
+| Token | Value | Use for |
+| --- | --- | --- |
+| `--w9-duration-fast` | `150ms` | Hover, press, focus, selection, switch, disclosure and other brief state feedback |
+| `duration.fast` (DTCG) | `150 ms` | The same value in `design.json` for design tools |
+
+Use the token in CSS and reuse the transitions already defined in `@websoft9/styles/theme.css` and shared controls. Do not add page-local values such as `200ms` or `300ms`, and do not stretch this token into long page or diagram choreography. If a new duration is truly required, add it to `docs/product/foundations/base.json`, regenerate the tokens and document where it applies.
+
+Easing should match the change: decelerate when content arrives, accelerate when it leaves and keep constant-rate progress linear. Rackit does not currently expose a shared easing token, and existing short feedback uses the browser default ease. Do not introduce custom `cubic-bezier` curves, springs or bounce in consumer styles until shared easing values exist.
+
+Transitions should target the property that changed instead of `all`:
+
+```css
+.w9-switch span {
+  transition: transform var(--w9-duration-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w9-switch span {
+    transition: none;
+  }
+}
+```
+
+Prefer `color`, `background-color`, `border-color`, `opacity` and `transform`. Avoid animating `width`, `height`, `top`, `left` or font sizes because this moves surrounding content and interrupts work.
+
+## Motion by task
+
+| Task | Use | Keep visible without motion |
+| --- | --- | --- |
+| Hover, focus and press | A short color, border or outline feedback change. Do not scale, bounce or shift the control. | Focus ring, hover and active color, and control label |
+| Switch, checkbox, tab and disclosure | One brief color or transform change. Update the semantic state immediately. | Selected indicator, label and semantic state such as `aria-selected` |
+| Dialog, menu, sheet and tooltip | Open or close in place with a short fade or small transform only when it helps orientation. Move focus immediately. | Title, content, trigger relationship and returned focus |
+| Loading and progress | Use text, a timestamp and a progress value. A compact indicator may reinforce progress but is not the only signal. | Pending label, progress text and time |
+| Deployment, backup and other operations | Show the affected resource, attempt and status. At most, briefly highlight the changed row or result. | Status text, timestamp, failed step and recovery action |
+| Success, warning and failure | Use text, icon and semantic color. Do not flash or shake the message. | Message, status icon and focused next action |
+| Lists, tables and cards | Keep rows in place while state changes. On removal, move focus to the next logical action without waiting for an exit animation. | Updated rows and the next focus destination |
+| Elements, illustrations and diagrams | Reveal one layer or highlight one step, then hold the final frame. | Complete static composition and text summary |
+| Video and animated social assets | Use user-controlled playback with captions and a static poster or fallback. | Claim, outcome and destination in nearby text |
+
+## Choreography and interaction
+
+- Follow task order: trigger, affected object, result. Do not animate unrelated regions or make people wait for a sequence to understand an outcome.
+- Start from what is already visible and keep the change in place. Preserve the person’s scroll position, input, selection and focus.
+- Never gate input, focus or state correctness on an animation. Set the new state directly, and cancel or replace an in-flight transition when a person changes the same control again. Do not rely on `transitionend` or `animationend` to enable an action.
+- Keep operation progress honest. A failed update does not stop a running application, so do not animate a failure as if the whole resource went down. Keep the last confirmed state and the new attempt visible.
+- Use CSS transitions for interface feedback. Do not add a motion library, spring physics or scroll effects for shared controls unless shared control criteria justify it and reduced motion is covered.
+- Do not override shared control timing in a single consumer. Fix the shared style when the guidance needs to change.
+
+## Brand artwork and media
+
+- Keep the official [logo](/brand/assets/logo/) still. Do not rotate, spin, morph, bounce or recolor it. If a cover or video needs a reveal, animate the composition around the mark.
+- Give an element, illustration or diagram one change, such as one fade, layer reveal or path highlight. Keep the 30° geometry, stroke weight, layout order and Websoft9 blue scale fixed.
+- Do not animate patterns behind copy, controls or status indicators. Remove decoration on small screens, in print and whenever it competes with the subject.
+- For an informative diagram or animated illustration, pair the motion with concise text that names the nodes, direction and outcome. The text must stand alone when the animation is unavailable.
+- For video and animated campaign assets, show one idea, keep essential copy out of motion-only frames, caption spoken instructions and sound, avoid autoplay with sound and provide a way to pause or stop motion that runs for more than five seconds.
+- Follow the [Image](/brand/assets/image/) rules for privacy, rights and source records. Keep the editable source beside the export and record owner, version, duration, looping behavior, caption file and reduced-motion fallback.
+
+## Reduced motion and accessibility
+
+- Honor `@media (prefers-reduced-motion: reduce)` in every custom transition or animation. Remove nonessential motion and show the final state immediately. The shared theme already disables Button and Switch transitions under reduced motion.
+- Keep focus rings, selected indicators, status colors, text and layout changes when motion is reduced. Never hide required feedback behind an animation or delay focus until it finishes.
+- Do not use flashing, rapid pulsing, parallax or scroll-jacking. No content should flash more than three times per second, and auto-playing motion should not compete with reading or operations.
+- Test the same task with keyboard only, with reduced motion enabled, in light and dark themes, at 320, 375 and 1440 px and at 200% zoom. Repeat the action quickly to confirm the transition cancels cleanly and the final state stays correct.
+- Caption spoken instructions in video and provide a text equivalent for animation that conveys a process or result.
+
+## Current examples
+
+| Example | What it shows | Source |
+| --- | --- | --- |
+| Control feedback | Button color transitions and the Switch thumb use `--w9-duration-fast` and turn off under reduced motion | `packages/styles/theme.css` |
+| Shared timing token | `duration.fast` generates `--w9-duration-fast` for CSS and DTCG design data | `docs/product/foundations/base.json` |
+| Interaction states | Focus, selection, disabled actions and reduced-motion checks | [Interaction states](/product/foundations/interaction/) |
+| Static brand assets | Elements, illustrations and diagrams define the final state that motion may reveal | [Elements](/brand/assets/elements/), [Illustrations](/brand/assets/illustrations/), [Diagrams](/brand/assets/diagrams/) |
+
+**Check:** Does the motion explain one change without delaying the task, keep the final state and meaning visible with motion reduced, use the shared timing token instead of local values, preserve focus and layout, and remain reviewable with keyboard and screen reader in both themes at 320, 375 and 1440 px?

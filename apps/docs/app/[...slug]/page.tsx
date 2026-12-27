@@ -1,32 +1,45 @@
 import { notFound } from 'next/navigation'
 import pages from '../../.content/pages.json'
+import redirects from '../../redirects.json'
 import Docs from '../Docs'
+import LegacyRedirect from '../LegacyRedirect'
 import { documentFor, expandsAllGroups } from '../navigation'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return pages.map(({ url }) => ({ slug: url.slice(1, -1).split('/') }))
+  const urls = [...pages.map(({ url }) => url), ...Object.keys(redirects)]
+  return urls.map((url) => ({ slug: url.slice(1, -1).split('/') }))
 }
 
 type Props = { params: Promise<{ slug: string[] }> }
 
 async function article(params: Props['params']) {
   const url = `/${(await params).slug.join('/')}/`
-  if (!pages.some((entry) => entry.url === url)) notFound()
-  return { url, page: documentFor(url)! }
+  const page = pages.find((entry) => entry.url === url)
+  if (page) return { url, page, redirect: undefined }
+  const redirect = (redirects as Record<string, string>)[url]
+  if (redirect) return { url, page: undefined, redirect }
+  notFound()
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { url, page } = await article(params)
+  const { url, page, redirect } = await article(params)
+  if (redirect)
+    return {
+      title: 'Redirecting · Rackit',
+      robots: { index: false },
+      alternates: { canonical: redirect },
+    }
   return {
-    title: `${page.title} · Rackit`,
-    description: page.description,
+    title: `${page!.title} · Rackit`,
+    description: page!.description,
     alternates: { canonical: url },
   }
 }
 
 export default async function Page({ params }: Props) {
-  const { url, page } = await article(params)
-  return <Docs key={url} id={page.key} expandAll={expandsAllGroups(url)} />
+  const { url, page, redirect } = await article(params)
+  if (redirect) return <LegacyRedirect to={redirect} />
+  return <Docs key={url} id={page!.key} expandAll={expandsAllGroups(url)} />
 }

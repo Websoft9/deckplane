@@ -1,8 +1,23 @@
 ---
 title: Layout & spacing
 order: 20
+icon: LayoutGrid
 ---
 
 Group the headline, supporting evidence and primary action. Use section spacing between decisions and smaller gaps inside a feature or plan. On narrow screens, keep the explanation above its action and preserve the comparison order.
 
-[Compare densities](/product/foundations/layout/) · [Spacing tokens](/product/foundations/spacing/)
+## Contain the page
+
+Keep marketing sections inside the shared page container and use the marketing context on the section: `data-w9="marketing"`. Read spacing, density and control height from the [shared tokens](/product/foundations/tokens/) instead of local values.
+
+## Separate decisions
+
+Use section spacing between two decisions and smaller gaps inside a feature, form or plan. Keep the heading, its evidence and its action closer to each other than to the next section. Let content set the height of a section; do not add empty space only to fill the viewport.
+
+## Preserve reading order
+
+Use `w9-grid` for equal columns and `w9-row` for wrapping actions. The grid stacks when two 200 px columns and their gap no longer fit. On narrow screens, keep the explanation above its action and preserve the order of compared plans or features. Confine horizontal scrolling to tables and code.
+
+[Compare densities](/product/foundations/layout/) · [Spacing tokens](/product/foundations/spacing/) · [Typography](/marketing/foundations/typography/)
+
+**Check:** At 375 px and 1440 px, in both themes and languages, confirm there is no horizontal overflow, the primary action stays visible in the first screen and the comparison order does not change.

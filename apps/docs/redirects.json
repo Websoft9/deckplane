@@ -1,0 +1,15 @@
+{
+  "/marketing/introduction/": "/marketing/get-started/introduction/",
+  "/marketing/installation/": "/marketing/get-started/installation/",
+  "/marketing/patterns/": "/marketing/get-started/",
+  "/marketing/patterns/discovery/": "/marketing/get-started/discovery/",
+  "/marketing/patterns/localization/": "/marketing/get-started/localization/",
+  "/marketing/blocks/": "/marketing/sections/",
+  "/marketing/blocks/header/": "/marketing/sections/header/",
+  "/marketing/blocks/hero/": "/marketing/sections/hero/",
+  "/marketing/blocks/feature-grid/": "/marketing/sections/feature-grid/",
+  "/marketing/blocks/pricing/": "/marketing/sections/pricing/",
+  "/marketing/blocks/faq/": "/marketing/sections/faq/",
+  "/marketing/blocks/cta/": "/marketing/sections/cta/",
+  "/marketing/blocks/footer/": "/marketing/sections/footer/"
+}

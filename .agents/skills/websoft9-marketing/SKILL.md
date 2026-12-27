@@ -3,7 +3,7 @@ name: websoft9-marketing
 description: Compose localized Websoft9 marketing pages with reusable sections.
 ---
 
-Read `/product/foundations/internationalization/` and `/marketing/patterns/localization/` in the matching release. Verify the promise, localized destination, image rights and metadata for each market.
+Read `/product/foundations/internationalization/` and `/marketing/get-started/localization/` in the matching release. Verify the promise, localized destination, image rights and metadata for each market.
 
 Use the approved definition and campaign headline in `/brand/guidelines/introduction/`. Follow `/brand/editorial/voice/`, `/brand/editorial/style/` and `/resources/ui-contexts/`. The corresponding MDX files live under `docs/` in the checkout and installation kit. Verify support in the intended release. Reserve `/brand/guidelines/values/` for Websoft9 design values. Switch to Product UI before configuration, payment or irreversible operations.
 

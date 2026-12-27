@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="500" viewBox="0 0 1500 500" role="img" aria-labelledby="cover-title cover-description">
+  <title id="cover-title">Websoft9 — One control panel for applications and infrastructure</title>
+  <desc id="cover-description">A social cover with the Websoft9 logo and headline on the left and a folded blue stack on the right.</desc>
+  <path fill="#eff5ff" d="M0 0h1500v500H0z" />
+  <path fill="#141e49" d="M815 0h685v500H815z" />
+  <!-- official-logo -->
+  <text fill="#10182d" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700">
+    <tspan x="194" y="225">One control panel</tspan>
+    <tspan x="194" dy="64">for applications</tspan>
+    <tspan x="194" dy="64">and infrastructure</tspan>
+  </text>
+  <!-- folded-stack -->
+</svg>

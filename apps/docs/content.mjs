@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { compile } from '@mdx-js/mdx'
 import { mdxPreset } from 'fumadocs-core/content/mdx/preset-bundler'
 import legacy from './legacy.json' with { type: 'json' }
+import redirects from './redirects.json' with { type: 'json' }
 import { parse } from 'yaml'
 import { z } from 'zod'
 import catalog from '../../docs/product/components/component-catalog.json' with { type: 'json' }
@@ -126,6 +127,10 @@ export async function buildContent() {
         .join(' ')
         .trim(),
     })
+  }
+  for (const [from, to] of Object.entries(redirects)) {
+    if (urls.has(from)) throw Error(`Redirect source is a document: ${from}`)
+    if (!urls.has(to)) throw Error(`Missing redirect target for ${from}: ${to}`)
   }
   const legacyTargets = new Map([
     ['introduction', 'brand-introduction'],

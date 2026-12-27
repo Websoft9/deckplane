@@ -71,6 +71,15 @@ export const BrandLogos = () => (
     </div>
   </div>
 )
+export const BrandOverview = {
+  args: { density: 'documentation' },
+  render: () => <Content id="/brand/" dark={false} />,
+}
+export const BrandCompositions = {
+  args: { density: 'documentation', page: 'brand-elements' },
+  argTypes: { page: { control: 'select', options: ['brand-elements', 'brand-templates'] } },
+  render: ({ page }: { page: string }) => <Guide page={page} zh={false} />,
+}
 export const MissingReading = () => <CpuReadings unknown="Unknown" />
 export const Internationalization = () => <LocaleExamples page="internationalization" />
 export const BrandLocalization = () => <LocaleExamples page="brand-localization" />

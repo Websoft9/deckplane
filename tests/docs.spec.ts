@@ -85,8 +85,11 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
   await page.goto('/brand/')
   await expect(page).toHaveURL(/\/brand\/$/)
   await expect(page.locator('.doc > h1')).toHaveText('Brand')
-  await expect(page.locator('main')).toContainText(
-    'This guide explains what the Websoft9 brand stands for',
+  await expect(
+    page.getByRole('heading', { name: 'Industrial precision, digital simplicity' }),
+  ).toBeVisible()
+  await expect(page.locator('.brand-overview-hero')).toContainText(
+    'Websoft9 is an AI-driven unified control panel for applications and infrastructure.',
   )
   await expect(page.getByRole('link', { name: 'Edit on GitHub' })).toHaveAttribute(
     'href',
@@ -103,6 +106,29 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
   await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Overview', exact: true })).toHaveCount(0)
   await expect(page.locator('.topic-list')).toHaveCount(0)
+})
+test('brand.elements and brand.templates link to downloadable artwork', async ({ page }) => {
+  await page.goto('/brand/')
+  const main = page.locator('main')
+  await main.getByRole('link', { name: 'Elements', exact: true }).click()
+  await expect(page).toHaveURL(/\/brand\/assets\/elements\/#folded-stack-compositions$/)
+  for (const name of ['Download full composition SVG', 'Download compact composition SVG']) {
+    const link = main.getByRole('link', { name })
+    await expect(link).toHaveAttribute('download', '')
+    const response = await page.request.get((await link.getAttribute('href'))!)
+    expect(response.ok()).toBe(true)
+    expect(response.headers()['content-type']).toContain('image/svg+xml')
+  }
+  await main.getByRole('link', { name: 'social cover', exact: true }).click()
+  await expect(page).toHaveURL(/\/brand\/assets\/templates\/#social-cover$/)
+  const cover = main.getByRole('link', { name: 'Download social cover SVG' })
+  await expect(cover).toHaveAttribute('download', '')
+  const response = await page.request.get((await cover.getAttribute('href'))!)
+  expect(response.ok()).toBe(true)
+  const svg = await response.text()
+  expect(svg).toContain('viewBox="0 0 1500 500"')
+  expect(svg).toContain('viewBox="0 0 508 128"')
+  expect(svg).toContain('viewBox="0 0 640 460"')
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.goto('/brand/guidelines/introduction/')
@@ -392,7 +418,7 @@ test('brand.localization follows each CTA and content.formats preserves the inst
     ['浏览应用', '你想部署什么应用？', 'zh-CN'],
     ['Explore apps', 'What will you deploy?', 'en'],
   ]) {
-    await page.goto('/marketing/patterns/localization/')
+    await page.goto('/marketing/get-started/localization/')
     await page.getByRole('link', { name: label, exact: true }).click()
     await expect(page.locator('#catalog h2')).toHaveText(title)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)

@@ -30,6 +30,7 @@ import { DomainIconGallery } from './DomainIconGallery'
 import { ElementGallery, PatternGallery, ElementComposition } from './Elements'
 import { DiagramGallery } from './Diagrams'
 import { EmailSignatureExample } from './TemplateExamples'
+import { BrandOverviewHero, FoldedStackCompositions, SocialCoverExample } from './BrandOverview'
 
 const { terms } = shared
 const { context: modes, dark, light, duration, text } = design
@@ -179,6 +180,9 @@ function guideBlocks(page: string, zh: boolean) {
     ElementComposition,
     DiagramGallery,
     EmailSignatureExample,
+    BrandOverviewHero,
+    FoldedStackCompositions,
+    SocialCoverExample,
     PackageVersion: () => (
       <>
         <p>

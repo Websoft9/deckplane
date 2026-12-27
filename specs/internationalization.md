@@ -13,7 +13,7 @@ Use the [published guides](../docs/product/content/localization.mdx) as the Engl
 
 ## Marketing UI · `brand.localization`
 
-Use `/marketing/patterns/localization/` to compare headlines and destinations. Adapt the headline, CTA, image and alternative text together. Preserve the offer and verified limits. Check the target locale through the next step. For indexed pages, publish translated titles, descriptions, locale-specific canonical URLs and reciprocal `hreflang` links. Record asset rights per market. See [Brand](brand.md).
+Use `/marketing/get-started/localization/` to compare headlines and destinations. Adapt the headline, CTA, image and alternative text together. Preserve the offer and verified limits. Check the target locale through the next step. For indexed pages, publish translated titles, descriptions, locale-specific canonical URLs and reciprocal `hreflang` links. Record asset rights per market. See [Brand](brand.md).
 
 ## Product UI · `product.localization`
 

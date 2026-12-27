@@ -378,6 +378,7 @@ function RegistryCommand() {
   return <Code>{`npx shadcn@latest add ${origin}/r/app-card.json`}</Code>
 }
 export function Content({ id, dark }: { id: string; dark: boolean }) {
+  if (id === '/brand/') return <Guide page={id} zh={false} />
   if (!Object.hasOwn(examples, id) && entries.some((page) => page.key === id && page.ruleIds.length))
     return <Guide page={id} zh={false} />
   const packageName = [

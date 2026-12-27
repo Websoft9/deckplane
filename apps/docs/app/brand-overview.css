@@ -1,0 +1,106 @@
+.brand-overview-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--w9-color-wash);
+  border: 1px solid var(--w9-color-line);
+}
+.brand-overview-copy {
+  align-self: center;
+  padding: clamp(20px, 2.7vw, 32px);
+}
+.guide .brand-overview-copy h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.125rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.brand-overview-copy p {
+  max-inline-size: 38ch;
+  color: var(--w9-color-muted);
+}
+.brand-overview-copy .w9-btn {
+  white-space: normal;
+}
+.brand-stack-art {
+  display: grid;
+  place-items: center;
+  padding: var(--w9-space-md);
+  background: var(--w9-blue-950);
+}
+.brand-stack-art svg,
+.brand-social-art svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.brand-overview-topics {
+  margin-block: var(--w9-space-section);
+}
+.brand-overview-topics section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: var(--w9-space-md);
+  align-items: baseline;
+  padding-block: var(--w9-space-lg);
+  border-top: 1px solid var(--w9-color-line);
+}
+.guide .brand-overview-topics section :is(h3, p) {
+  margin: 0;
+}
+.brand-overview-topics section ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--w9-space-xs) var(--w9-space-md);
+  margin: var(--w9-space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-overview-topics section a,
+.brand-compositions figcaption a {
+  color: var(--w9-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.brand-compositions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--w9-space-md);
+}
+.brand-compositions figure,
+.brand-social-cover {
+  margin: 0;
+  border: 1px solid var(--w9-color-line);
+}
+.brand-compositions .brand-stack-art {
+  aspect-ratio: 4 / 3;
+}
+.brand-compositions .brand-stack-art svg {
+  max-inline-size: 78%;
+}
+.brand-compositions figcaption,
+.brand-social-cover figcaption {
+  padding: var(--w9-space-md);
+}
+.guide .brand-compositions figcaption p {
+  margin-block: var(--w9-space-xs) var(--w9-space-sm);
+  color: var(--w9-color-muted);
+}
+.brand-social-cover figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--w9-space-sm);
+}
+.brand-social-cover figcaption .w9-btn {
+  white-space: normal;
+}
+
+@media (max-width: 700px) {
+  .brand-overview-hero,
+  .brand-overview-topics section,
+  .brand-compositions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -119,7 +119,7 @@ export function ElementGallery() {
 
 export function PatternGallery() {
   const patterns = [...brandElements]
-    .filter((item) => !coreIds.has(item.id))
+    .filter((item) => order.includes(item.id) && !coreIds.has(item.id))
     .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
   return <Gallery items={patterns} className="element-gallery pattern-gallery" />
 }

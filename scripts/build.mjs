@@ -142,6 +142,24 @@ write(
 )
 for (const file of ['brand/mark.svg', 'brand/websoft9.svg', 'tokens/tokens.css', 'tokens/design.json'])
   copyFileSync('packages/' + file, pub + '/' + file.split('/')[1])
+const socialCoverFile = 'social-cover-en-v1.svg'
+const socialCover = read(`docs/brand/assets/templates/${socialCoverFile}`)
+  .replace(
+    '<!-- official-logo -->',
+    logo
+      .slice(logo.indexOf('<svg'))
+      .replace('width="508" height="128"', 'x="194" y="84" width="214" height="54"'),
+  )
+  .replace(
+    '<!-- folded-stack -->',
+    read(`${elementSource}/folded-stack.svg`).replace(
+      'viewBox="0 0 640 460"',
+      'x="842" y="50" width="554" height="400" viewBox="0 0 640 460"',
+    ),
+  )
+mkdirSync(`${pub}/templates`, { recursive: true })
+write(`${pub}/templates/${socialCoverFile}`, socialCover)
+json('apps/docs/.content/social-cover.json', { file: socialCoverFile, svg: socialCover })
 write(
   `${pub}/theme.css`,
   read('packages/styles/theme.css').replace('@websoft9/tokens/tokens.css', './tokens.css'),
@@ -263,5 +281,6 @@ json(`${pub}/release-manifest.json`, {
     ...iconFiles.map((file) => `icons/${file}`),
     ...elementFiles.map((file) => `elements/${file}`),
     ...diagramFiles.map((file) => `diagrams/${file}`),
+    `templates/${socialCoverFile}`,
   ],
 })
