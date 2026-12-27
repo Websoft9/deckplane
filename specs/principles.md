@@ -2,7 +2,7 @@
 
 ## Industrial minimalism
 
-See [Rackit’s design philosophy](../docs/brand/primitives/introduction.mdx) and [Design principles](../docs/brand/primitives/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Rackit artwork and illustrates a concept, not a deployment topology. Industrial minimalism narrows to three commitments: layered systems (show application, runtime and infrastructure relationships), engineering clarity (flat surfaces, 1px rules, exact units, restrained shadows) and restrained AI (state and evidence first, proposals separate from actions, confirmation required).
+See [Deckplane’s design philosophy](../docs/brand/primitives/introduction.mdx) and [Design principles](../docs/brand/primitives/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Deckplane artwork and illustrates a concept, not a deployment topology. Industrial minimalism narrows to three commitments: layered systems (show application, runtime and infrastructure relationships), engineering clarity (flat surfaces, 1px rules, exact units, restrained shadows) and restrained AI (state and evidence first, proposals separate from actions, confirmation required).
 
 Apply `design.philosophy` and `design.principles` with `object.state` and `ui.context`. For the [AppOS update example](product-research/appos.md), verify:
 

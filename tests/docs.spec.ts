@@ -93,7 +93,7 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
   )
   await expect(page.getByRole('link', { name: 'Edit on GitHub' })).toHaveAttribute(
     'href',
-    'https://github.com/Websoft9/rackit/edit/main/docs/brand/index.mdx',
+    'https://github.com/Websoft9/deckplane/edit/main/docs/brand/index.mdx',
   )
   for (const name of ['Primitives', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(

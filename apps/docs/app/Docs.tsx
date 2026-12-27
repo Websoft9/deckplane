@@ -53,7 +53,7 @@ export default function Docs({
   const article = useRef<HTMLElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
   const sidebar = useRef<HTMLElement>(null)
-  const sidebarStateKey = `rackit-sidebar:${domain.id}`
+  const sidebarStateKey = `deckplane-sidebar:${domain.id}`
   useEffect(() => {
     if (!expandAll) return
     try {
@@ -270,7 +270,7 @@ export default function Docs({
         </button>
         <a href="/" className="brand" onClick={() => toggle(false)}>
           <Websoft9Mark width={32} height={35} />
-          Rackit
+          Deckplane
         </a>
         {headerLinks}
         <Dialog.Root
@@ -330,8 +330,8 @@ export default function Docs({
         </button>
         <a
           className="icon github"
-          href="https://github.com/Websoft9/rackit"
-          aria-label="Rackit on GitHub"
+          href="https://github.com/Websoft9/deckplane"
+          aria-label="Deckplane on GitHub"
         >
           <Github />
         </a>
@@ -525,7 +525,7 @@ export default function Docs({
                       </time>
                     </span>
                     <a
-                      href={`https://github.com/Websoft9/rackit/edit/main/docs/${pageSource.path}`}
+                      href={`https://github.com/Websoft9/deckplane/edit/main/docs/${pageSource.path}`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -559,21 +559,21 @@ export default function Docs({
         <footer className="site-footer">
           <div className="footer-meta">
             <span>
-              © 2026 Rackit powered by{' '}
+              © 2026 Deckplane powered by{' '}
               <a className="footer-inline" href="https://www.websoft9.com">
                 Websoft9
               </a>
               .
             </span>
             <nav className="footer-contribute" aria-label="Contribute">
-              <a href="https://github.com/Websoft9/rackit/blob/main/specs/governance.md">
+              <a href="https://github.com/Websoft9/deckplane/blob/main/specs/governance.md">
                 Contributing
               </a>
-              <a href="https://github.com/Websoft9/rackit/issues/new/choose">Report an issue</a>
-              <a href="https://github.com/Websoft9/rackit/issues/new?template=consumer-feedback.md">
+              <a href="https://github.com/Websoft9/deckplane/issues/new/choose">Report an issue</a>
+              <a href="https://github.com/Websoft9/deckplane/issues/new?template=consumer-feedback.md">
                 Consumer feedback
               </a>
-              <a href="https://github.com/Websoft9/rackit/blob/main/LICENSE">License</a>
+              <a href="https://github.com/Websoft9/deckplane/blob/main/LICENSE">License</a>
             </nav>
           </div>
         </footer>

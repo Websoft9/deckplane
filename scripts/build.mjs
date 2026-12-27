@@ -358,7 +358,7 @@ write(
   [
     '# Websoft9 Design System',
     '',
-    '> Rackit is the shared design system for Websoft9 brand, marketing pages and product UIs.',
+    '> Deckplane is the shared design system for Websoft9 brand, marketing pages and product UIs.',
     '> Use the linked documentation before generating UI or code. Guidance is English-only; examples use local sample data.',
     '> Verify capabilities and package versions against the target release.',
     '',

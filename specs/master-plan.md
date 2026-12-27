@@ -1,6 +1,6 @@
 # Websoft9 design system plan
 
-Read [Rackit’s design philosophy](../docs/brand/primitives/introduction.mdx). Apply `design.philosophy` and `design.principles` before styling a view.
+Read [Deckplane’s design philosophy](../docs/brand/primitives/introduction.mdx). Apply `design.philosophy` and `design.principles` before styling a view.
 
 Start with the [approved Websoft9 positioning](../docs/brand/primitives/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 

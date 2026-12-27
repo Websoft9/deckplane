@@ -17,4 +17,4 @@ List commands run and link relevant screenshot, keyboard or assistive technology
 - Changeset or site release-note entry (or why no release note is needed):
 - Compatibility, migration and rollback (when applicable):
 
-See [Continuous governance](https://github.com/Websoft9/rackit/blob/main/specs/governance.md) for responsibilities and checks.
+See [Continuous governance](https://github.com/Websoft9/deckplane/blob/main/specs/governance.md) for responsibilities and checks.

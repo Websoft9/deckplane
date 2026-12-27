@@ -27,12 +27,12 @@ export async function generateMetadata({ params }: Props) {
   const { url, page, redirect } = await article(params)
   if (redirect)
     return {
-      title: 'Redirecting · Rackit',
+      title: 'Redirecting · Deckplane',
       robots: { index: false },
       alternates: { canonical: redirect },
     }
   return {
-    title: `${page!.title} · Rackit`,
+    title: `${page!.title} · Deckplane`,
     description: page!.description,
     alternates: { canonical: url },
   }

@@ -44,7 +44,7 @@ e2e: ## Run browser, accessibility and visual regression tests
 build: ## Build static documentation site and Storybook
 	$(PNPM) build
 
-deploy: ## Build and deploy static assets to Cloudflare Worker (rackit)
+deploy: ## Build and deploy static assets to Cloudflare Worker (deckplane)
 	$(CLOUDFLARE_REQUIRED)
 	$(PNPM) build
 	$(CLOUDFLARE_ENV) && $(PNPM) run deploy

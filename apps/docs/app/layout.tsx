@@ -4,7 +4,7 @@ import './site.css'
 import { TranslationGate } from './TranslationGate'
 export const metadata = {
   metadataBase: new URL('https://design.websoft9.com'),
-  title: 'Rackit Design System',
+  title: 'Deckplane Design System',
   description: 'Foundations, components and patterns for Websoft9 products.',
   icons: { icon: '/mark.svg' },
 }

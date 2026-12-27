@@ -61,7 +61,7 @@ jobs:
         run: |
           curl --fail-with-body --silent --show-error \
             --request POST \
-            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/rackit/subdomain" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/deckplane/subdomain" \
             --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
             --header "Content-Type: application/json" \
             --data '{"enabled":true,"previews_enabled":true}'

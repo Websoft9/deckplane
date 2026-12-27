@@ -113,10 +113,10 @@ test('Each article has an independent HTML export and title', async ({ request }
     const response = await request.get(page.url)
     expect(response.ok(), page.url).toBe(true)
     const html = await response.text()
-    expect(html, page.url).toContain(`<title>${page.title.replaceAll('&', '&amp;')} · Rackit</title>`)
+    expect(html, page.url).toContain(`<title>${page.title.replaceAll('&', '&amp;')} · Deckplane</title>`)
     expect(html, page.url).toContain('<article class="doc">')
     expect(html).toContain(`href="https://design.websoft9.com${page.url}"`)
-    expect(html).toContain(`href="https://github.com/Websoft9/rackit/edit/main/docs/${page.path}"`)
+    expect(html).toContain(`href="https://github.com/Websoft9/deckplane/edit/main/docs/${page.path}"`)
     for (const [, href] of html.matchAll(/<a\b[^>]* href="([^"]+)"/g)) {
       expect(href, page.url).not.toMatch(/^\/(?:#|docs\/)|[?&]area=/)
       if (/^\/(brand|marketing|product|resources)\//.test(href))
@@ -179,7 +179,7 @@ test('Markdown pages show the last updated date and source edit link', async ({ 
   await expect(meta.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/)
   await expect(meta.getByRole('link', { name: 'Edit on GitHub' })).toHaveAttribute(
     'href',
-    'https://github.com/Websoft9/rackit/edit/main/docs/product/installation.mdx',
+    'https://github.com/Websoft9/deckplane/edit/main/docs/product/installation.mdx',
   )
   const tocWidth = await page
     .getByRole('navigation', { name: 'On this page' })

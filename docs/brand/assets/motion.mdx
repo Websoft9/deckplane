@@ -7,7 +7,7 @@ ruleIds:
   - brand.motion
 ---
 
-Motion shows what changed and where it went. In Rackit it serves feedback and continuity rather than decoration: it confirms an action, keeps a result in context and makes a change easier to follow. Use it sparingly across interfaces, [visual elements](/brand/assets/elements/), [illustrations](/brand/assets/illustrations/), [diagrams](/brand/assets/diagrams/) and recorded brand material. Motion never carries meaning alone; the state, result and next action stay readable when motion is off.
+Motion shows what changed and where it went. In Deckplane it serves feedback and continuity rather than decoration: it confirms an action, keeps a result in context and makes a change easier to follow. Use it sparingly across interfaces, [visual elements](/brand/assets/elements/), [illustrations](/brand/assets/illustrations/), [diagrams](/brand/assets/diagrams/) and recorded brand material. Motion never carries meaning alone; the state, result and next action stay readable when motion is off.
 
 Related guidance: [Motion on marketing pages](/marketing/foundations/motion/) · [Accessibility](/brand/primitives/accessibility/) · [Design tokens](/brand/primitives/tokens/)
 
@@ -21,7 +21,7 @@ Related guidance: [Motion on marketing pages](/marketing/foundations/motion/) ·
 
 ## Timing and easing
 
-Rackit exposes one shared duration for short feedback:
+Deckplane exposes one shared duration for short feedback:
 
 | Token | Value | Use for |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Rackit exposes one shared duration for short feedback:
 
 Use the token in CSS and reuse the transitions already defined in `@websoft9/styles/theme.css` and shared controls. Do not add page-local values such as `200ms` or `300ms`, and do not stretch this token into long page or diagram choreography. If a new duration is truly required, add it to `docs/brand/primitives/base.json`, regenerate the tokens and document where it applies.
 
-Easing should match the change: decelerate when content arrives, accelerate when it leaves and keep constant-rate progress linear. Rackit does not currently expose a shared easing token, and existing short feedback uses the browser default ease. Do not introduce custom `cubic-bezier` curves, springs or bounce in consumer styles until shared easing values exist.
+Easing should match the change: decelerate when content arrives, accelerate when it leaves and keep constant-rate progress linear. Deckplane does not currently expose a shared easing token, and existing short feedback uses the browser default ease. Do not introduce custom `cubic-bezier` curves, springs or bounce in consumer styles until shared easing values exist.
 
 Transitions should target the property that changed instead of `all`:
 
