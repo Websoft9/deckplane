@@ -4,7 +4,6 @@
   "dependencies": {
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
-    "@websoft9/blocks": "workspace:^",
     "@websoft9/brand": "workspace:^",
     "@websoft9/components": "workspace:^",
     "@websoft9/styles": "workspace:^",

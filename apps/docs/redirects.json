@@ -12,6 +12,8 @@
   "/marketing/blocks/faq/": "/marketing/sections/faq/",
   "/marketing/blocks/cta/": "/marketing/sections/cta/",
   "/marketing/blocks/footer/": "/marketing/sections/footer/",
+  "/marketing/elements/": "/marketing/components/shared-controls/",
+  "/marketing/elements/layout/": "/marketing/components/shared-controls/",
   "/product/foundations/tokens/": "/brand/primitives/tokens/",
   "/product/foundations/interaction/": "/brand/primitives/accessibility/",
   "/product/foundations/accessibility/": "/brand/primitives/accessibility/",

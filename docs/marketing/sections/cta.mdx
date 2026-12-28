@@ -1,8 +1,39 @@
 ---
 title: CTA
-order: 60
+description: Name the next destination and repeat one primary action at the decision point.
+order: 140
+sources:
+  - layout: Flat action band
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/cta.mdx; apps/docs/app/SectionShowcase.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Use `title` to summarize the decision. Put one primary link in `children` and tell the visitor exactly where the link leads.
+A CTA answers **“What happens next?”** Use it once near the end of a marketing page, after the evidence and limits. Keep one primary destination and a short explanation of where the link leads.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Follow [marketing colors](/marketing/foundations/colors/) and [brand voice](/brand/editorial/voice/). Use a flat wash surface and one primary button. Do not repeat the same primary action in every preceding section.
+
+## Flat action band
+
+Place the decision sentence and one supporting line beside the primary action. On narrow screens, stack the copy above the action and keep the destination visible.
+
+<CtaDemo />
+
+The reference implementation uses a short section heading and one primary action. The consuming application owns the route and any selected state. Hand off to [Product UI](/product/) before configuration, payment or confirmation begins. Adapt this markup in the consuming site; sections are not distributed as a package or registry item.
+
+## Compose and check
+
+- Read the button label without the heading. Does it name the destination?
+- Keep one primary action; present a secondary route as an outline button or text link.
+- At 375 px and 1440 px in both themes and languages, check that the button wraps without clipping and follows the copy in reading order.
+- Follow the link and confirm the destination matches the promise and preserves the visitor’s choice.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

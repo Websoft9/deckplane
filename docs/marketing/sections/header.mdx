@@ -1,8 +1,39 @@
 ---
 title: Header
+description: Orient visitors with the brand, a short set of destinations and one clear entry.
 order: 10
+sources:
+  - layout: Standard navigation bar
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/header.mdx; apps/docs/app/SectionShowcase.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Set `brand` to the approved name. Put the most useful destinations in `children`. Keep the catalog and pricing links reachable when the navigation wraps.
+A header answers **“Where am I, and where can I go next?”** Use one header at the top of a marketing page. Keep the brand recognizable and the destinations short.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Follow [engineering clarity](/brand/primitives/introduction/#engineering-clarity). Use a flat surface, a 1px boundary and one primary entry. Do not turn the header into a second call-to-action section.
+
+## Standard navigation bar
+
+Use a clear brand mark at the start, the most useful destinations in the middle and one action at the end. Keep catalog and pricing links reachable when the navigation wraps.
+
+<HeaderDemo />
+
+The reference implementation keeps the approved brand identity separate from the navigation links. Use a real link for navigation and a button for an action. On narrow screens, let the row wrap before hiding a destination. Adapt this markup in the consuming site; sections are not distributed as a package or registry item.
+
+## Compose and check
+
+- Check that the brand name and logo keep their approved proportions and spacing.
+- Keep the navigation labels short and specific: Apps, How it works, Pricing.
+- At 375 px and 1440 px in both themes and languages, check that all links wrap without horizontal scrolling and the primary entry stays reachable.
+- Follow each link. The destination should match the label and browsing should leave resources unchanged.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

@@ -36,7 +36,7 @@ const affected = new Set()
 for (let index = 0; index + 1 < entries.length; index += 2) {
   const [status, path] = entries.slice(index, index + 2)
   changed.add(path)
-  const entry = /^packages\/(blocks|brand|components|styles|tokens|ui)\/(.+)$/.exec(path)
+  const entry = /^packages\/(brand|components|styles|tokens|ui)\/(.+)$/.exec(path)
   if (!entry || !/\.(tsx?|m?js|css|svg|json)$/.test(entry[2])) continue
   if (entry[2] === 'package.json' && status === 'M') {
     const { version: oldVersion, ...before } = JSON.parse(git('show', `${ancestor}:${path}`))

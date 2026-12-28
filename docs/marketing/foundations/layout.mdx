@@ -4,20 +4,28 @@ order: 20
 icon: LayoutGrid
 ---
 
-Group the headline, supporting evidence and primary action. Use section spacing between decisions and smaller gaps inside a feature or plan. On narrow screens, keep the explanation above its action and preserve the comparison order.
+Shared foundation: [Brand design tokens](/brand/primitives/tokens/), including [spacing](/brand/primitives/tokens/#spacing) and [page density](/brand/primitives/tokens/#choosing-page-density). This page covers how marketing pages apply them.
+
+## One section answers one question
+
+Group the heading, supporting evidence and action for one decision. Keep them closer to each other than to the next section. Use marketing section spacing between decisions and smaller spacing inside a group. Let content set the height; do not add empty space only to fill the viewport.
 
 ## Contain the page
 
-Keep marketing sections inside the shared page container and use the marketing context on the section: `data-w9="marketing"`. Read spacing, density and control height from the [shared tokens](/brand/primitives/tokens/) instead of local values.
+Keep section content inside the shared page container and use the marketing context on the page or section: `data-w9="marketing"`. Full-bleed backgrounds may extend beyond the container, but headings, comparisons and actions stay aligned to it. Read spacing, density and control height from the shared tokens instead of local values.
 
-## Separate decisions
+## Preserve comparison order
 
-Use section spacing between two decisions and smaller gaps inside a feature, form or plan. Keep the heading, its evidence and its action closer to each other than to the next section. Let content set the height of a section; do not add empty space only to fill the viewport.
+When plans or features stack on narrow screens, keep their original order and keep each price, billing period and action together. Keep the explanation above its action. On the first screen, keep the primary destination visible. Follow [Brand layout and spacing](/brand/primitives/tokens/#spacing) for grid, wrapping and overflow.
 
-## Preserve reading order
+## Use boundaries before elevation
 
-Follow [Brand layout and spacing](/brand/primitives/tokens/#spacing) for grid, wrapping and overflow. When a comparison stacks, keep plans in the same order and keep each price, billing period and action together. Keep product previews in their own context so their controls retain Product UI density.
+Define static structure with `line` and 1px borders, and group content with `surface`, `wash` or `accent`. Reserve `shadow-sm` for overlapping transient surfaces such as menus and dialogs. Do not add shadows to static sections, plan cards or feature cards.
+
+## Isolate product previews
+
+Place product previews in their own `data-w9="product"` container so their controls retain Product UI density. Keep marketing section spacing outside the preview and do not let marketing density change the controls inside it.
 
 [Compare densities](/brand/primitives/tokens/#choosing-page-density) · [Section layout](/marketing/sections/layout/) · [Template layout](/marketing/templates/layout/)
 
-**Check:** At 375 px and 1440 px, in both themes and languages, confirm there is no horizontal overflow, the primary action stays visible in the first screen and the comparison order does not change.
+**Check:** At 375 px and 1440 px, in both themes and languages, confirm there is no horizontal overflow, the primary action stays visible in the first screen, comparison order does not change, and product previews keep Product UI density.

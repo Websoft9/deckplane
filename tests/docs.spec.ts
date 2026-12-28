@@ -15,8 +15,8 @@ async function revealNavLink(page: Page, key: string) {
     await expect(area).toHaveAttribute('aria-current', 'true')
   }
   if (domain !== resources) {
-    const group = domain.groups.find((g) => g.links.includes(key))!
-    const button = page.locator('aside nav section > button').nth(domain.groups.indexOf(group))
+    const group = domain.groups.find((g) => g.links.includes(key) || g.index === key)!
+    const button = page.locator('aside nav section button').nth(domain.groups.indexOf(group))
     if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
   }
   return page.locator(`aside section a[href="${docUrl(key)}"]`)
@@ -520,8 +520,19 @@ test('all pages render and examples work', async ({ page }) => {
     await expect(page.locator('.doc > h1')).toHaveText(domain.en)
     for (const group of domain.groups) {
       if (domain !== resources) {
-        const button = page.locator('aside').getByRole('button', { name: group.en, exact: true })
+        const button = page.locator('aside').getByRole('button', {
+          name: domain.id === 'marketing' ? `Toggle ${group.en}` : group.en,
+          exact: true,
+        })
         if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+      }
+      if (group.index) {
+        const link = page.locator(`aside section a[href="${docUrl(group.index)}"]`)
+        await link.click()
+        await expect(link).toHaveAttribute('aria-current', 'page')
+        await expect(page.locator('.doc > h1')).toHaveText(entries.find((p) => p.key === group.index)!.title)
+        await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
+        visited.add(group.index)
       }
       for (const key of group.links) {
         const link = page.locator(`aside section a[href="${docUrl(key)}"]`)

@@ -39,7 +39,7 @@ export default function Docs({
   const home = id === 'overview'
   const pageSource = byKey.get(id)
   const domain = home ? domains[0] : domainFor(id)
-  const category = domain.groups.find((g) => g.links.includes(id))
+  const category = domain.groups.find((g) => g.links.includes(id) || g.index === id)
   const [dark, setDark] = useState(false),
     [menu, toggle] = useState(false),
     [search, show] = useState(false),
@@ -191,7 +191,9 @@ export default function Docs({
   if (term)
     matches.push(...pages.filter((p) => !matches.includes(p) && p.search.toLowerCase().includes(term)))
   const children =
-    pageSource && pages.filter((p) => p.url !== pageSource.url && p.url.startsWith(pageSource.url))
+    pageSource &&
+    pageSource.children !== false &&
+    pages.filter((p) => p.url !== pageSource.url && p.url.startsWith(pageSource.url))
   const areaLinks = domains.map((d) => (
     <a
       key={d.id}
@@ -364,17 +366,38 @@ export default function Docs({
                 </a>
               </section>
             ) : (
-              domain.groups.map(({ en, links }) => {
+              domain.groups.map(({ en, links, index }) => {
                 const closed = !expanded.includes(en)
                 return (
                   <section key={en}>
-                    <button
-                      aria-expanded={!closed}
-                      onClick={() => toggleGroup(en, closed)}
-                    >
-                      {en}
-                      {closed ? <ChevronRight /> : <ChevronDown />}
-                    </button>
+                    {index ? (
+                      <div className={index === id ? 'group-title active' : 'group-title'}>
+                        <Link
+                          prefetch={false}
+                          href={byKey.get(index)!.url}
+                          onClick={() => toggle(false)}
+                          aria-current={index === id ? 'page' : undefined}
+                        >
+                          {en}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${en}`}
+                          aria-expanded={!closed}
+                          onClick={() => toggleGroup(en, closed)}
+                        >
+                          {closed ? <ChevronRight /> : <ChevronDown />}
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        aria-expanded={!closed}
+                        onClick={() => toggleGroup(en, closed)}
+                      >
+                        {en}
+                        {closed ? <ChevronRight /> : <ChevronDown />}
+                      </button>
+                    )}
                     {!closed && (
                       <>
                         {links.map((slug) => {
@@ -485,7 +508,8 @@ export default function Docs({
                 <h1>{pageSource?.title}</h1>
                 <DocumentBody key={id} id={id} />
                 {pageSource?.url === domain.url
-                  ? domain.id !== 'brand' &&
+                  ? pageSource.children !== false &&
+                    domain.id !== 'brand' &&
                     domain.groups.map((g) => (
                       <section key={g.en}>
                         <h2>{g.en}</h2>

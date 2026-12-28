@@ -24,7 +24,7 @@ const coreIds = new Set(order.slice(0, 10))
 const captions: Record<string, Caption> = {
   'construction-guides': {
     label: 'Construction guides',
-    note: 'Diagonal grid and edge fade give a flat surface structure and depth.',
+    note: 'A 2:1 diagonal grid and edge fade give a flat surface structure and depth.',
   },
   'ribbon-plane': {
     label: 'Ribbon plane',
@@ -40,7 +40,7 @@ const captions: Record<string, Caption> = {
   },
   'control-loop': {
     label: 'Control loop',
-    note: 'A continuous loop from connect and choose to deploy, observe, operate, then change and recover.',
+    note: 'A thin 2:1 orbit links connect and choose to deploy, observe, operate, then change and recover. A dashed spur carries a proposal to a separate confirmation mark.',
   },
   'isometric-tile': {
     label: 'Isometric tile',
@@ -48,7 +48,7 @@ const captions: Record<string, Caption> = {
   },
   'layered-plane': {
     label: 'Layered plane',
-    note: 'Stacked planes separate app, runtime and infrastructure relationships.',
+    note: 'One view brings application windows and 2:1 resource nodes together, with a guide line showing a dependency.',
   },
   'guide-line': {
     label: 'Guide line',
@@ -56,7 +56,7 @@ const captions: Record<string, Caption> = {
   },
   'anchor-marks': {
     label: 'Anchor marks',
-    note: 'Plus marks, nodes and small cubes anchor a composition without adding meaning.',
+    note: 'Plus marks, nodes and 2:1 diamonds anchor a composition without adding meaning.',
   },
   'signal-lines': {
     label: 'Signal lines',
@@ -68,15 +68,21 @@ const captions: Record<string, Caption> = {
   },
   'accent-pattern': {
     label: 'Patterns with accents',
-    note: 'Structured plus marks, nodes and cubes add a technical texture that points back to the product.',
+    note: 'Structured plus marks, nodes, 2:1 diamonds and signal marks add a technical texture that points back to the product.',
   },
   'grid-pattern': {
     label: 'Patterns with grids',
-    note: 'Repeated diagonal grids and layered guides add depth, framework and an anchor for content-heavy layouts.',
+    note: 'Repeated 2:1 diagonal grids and open guide frames add depth, framework and an anchor for content-heavy layouts.',
   },
 }
 
-function Gallery({ items, className = 'element-gallery' }: { items: typeof brandElements; className?: string }) {
+function Gallery({
+  items,
+  className = 'element-gallery',
+}: {
+  items: typeof brandElements
+  className?: string
+}) {
   return (
     <div className={className}>
       {items.map(({ id, file, svg }) => {

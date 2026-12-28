@@ -1,18 +1,42 @@
 ---
 id: brand-blocks
-title: "Sections"
+title: 'Sections'
 order: 40
 icon: Blocks
 ruleIds:
   - brand.composition
 ---
 
-<Blocks />
+Fifteen section types cover the visitor’s path from understanding the offer to comparing options and taking the next step. Each page provides normative guidance and a local reference implementation. Sections are not distributed as a package or registry item: adapt the reference markup and styles in the consuming site. Each example uses the shared brand foundations, 1px rules, semantic surfaces, one primary destination and sample data where a product, price or metric appears.
 
-`@websoft9/blocks` · [Marketing page example →](/marketing/templates/landing-page/)
+## Section set
+
+Use this order as a selection map, not a fixed template. Keep one section per visitor question and let the [template layout](/marketing/templates/layout/) decide which types a page needs.
+
+| Section                                                                     | Visitor question                          | Representative layout                |
+| --------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------ |
+| [Header](/marketing/sections/header/)                                       | Where am I, and where can I go?           | Standard navigation bar              |
+| [Hero](/marketing/sections/hero/)                                           | What can I do here, and where next?       | Centered; Split with product preview |
+| [Logo cloud](/marketing/sections/logo-cloud/)                               | Who else uses or supports it?             | Ecosystem grid                       |
+| [Feature grid](/marketing/sections/feature-grid/)                           | How does it work, and what supports that? | Workflow ledger                      |
+| [How it works](/marketing/sections/how-it-works/)                           | What happens from here, in what order?    | Three-step rail                      |
+| [Use cases](/marketing/sections/use-cases/)                                 | Is it for someone like me?                | Role ledger                          |
+| [Product preview](/marketing/sections/product-preview/)                     | What does it look like in use?            | Workspace preview                    |
+| [Customer proof](/marketing/sections/customer-proof/)                       | Has it worked for someone else?           | Quote with metrics                   |
+| [Pricing](/marketing/sections/pricing/)                                     | What will it cost and include?            | Plan comparison                      |
+| [Comparison](/marketing/sections/comparison/)                               | Which option fits my task?                | Side-by-side table                   |
+| [Integrations / App catalog](/marketing/sections/integrations-app-catalog/) | What can I connect or run?                | App catalog grid                     |
+| [Trust & security](/marketing/sections/trust-security/)                     | How are credentials and recovery handled? | Boundary register                    |
+| [FAQ](/marketing/sections/faq/)                                             | What are the limits?                      | Split disclosures                    |
+| [CTA](/marketing/sections/cta/)                                             | What happens next?                        | Flat action band                     |
+| [Footer](/marketing/sections/footer/)                                       | Where can I find the rest?                | Link columns                         |
+
+Use [section layout](/marketing/sections/layout/) to connect any section to its neighbors and to record each layout’s source. Header, CTA and Footer complete the page composition; the other types answer the questions in between.
 
 ## Helping a visitor choose
 
 Use one headline, one primary destination and verifiable evidence. Keep campaign changes inside marketing sections. Hand off to Product UI before asking for configuration, payment or confirmation.
 
 **Check:** Follow each link. Browsing should leave resources unchanged and the destination should match the label.
+
+The examples on this site are local reference implementations for guidance. Shared controls are listed in the [component catalog](/product/components/); marketing sections are not package exports. [Marketing page example →](/marketing/templates/landing-page/)

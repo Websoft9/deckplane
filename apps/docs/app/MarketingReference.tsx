@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react'
+
+// Local reference implementations for the marketing section documentation.
+// They are not exported or distributed; copy and adapt the markup in the consuming site.
 export function Header({ brand, children }: { brand: ReactNode; children: ReactNode }) {
   return (
     <header className="w9-row">
@@ -43,7 +46,7 @@ export function Pricing({ plans }: { plans: { name: string; price: string; actio
   return (
     <div className="w9-grid">
       {plans.map((p) => (
-        <article className="w9-panel" key={p.name}>
+        <article key={p.name} className="w9-panel">
           <h3>{p.name}</h3>
           <p>{p.price}</p>
           {p.action}
@@ -56,7 +59,7 @@ export function FAQ({ items }: { items: { question: string; answer: ReactNode }[
   return (
     <section>
       {items.map((i) => (
-        <details className="w9-panel" key={i.question}>
+        <details key={i.question} className="w9-panel">
           <summary>{i.question}</summary>
           {i.answer}
         </details>

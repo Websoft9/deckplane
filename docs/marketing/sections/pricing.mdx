@@ -1,8 +1,39 @@
 ---
 title: Pricing
-order: 40
+description: Compare plans with clear prices, included scope and one next step.
+order: 90
+sources:
+  - layout: Plan comparison
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/pricing.mdx; apps/docs/app/SectionExamples.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Give each entry in `plans` a `name`, `price` and `action`. Include currency and billing period in the price. The action should carry the selected plan into review.
+Pricing answers **“What will it cost, and what is included?”** Use it after the evidence that explains how the product works.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Follow [engineering clarity](/brand/primitives/introduction/#engineering-clarity) and [marketing layout](/marketing/foundations/layout/). Keep the plan name, price, currency, billing period and included scope together. Preserve plan order when the comparison stacks on narrow screens.
+
+## Plan comparison
+
+Use a flat comparison with as many plans as the visitor actually needs to choose between. This example uses two sample plans so the difference in scope stays visible.
+
+<PricingDemo />
+
+The reference implementation gives each plan a name, price and action. In product use, the action carries the selected plan into review. This reference example uses non-interactive scope text and sample prices, so it does not imply a purchase or payment path. Read the full composition on the [reference landing page](/landing/#cost). Adapt this markup in the consuming site; sections are not distributed as a package or registry item.
+
+## Compose and check
+
+- Keep currency and billing period in the same reading unit as the amount. Do not hide a mandatory charge in a footnote.
+- Keep the explanation above its action when the layout stacks.
+- State what the price excludes, such as hosting or third-party services, before the visitor chooses.
+- At 320, 375 and 1440 px in both themes and languages, check that prices use tabular numerals, wrap without clipping and stay in the same plan order.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

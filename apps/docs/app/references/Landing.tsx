@@ -1,6 +1,6 @@
 import { ArrowRight, Boxes, Server, Activity, CircleCheck } from 'lucide-react'
 import { Button } from '@websoft9/ui'
-import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '@websoft9/blocks'
+import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '../MarketingReference'
 import { Stack } from '../Art'
 import shared from '../../.content/shared.json'
 import { localized } from '../localized'

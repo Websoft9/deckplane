@@ -103,7 +103,6 @@ Start with the [object model](specs/object-model.md) when designing a product vi
 | `@websoft9/styles`     | Scoped component styles and Tailwind CSS v4 mappings                                                          | `theme.css`, `tailwind.css` |
 | `@websoft9/ui`         | Button, Input, Select, Field, Textarea, Checkbox, Switch, Badge, Alert, Dialog, ConfirmDialog, Tabs and Table | React ESM and types         |
 | `@websoft9/components` | Apps, deployments, resource usage, logs, networking, billing and chat                                         | React ESM and types         |
-| `@websoft9/blocks`     | Header, Hero, FeatureGrid, Pricing, FAQ, CTA and Footer                                                       | React ESM and types         |
 
 For local development, see the tarball references and overrides in `dist/consumer/package.json` or the `workspace:^` dependencies in `apps/docs/package.json`. After the npm release, install the basic controls with `pnpm add @websoft9/styles @websoft9/ui`.
 

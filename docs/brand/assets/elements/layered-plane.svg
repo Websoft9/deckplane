@@ -1,30 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none">
-  <defs>
-    <linearGradient id="element-plane-top" x2=".8" y2="1">
-      <stop stop-color="#f8fbff" />
-      <stop offset=".55" stop-color="#dbe8ff" />
-      <stop offset="1" stop-color="#b9d0ff" />
-    </linearGradient>
-    <linearGradient id="element-plane-core" x1=".1" x2=".9" y2="1">
-      <stop stop-color="#84baff" />
-      <stop offset=".45" stop-color="#497cff" />
-      <stop offset="1" stop-color="#2347eb" />
-    </linearGradient>
-  </defs>
-  <ellipse cx="140" cy="142" rx="88" ry="12" fill="#1f3799" opacity=".12" />
-  <g opacity=".78">
-    <path d="M76 108L140 84L204 108L140 132Z" fill="url(#element-plane-top)" stroke="#ffffff" stroke-width="1.3" />
-    <path d="M76 108L140 132L140 141L76 117Z" fill="#1f3799" stroke="#1f3799" stroke-width="1" />
-    <path d="M204 108L140 132L140 141L204 117Z" fill="#203fc4" stroke="#1f3799" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A shared panel spans both domains. The viewport stays open at the bottom. -->
+  <path d="M31 128V31a7 7 0 0 1 7-7h204a7 7 0 0 1 7 7v97" stroke="#6290ff" stroke-width="1.5" />
+  <rect x="31" y="24" width="218" height="24" rx="7" fill="#dbe8ff" stroke="#6290ff" stroke-width="1.5" />
+  <path d="M44 36h24m6 0h10" stroke="#294fe4" stroke-width="2.5" />
+  <circle cx="236" cy="36" r="2.5" fill="#436afa" />
+
+  <!-- App windows retain their own shapes inside the shared view. -->
+  <g fill="#eff5ff" stroke="#436afa" stroke-width="1.6">
+    <rect x="53" y="65" width="40" height="29" rx="4" />
+    <rect x="78" y="104" width="40" height="29" rx="4" />
+    <path d="M53 74h40m-15 39h40" />
   </g>
-  <g opacity=".85">
-    <path d="M76 80L140 56L204 80L140 104Z" fill="url(#element-plane-top)" stroke="#ffffff" stroke-width="1.3" />
-    <path d="M76 80L140 104L140 113L76 89Z" fill="#1f3799" stroke="#1f3799" stroke-width="1" />
-    <path d="M204 80L140 104L140 113L204 89Z" fill="#203fc4" stroke="#1f3799" stroke-width="1" />
-  </g>
-  <g>
-    <path d="M76 52L140 28L204 52L140 76Z" fill="url(#element-plane-core)" stroke="#ffffff" stroke-width="1.3" />
-    <path d="M76 52L140 76L140 85L76 61Z" fill="#203fc4" stroke="#294fe4" stroke-width="1" />
-    <path d="M204 52L140 76L140 85L204 61Z" fill="#1f3799" stroke="#1f3799" stroke-width="1" />
+
+  <!-- A quiet dependency line links one app to the resource group. -->
+  <path d="M118 118h30q6 0 6-6V91q0-4 4-4h19" stroke="#6290ff" stroke-width="1.5" stroke-dasharray="3 4" />
+
+  <path d="m186 87 27-13m-27 13 27 14m0-27v27" stroke="#6290ff" stroke-width="1.5" />
+  <g fill="#dbe8ff" stroke="#436afa" stroke-width="1.6">
+    <path d="m186 81 12 6-12 6-12-6Z" />
+    <path d="m213 68 12 6-12 6-12-6Z" />
+    <path d="m213 95 12 6-12 6-12-6Z" />
   </g>
 </svg>

@@ -1,0 +1,39 @@
+---
+title: How it works
+description: Show the ordered steps from the visitor’s starting point to a visible result.
+order: 50
+sources:
+  - layout: Three-step rail
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/how-it-works.mdx; apps/docs/app/SectionShowcase.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
+---
+
+How it works answers **“What happens from here, and in what order?”** Use it after the feature grid when visitors need to understand a process before comparing plans.
+
+Use [industrial minimalism](/brand/primitives/introduction/#industrial-minimalism). Use numbered steps only when order matters, keep one task per step and show the object or result that changes.
+
+## Three-step rail
+
+Use a short ordered rail with a step number, a task title, a one-line explanation and one sample reading. Keep the rail flat with 1px rules instead of arrows or illustrations.
+
+<HowItWorksDemo />
+
+Keep each step self-contained so a template can change its length. Use real object names such as `PostgreSQL 17` and `web-01` in code style. If a step can fail, name the failed step and the next safe action in the surrounding guidance rather than hiding it in a tooltip.
+
+## Compose and check
+
+- Read only the step titles. Can you still follow the sequence?
+- Keep three to five steps; split a longer process or move detail to [FAQ](/marketing/sections/faq/).
+- At 320, 375 and 1440 px in both themes and languages, check that the steps stay in order and identifiers wrap without overflow.
+- Do not add a second primary action inside the steps.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

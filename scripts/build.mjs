@@ -86,6 +86,7 @@ write(
   `@theme inline {\n${lines(palette.light, (k) => `  --color-w9-${k}: var(--w9-color-${k});`)}\n${lines({ radius: 'radius', text: 'text', space: 'spacing', size: 'spacing', leading: 'leading', font: 'font', shadow: 'shadow' }, (group, name) => lines(base[group], (k) => (k === '$type' ? '' : `  --${name}-w9-${k}: var(--w9-${group}-${k});`)))}\n}`,
 )
 const pub = 'apps/docs/public'
+rmSync(`${pub}/r`, { recursive: true, force: true })
 mkdirSync(pub + '/r', { recursive: true })
 // The old download may still exist in checkouts built before the Markdown migration.
 rmSync(`${pub}/design-rules.json`, { force: true })
@@ -166,7 +167,7 @@ write(
   `${pub}/theme.css`,
   read('packages/styles/theme.css').replace('@websoft9/tokens/tokens.css', './tokens.css'),
 )
-for (const pkg of ['ui', 'components', 'blocks', 'brand'])
+for (const pkg of ['ui', 'components', 'brand'])
   execFileSync(
     'pnpm',
     [
@@ -232,7 +233,7 @@ for (const [file, element] of Object.entries(brandVariants)) {
   write(`${pub}/${file}`, svg)
 }
 const brandAssets = ['mark.svg', 'websoft9.svg', ...Object.keys(brandVariants)]
-const items = ['ui', 'components', 'blocks'].flatMap((pkg) => registryItems(pkg))
+const items = ['ui', 'components'].flatMap((pkg) => registryItems(pkg))
 json(
   `${pub}/items.json`,
   items.map((item) => item.name),
@@ -300,7 +301,7 @@ const mainDocs = [
     ['Typography', '/marketing/foundations/typography/'],
     ['Layout and spacing', '/marketing/foundations/layout/'],
     ['Motion', '/marketing/foundations/motion/'],
-    ['Elements', '/marketing/elements/'],
+    ['Shared controls', '/marketing/components/shared-controls/'],
     ['Components', '/marketing/components/'],
     ['Sections', 'brand-blocks'],
     ['Templates', '/marketing/templates/'],
@@ -376,7 +377,7 @@ write(
     ...componentLines,
     '',
     '## API definitions',
-    `- [Registry](${origin}/registry.json) — Installable UI, component and block source items. Component API links use ${origin}/r/<name>.json.`,
+    `- [Registry](${origin}/registry.json) — Installable UI and component source items. Component API links use ${origin}/r/<name>.json.`,
     `- [Component catalog](${origin}/component-catalog.json) — Packages, ownership, providers and usage for all components.`,
     `- [Pattern catalog](${origin}/pattern-catalog.json) — Objects, controls, steps and recovery rules for all patterns.`,
     `- [Object catalog](${origin}/object-catalog.json) — Managed objects, state dimensions and relationships.`,
@@ -388,7 +389,7 @@ write(
 )
 
 const packages = {}
-for (const pkg of ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui']) {
+for (const pkg of ['brand', 'components', 'styles', 'tokens', 'ui']) {
   const { name, version } = JSON.parse(read(`packages/${pkg}/package.json`))
   packages[name] = version
 }

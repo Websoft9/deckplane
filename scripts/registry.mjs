@@ -47,7 +47,7 @@ export function registryItems(pkg, file = 'index') {
       ts.forEachChild(node, collect)
     }
     collect(symbols.get(key))
-    const lines = pkg === 'blocks' ? [] : [`'use client'`],
+    const lines = [`'use client'`],
       dependencies = ['@websoft9/styles']
     for (const node of source.statements.filter(ts.isImportDeclaration)) {
       const imports = node.importClause.namedBindings.elements.filter((e) => used.has(e.name.text))
@@ -60,8 +60,7 @@ export function registryItems(pkg, file = 'index') {
     }
     for (const [name, node] of symbols) if (used.has(name)) lines.push(node.getText())
     const name = key.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
-    const type =
-      pkg === 'blocks' ? 'registry:block' : pkg === 'ui' ? 'registry:ui' : 'registry:component'
+    const type = pkg === 'ui' ? 'registry:ui' : 'registry:component'
     return {
       name,
       type,

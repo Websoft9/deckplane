@@ -11,7 +11,7 @@ Illustrations explain how applications and infrastructure relate. They use an in
 
 <Layers />
 
-The app, runtime and server stack above is an example of one relationship told in layers. The [folded stack compositions](/brand/assets/elements/#folded-stack-compositions) use a related silhouette for brand artwork. Use labeled layers when their order matters to the reader.
+The app, runtime and infrastructure stack above is an example of one relationship told in open layers. The [folded stack compositions](/brand/assets/elements/#folded-stack-compositions) use a related silhouette for brand artwork. Use labeled layers when their order matters to the reader.
 
 ## Illustration set
 
@@ -21,24 +21,24 @@ Ten examples of the shared visual language. Each uses isometric geometry, the We
 
 ## What to illustrate
 
-- Explain a structure, relationship or flow: app, runtime and server; the panel and provider resources; or one change across related objects.
+- Explain a structure, relationship or flow: app, runtime and infrastructure; the panel and provider resources; or one change across related objects.
 - Show one idea per illustration. If the reader needs a paragraph to decode it, split the idea or pair the illustration with nearby text.
 - Use current screenshots for steps and licensed photos for real settings. Use illustration when no screenshot or photo shows the relationship clearly.
 - Do not draw product interfaces, controls, status values or capabilities that are not verified in the target release.
 
 ## Build the illustration
 
-- Start with simple geometry: rounded isometric tiles, boards, connectors, windows, grids and nodes. Avoid mascots, cartoon characters, generic 3D blobs and unrelated decorative shapes.
+- Start with simple geometry: open isometric planes, rounded windows, 2:1 diamonds, connectors, grids and 30° folds. Avoid mascots, cartoon characters, thick hardware stacks, generic 3D blobs and unrelated decorative shapes.
 - Keep one projection direction. Show layers as separate planes with consistent spacing, edges and depth.
 - Use one main subject and a quiet background. Fade grids, guides and secondary nodes at the edges so they support the subject without competing with it.
-- Use thin, even strokes and dashed lines only for construction guides or relationships. Avoid texture, noisy detail and heavy drop shadows; use one soft shadow to ground the main stack.
+- Use thin, even strokes and dashed lines only for construction guides or relationships. Avoid texture, noisy detail and heavy drop shadows; keep surfaces flat and reserve shadows for overlapping surfaces.
 - Keep labels outside the SVG in real page text so they use the shared type tokens and can be translated. Label layers when their order or identity matters.
 - Use the supplied [logo](/brand/assets/logo/) when the mark appears in artwork. Do not redraw it or introduce another brand symbol.
 
 ## Color and surface
 
-- Build depth with the Websoft9 blue scale (`--w9-blue-50` to `--w9-blue-950`). Use light washes and glass-like fills for top or inactive layers, core blue for the main body and darker blue for edges and recessed layers.
-- Use gradients only inside illustration surfaces to show depth. Do not use the logo gradient or unrelated accent colors as decoration.
+- Build depth with the Websoft9 blue scale (`--w9-blue-50` to `--w9-blue-950`). Use light fills for top or inactive layers, core blue for the main body and darker blue for infrastructure and recessed details.
+- Keep fills flat. If a gradient is needed inside an illustration surface, use it only to show depth. Do not use the logo gradient or unrelated accent colors as decoration.
 - Place illustrations on `surface`, `wash` or `accent`, not on busy photography. Check edges, transparent fills and the white rim in both light and dark themes; adjust the artwork rather than lowering contrast.
 - Keep the illustration itself free of long copy and fake interface text.
 
@@ -53,9 +53,9 @@ Ten examples of the shared visual language. Each uses isometric geometry, the We
 
 | Example | What it shows | Source |
 | --- | --- | --- |
-| Layered app stack | App, runtime and server as three stacked planes | `apps/docs/app/Art.tsx` |
+| Layered app stack | App, runtime and infrastructure as three open layered planes | `apps/docs/app/Art.tsx` |
 | Illustration set | Ten concept scenes for apps, deployment, marketplace, panel, server, container, backup, connector, AI assistant and monitoring | `apps/docs/app/Illustrations.tsx` |
-| Layered assembly | Industrial assembly drawing for the brand introduction | `apps/docs/app/Industrial.tsx` |
+| Layered assembly | Control panel above application and infrastructure layers for the brand introduction | `apps/docs/app/Industrial.tsx` |
 | Documentation signets | Brand, product and documentation entry illustrations | `apps/docs/app/Art.tsx` |
 
 **Check:** Does the illustration make one relationship easier to understand, use the blue scale without decorative gradients, stay legible in both themes and at small width, and either describe its takeaway or hide itself from assistive technology?

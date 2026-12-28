@@ -12,7 +12,7 @@ import {
   Checkbox,
 } from '@websoft9/ui'
 import * as Cloud from '@websoft9/components'
-import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '@websoft9/blocks'
+import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from './MarketingReference'
 import {
   House,
   Rocket,
@@ -346,7 +346,13 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
         <Footer>© Websoft9</Footer>
       </div>
     ),
-    `<Hero title="${localized(positioning.headline, false)}" description="See which apps run on each server and how much capacity they use." />`,
+    `<main data-w9="marketing">
+  <section className="w9-hero">
+    <h1>${localized(positioning.headline, false)}</h1>
+    <p>See which apps run on each server and how much capacity they use.</p>
+    <a href="/product/templates/marketplace/">Browse apps</a>
+  </section>
+</main>`,
   ],
   documentation: [
     <article data-w9="documentation">
@@ -402,9 +408,7 @@ export function Content({ id }: { id: string }) {
     'confirm-dialog',
   ].includes(id)
     ? 'ui'
-    : id === 'marketing'
-      ? 'blocks'
-      : 'components'
+    : 'components'
   const components = {
     table: MarkdownTable,
     th: MarkdownHeaderCell,
@@ -455,10 +459,17 @@ export function Content({ id }: { id: string }) {
             {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
               code}
           </Code>
-          <p>
-            <a href="/product/installation/">Install packages</a> ·{' '}
-            <a href="/resources/registry/">Registry</a>
-          </p>
+          {id === 'marketing' ? (
+            <p>
+              Reference implementation only. Adapt this markup and its styles in the consuming
+              site; marketing sections are not distributed as a package or registry item.
+            </p>
+          ) : (
+            <p>
+              <a href="/product/installation/">Install packages</a> ·{' '}
+              <a href="/resources/registry/">Registry</a>
+            </p>
+          )}
         </>
       )
     },

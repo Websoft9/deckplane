@@ -157,3 +157,95 @@ export function Illustration({ id }: { id: string }) {
     </div>
   )
 }
+
+export function LayeredStack() {
+  return (
+    <svg className="stack" viewBox="0 0 500 392" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="layers-grid" width="56" height="28" patternUnits="userSpaceOnUse">
+          <path d="M0 0L56 28M0 28L56 0" stroke="#6290ff" strokeOpacity=".16" strokeWidth=".8" />
+        </pattern>
+        <radialGradient id="layers-fade">
+          <stop offset=".4" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id="layers-mask">
+          <rect width="500" height="392" fill="url(#layers-fade)" />
+        </mask>
+      </defs>
+      <g mask="url(#layers-mask)">
+        <rect width="500" height="392" fill="url(#layers-grid)" />
+        <path
+          d="M0 128L500 378M0 264L500 14"
+          stroke="#6290ff"
+          strokeOpacity=".22"
+          strokeDasharray="4 7"
+        />
+      </g>
+      <path
+        d="M250 24V368"
+        stroke="#90b4ff"
+        strokeOpacity=".45"
+        strokeWidth="1.2"
+        strokeDasharray="4 7"
+      />
+
+      <g strokeLinejoin="round">
+        <path d="M250 213L380 278L250 343L120 278Z" fill="#1d3177" stroke="#6290ff" strokeWidth="2" />
+        <path
+          d="M250 229L354 278L250 327L146 278Z"
+          stroke="#6290ff"
+          strokeOpacity=".5"
+          strokeWidth="1.2"
+          strokeDasharray="4 6"
+        />
+        <path d="M198 302L250 324L302 302" stroke="#6290ff" strokeWidth="1.4" strokeOpacity=".8" />
+        <g stroke="#90b4ff" strokeWidth="1.4">
+          <path d="M198 294L216 302L198 310L180 302Z" fill="#203fc4" />
+          <path d="M302 294L320 302L302 310L284 302Z" fill="#203fc4" />
+          <path d="M250 314L270 324L250 334L230 324Z" fill="#90b4ff" stroke="#dbe8ff" />
+        </g>
+
+        <path d="M250 145L356 198L250 251L144 198Z" fill="#294fe4" stroke="#90b4ff" strokeWidth="2" />
+        <path
+          d="M190 210L232 232M244 238L270 251M310 210L268 232M256 238L230 251"
+          stroke="#b9d0ff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeOpacity=".85"
+        />
+
+        <path d="M250 79L332 120L250 161L168 120Z" fill="#dbe8ff" stroke="#6290ff" strokeWidth="2" />
+        <g transform="matrix(1 .5 -1 .5 250 79)">
+          <rect
+            x="24"
+            y="24"
+            width="34"
+            height="34"
+            rx="5"
+            fill="#ffffff"
+            stroke="#294fe4"
+            strokeWidth="1.4"
+          />
+          <path d="M24 34H58" stroke="#b9d0ff" strokeWidth="1" />
+          <path d="M30 29H42" stroke="#294fe4" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="52" cy="29" r="1.5" fill="#6290ff" />
+          <path
+            d="M34 46L40 52L51 40"
+            stroke="#294fe4"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      </g>
+      <path
+        d="M64 88h12m-6-6v12M422 310h12m-6-6v12M72 332h8m-4-4v8"
+        stroke="#6290ff"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity=".8"
+      />
+    </svg>
+  )
+}

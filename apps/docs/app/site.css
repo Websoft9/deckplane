@@ -276,6 +276,43 @@ aside a .external {
   height: 13px;
   color: var(--muted);
 }
+aside nav .group-title {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 7px;
+  border-radius: 7px;
+  transition: background-color 150ms;
+}
+aside nav .group-title:hover {
+  background: var(--wash);
+}
+aside nav .group-title a {
+  flex: 1;
+  min-height: 32px;
+  height: auto;
+  padding: 0 12px;
+  margin-bottom: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+aside nav .group-title a,
+aside nav .group-title a:hover,
+aside nav .group-title a[aria-current] {
+  background: transparent;
+}
+aside nav .group-title.active a,
+aside nav .group-title.active button {
+  color: var(--blue);
+}
+aside nav .group-title button {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-bottom: 0;
+  justify-content: center;
+}
 aside a:hover {
   background: var(--wash);
 }

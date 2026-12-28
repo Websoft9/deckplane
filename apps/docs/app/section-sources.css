@@ -1,0 +1,76 @@
+.section-sources {
+  display: grid;
+  margin-block: var(--w9-space-md);
+  overflow: hidden;
+  border: 1px solid var(--w9-color-line);
+  border-radius: var(--w9-radius-md);
+  background: var(--w9-color-surface);
+}
+.section-source {
+  display: grid;
+  gap: var(--w9-space-md);
+  padding: var(--w9-space-md);
+  min-inline-size: 0;
+}
+.section-source + .section-source {
+  border-top: 1px solid var(--w9-color-line);
+}
+.section-source > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--w9-space-sm);
+  padding-bottom: var(--w9-space-sm);
+  border-bottom: 1px solid var(--w9-color-line);
+}
+.section-source-title {
+  margin: 0;
+  font-size: var(--w9-text-body);
+  font-weight: 600;
+  line-height: var(--w9-leading-control);
+}
+.section-source > header code {
+  padding: 2px 8px;
+  border: 1px solid var(--w9-color-line);
+  border-radius: var(--w9-radius-pill);
+  background: var(--w9-color-wash);
+  color: var(--w9-color-muted);
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-control);
+}
+.section-source dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  gap: var(--w9-space-sm) var(--w9-space-lg);
+  margin: 0;
+}
+.section-source dl > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.section-source dl > div:nth-child(2) {
+  grid-column: 1 / -1;
+}
+.section-source dt {
+  color: var(--w9-color-muted);
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-control);
+}
+.section-source dd {
+  margin: 0;
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-body);
+  overflow-wrap: anywhere;
+}
+.section-source dd code {
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+.section-source dd a {
+  color: var(--w9-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

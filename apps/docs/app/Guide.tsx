@@ -1,11 +1,6 @@
 import type { ReactNode } from 'react'
 import { Download } from 'lucide-react'
-import {
-  Websoft9Logo,
-  Websoft9LogoStacked,
-  Websoft9Mark,
-  Websoft9Wordmark,
-} from '@websoft9/brand'
+import { Websoft9Logo, Websoft9LogoStacked, Websoft9Mark, Websoft9Wordmark } from '@websoft9/brand'
 import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { documents } from '../.content'
 import type { MDXComponents } from 'mdx/types'
@@ -13,7 +8,7 @@ import { Button, Table } from '@websoft9/ui'
 import design from '@websoft9/tokens/design.json'
 import uiPackage from '../../../packages/ui/package.json'
 import shared from '../.content/shared.json'
-import { Stack } from './Art'
+import { LayeredStack } from './Art'
 import { BrandGuide } from './BrandGuide'
 import { BrandColorSwatch, BrandPalette } from './BrandColors'
 import { LocaleExamples } from './LocaleExamples'
@@ -32,6 +27,22 @@ import { DiagramGallery } from './Diagrams'
 import { EmailSignatureExample } from './TemplateExamples'
 import { BrandOverviewHero, FoldedStackCompositions, SocialCoverExample } from './BrandOverview'
 import { AssetDownload } from './AssetDownload'
+import { SectionSources } from './SectionSources'
+import { HeroDemo } from './HeroExamples'
+import { FaqDemo, FeatureGridDemo, PricingDemo } from './SectionExamples'
+import {
+  ComparisonDemo,
+  CtaDemo,
+  CustomerProofDemo,
+  FooterDemo,
+  HeaderDemo,
+  HowItWorksDemo,
+  IntegrationsCatalogDemo,
+  LogoCloudDemo,
+  ProductPreviewDemo,
+  TrustSecurityDemo,
+  UseCasesDemo,
+} from './SectionShowcase'
 import { fileStem } from './asset-utils'
 
 const { terms } = shared
@@ -196,6 +207,22 @@ function guideBlocks(page: string, zh: boolean) {
     BrandOverviewHero,
     FoldedStackCompositions,
     SocialCoverExample,
+    SectionSources: () => <SectionSources page={page} />,
+    HeroDemo,
+    FeatureGridDemo,
+    PricingDemo,
+    FaqDemo,
+    HeaderDemo,
+    FooterDemo,
+    CtaDemo,
+    LogoCloudDemo,
+    HowItWorksDemo,
+    UseCasesDemo,
+    ProductPreviewDemo,
+    CustomerProofDemo,
+    ComparisonDemo,
+    IntegrationsCatalogDemo,
+    TrustSecurityDemo,
     PackageVersion: () => (
       <>
         <p>
@@ -231,9 +258,7 @@ function guideBlocks(page: string, zh: boolean) {
           <div
             className={`logo-stage${dark ? ' is-dark' : ''}`}
             style={{
-              background: dark
-                ? palette.dark.surface.$value.hex
-                : palette.light.surface.$value.hex,
+              background: dark ? palette.dark.surface.$value.hex : palette.light.surface.$value.hex,
             }}
           >
             {preview}
@@ -249,10 +274,7 @@ function guideBlocks(page: string, zh: boolean) {
         <>
           <div className="logo-primary">
             <figure className="logo-tile">
-              <div
-                className="logo-stage"
-                style={{ background: palette.light.surface.$value.hex }}
-              >
+              <div className="logo-stage" style={{ background: palette.light.surface.$value.hex }}>
                 <Websoft9Logo width={200} height={50} title="Websoft9" />
                 {download('/websoft9.svg', 'horizontal logo', '横版标志')}
               </div>
@@ -277,9 +299,7 @@ function guideBlocks(page: string, zh: boolean) {
               </div>
               <figcaption>
                 <strong>{t('On dark surfaces', '深色背景')}</strong>
-                <span>
-                  {t('Gradient symbol with high-contrast text.', '渐变图形搭配高对比文字。')}
-                </span>
+                <span>{t('Gradient symbol with high-contrast text.', '渐变图形搭配高对比文字。')}</span>
               </figcaption>
             </figure>
           </div>
@@ -355,55 +375,55 @@ function guideBlocks(page: string, zh: boolean) {
             )}
           </div>
           <h2>{t('Clear space and scale', '安全留白与缩放')}</h2>
-        <div className="logo-scale">
-          {[24, 40, 64].map((size) => (
-            <div key={size}>
-              <div style={{ padding: size / 4 }}>
-                <Websoft9Mark width={size} height={Math.round((size * 128) / 118)} />
+          <div className="logo-scale">
+            {[24, 40, 64].map((size) => (
+              <div key={size}>
+                <div style={{ padding: size / 4 }}>
+                  <Websoft9Mark width={size} height={Math.round((size * 128) / 118)} />
+                </div>
+                <code>
+                  {size} px · {size / 4} px
+                </code>
               </div>
-              <code>
-                {size} px · {size / 4} px
-              </code>
-            </div>
-          ))}
-        </div>
-        <p>
-          {t(
-            'Symbol width · clear space per side. These sizes illustrate the ratio. Check legibility at the actual display size.',
-            '图形宽度 · 单侧留白。示例用于说明比例，交付前请按实际显示尺寸确认清晰度。',
-          )}
-        </p>
-        <Table
-          label={t('Logo placement', '标志应用场景')}
-          columns={zh ? ['场景', '使用方式'] : ['Context', 'Placement']}
-          rows={
-            zh
-              ? [
-                  ['官网首页', '首次出现用完整横版标志。背景复杂时放在纯色面板上。'],
-                  ['控制台导航', '空间紧凑时用图形标志。图标链接需提供“Websoft9 首页”等可访问名称。'],
-                  ['合作伙伴', '双方标志均保持原比例和独立留白。未经授权不得合成联合标识。'],
-                  ['应用市场', '第三方应用使用其自身标志，缺失时使用通用图标。'],
-                ]
-              : [
-                  [
-                    'Website',
-                    'Introduce the full horizontal logo. Use a solid panel over busy backgrounds.',
-                  ],
-                  [
-                    'Console navigation',
-                    'Use the symbol in tight spaces. Give an icon-only link a name such as “Websoft9 home”.',
-                  ],
-                  [
-                    'Partners',
-                    'Preserve each logo’s proportions and clear space. Obtain approval before creating a combined mark.',
-                  ],
-                  [
-                    'Marketplace',
-                    'Use the app publisher’s artwork or a generic fallback for missing logos.',
-                  ],
-                ]
-          }
-        />
+            ))}
+          </div>
+          <p>
+            {t(
+              'Symbol width · clear space per side. These sizes illustrate the ratio. Check legibility at the actual display size.',
+              '图形宽度 · 单侧留白。示例用于说明比例，交付前请按实际显示尺寸确认清晰度。',
+            )}
+          </p>
+          <Table
+            label={t('Logo placement', '标志应用场景')}
+            columns={zh ? ['场景', '使用方式'] : ['Context', 'Placement']}
+            rows={
+              zh
+                ? [
+                    ['官网首页', '首次出现用完整横版标志。背景复杂时放在纯色面板上。'],
+                    ['控制台导航', '空间紧凑时用图形标志。图标链接需提供“Websoft9 首页”等可访问名称。'],
+                    ['合作伙伴', '双方标志均保持原比例和独立留白。未经授权不得合成联合标识。'],
+                    ['应用市场', '第三方应用使用其自身标志，缺失时使用通用图标。'],
+                  ]
+                : [
+                    [
+                      'Website',
+                      'Introduce the full horizontal logo. Use a solid panel over busy backgrounds.',
+                    ],
+                    [
+                      'Console navigation',
+                      'Use the symbol in tight spaces. Give an icon-only link a name such as “Websoft9 home”.',
+                    ],
+                    [
+                      'Partners',
+                      'Preserve each logo’s proportions and clear space. Obtain approval before creating a combined mark.',
+                    ],
+                    [
+                      'Marketplace',
+                      'Use the app publisher’s artwork or a generic fallback for missing logos.',
+                    ],
+                  ]
+            }
+          />
         </>
       )
     },
@@ -442,7 +462,7 @@ function guideBlocks(page: string, zh: boolean) {
       <>
         <div className="brand-stage">
           <div>
-            <strong>{t('From app to server', '从应用到服务器')}</strong>
+            <strong>{t('From app to infrastructure', '从应用到基础设施')}</strong>
             <span>
               {t(
                 'Use layered shapes to explain how app, runtime and infrastructure fit together. Label the layers in text when their order matters.',
@@ -450,7 +470,7 @@ function guideBlocks(page: string, zh: boolean) {
               )}
             </span>
           </div>
-          <Stack />
+          <LayeredStack />
         </div>
       </>
     ),
@@ -507,12 +527,7 @@ function guideBlocks(page: string, zh: boolean) {
       <>
         <div className="demo">
           <strong>{t('Changes to web-01 were not saved.', 'web-01 的更改未保存。')}</strong>
-          <p>
-            {t(
-              'Port 443 is in use. Choose another port.',
-              '端口 443 已被占用。请选择其他端口。',
-            )}
-          </p>
+          <p>{t('Port 443 is in use. Choose another port.', '端口 443 已被占用。请选择其他端口。')}</p>
           <code>{t('Action: Change port', '操作：更改端口')}</code>
         </div>
       </>

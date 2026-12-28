@@ -1,0 +1,39 @@
+---
+title: Product preview
+description: Show a real product task in Product UI density with sample data clearly labeled.
+order: 70
+sources:
+  - layout: Workspace preview
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/product-preview.mdx; apps/docs/app/SectionShowcase.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
+---
+
+Product preview answers **“What does the product look like when I use it?”** Use it when a static claim needs visible product evidence, or when the page needs a second view after the hero.
+
+Keep the preview in its own `data-w9="product"` container so controls, type and readings keep [Product UI density](/marketing/foundations/typography/#keep-product-previews-in-product-density). Use [semantic colors](/marketing/foundations/colors/) and sample data rather than live resources.
+
+## Workspace preview
+
+Use a framed preview with a short heading, a small navigation rail and real product rows. Pair each identity with its version, server and state so the preview explains the task.
+
+<ProductPreviewDemo />
+
+Prefer real product components such as `DeploymentStatus` and `ResourceUsage` inside the preview. Keep the outer marketing section responsible for the heading and explanation. Mark the frame as sample data and keep configuration actions in [Product UI](/product/).
+
+## Compose and check
+
+- Confirm that sample data is labeled and no action in the preview performs a live change.
+- Check that status text and icons remain distinguishable in both themes.
+- At 375 px and 1440 px, check that the preview stacks after its explanation and no row scrolls sideways.
+- If you use an image instead of product components, add alternative text that names the task it shows.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

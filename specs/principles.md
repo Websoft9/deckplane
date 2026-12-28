@@ -2,7 +2,7 @@
 
 ## Industrial minimalism
 
-See [Deckplane’s design philosophy](../docs/brand/primitives/introduction.mdx) and [Design principles](../docs/brand/primitives/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Deckplane artwork and illustrates a concept, not a deployment topology. Industrial minimalism narrows to three commitments: layered systems (show application, runtime and infrastructure relationships), engineering clarity (flat surfaces, 1px rules, exact units, restrained shadows) and restrained AI (state and evidence first, proposals separate from actions, confirmation required).
+See [Deckplane’s design philosophy](../docs/brand/primitives/introduction.mdx) and [Design principles](../docs/brand/primitives/principles.mdx) for the published guidance. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Deckplane artwork and illustrates a control panel above application and infrastructure layers, not a deployment topology. Industrial minimalism narrows to three commitments: layered systems (show application, runtime and infrastructure relationships), engineering clarity (flat surfaces, 1px rules, exact units, restrained shadows) and restrained AI (state and evidence first, proposals separate from actions, confirmation required).
 
 Apply `design.philosophy` and `design.principles` with `object.state` and `ui.context`. For the [AppOS update example](product-research/appos.md), verify:
 
@@ -23,7 +23,7 @@ Apply `design.philosophy` and `design.principles` with `object.state` and `ui.co
 
 | Context         | Page elements                                              | Guidelines                                                                                                                        |
 | --------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `marketing`     | Header → Hero → FeatureGrid → Pricing → FAQ → CTA → Footer | Use one H1 and emphasize the primary action. Get prices, billing periods and currencies from the CMS.                             |
+| `marketing`     | Header → Hero → Feature grid → Pricing → FAQ → CTA → Footer | Use one H1 and emphasize the primary action. Get prices, billing periods and currencies from the CMS. Sections are reference implementations, not package exports. |
 | `product`       | Dashboard, Table, DeploymentStatus, ResourceUsage, Tabs    | Prioritize readings, status and actions. Confirm high-risk operations and preserve context on failure.                            |
 | `documentation` | Contents, headings, examples, code and next steps          | Link directly to sections and keep text selectable. On narrow screens, confine horizontal scrolling to code and table containers. |
 

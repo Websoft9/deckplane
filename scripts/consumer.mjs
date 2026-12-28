@@ -7,7 +7,7 @@ execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--pack-destinat
   stdio: 'inherit',
 })
 const packages = {}
-for (const pkg of ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui']) {
+for (const pkg of ['brand', 'components', 'styles', 'tokens', 'ui']) {
   const { version } = JSON.parse(readFileSync(`packages/${pkg}/package.json`, 'utf8'))
   packages[`@websoft9/${pkg}`] = `file:./websoft9-${pkg}-${version}.tgz`
 }
@@ -52,7 +52,7 @@ for(const [C,props] of [
   [cloud.ObjectPicker,{label:'Host',items:[],value:null,onChange:()=>{}}],
   [cloud.StatusIndicator,{axis:'Runtime',label:'Running',tone:'success'}],
 ])if(!renderToString(createElement(C,props)))throw Error('Pattern render failed');
-import {Dashboard} from '@websoft9/components';import {Hero} from '@websoft9/blocks';import {Button, Field, Textarea, Checkbox, Alert, ConfirmDialog} from '@websoft9/ui';
+import {Dashboard} from '@websoft9/components';import {Button, Field, Textarea, Checkbox, Alert, ConfirmDialog} from '@websoft9/ui';
 for (const [C,props] of [
   [Field,{label:'Notes',children:props=>createElement(Textarea,props)}],
   [Checkbox,{label:'Back up'}], [Alert,{title:'Saved'}],
@@ -61,7 +61,7 @@ for (const [C,props] of [
 import {accessSync} from 'node:fs';
 for(const id of ['tokens/tokens.css','styles/theme.css','brand/mark.svg','brand/websoft9-stacked.svg','brand/websoft9-wordmark.svg'])accessSync(new URL(import.meta.resolve('@websoft9/'+id)))
 for(const [C,props] of [[Websoft9Logo,{width:200,height:50,title:'Websoft9'}],[Websoft9Mark,{width:40,height:43}],[Websoft9Wordmark,{width:180,height:33,title:'Websoft9'}],[Websoft9LogoStacked,{width:160,height:114,title:'Websoft9'}],[Websoft9Logo,{width:200,height:50,tone:'white'}]])if(!renderToString(createElement(C,props)))throw Error('Brand logo render failed')
-for(const [C,props] of [[Button,{}],[Hero,{title:'Demo'}],[Dashboard,{servers:[{name:'db',status:'Running',cpu:5}]}]])if(!renderToString(createElement(C,props)))throw Error('render failed')`,
+for(const [C,props] of [[Button,{}],[Dashboard,{servers:[{name:'db',status:'Running',cpu:5}]}]])if(!renderToString(createElement(C,props)))throw Error('render failed')`,
   ],
   { cwd, stdio: 'inherit' },
 )

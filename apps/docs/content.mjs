@@ -25,6 +25,16 @@ const sharedSchema = z.strictObject({
   }),
   terms: z.record(z.string().min(1), z.string().min(1)),
 })
+const sectionSource = z.strictObject({
+  layout: z.string().trim().min(1),
+  origin: z.enum(['local', 'third-party']),
+  provider: z.string().trim().min(1),
+  source: z.string().trim().min(1),
+  revision: z.string().trim().min(1),
+  license: z.string().trim().min(1),
+  adaptation: z.enum(['original', 'theme', 'style', 'composition', 'custom']),
+  status: z.enum(['local-example', 'candidate', 'adapted', 'adopted']),
+})
 const metadata = z.strictObject({
   id: z
     .string()
@@ -36,8 +46,10 @@ const metadata = z.strictObject({
   order: z.number().default(1000),
   icon: z.string().default('BookOpen'),
   render: z.boolean().default(true),
+  children: z.boolean().optional(),
   ruleIds: z.array(z.string().regex(/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/)).default([]),
   shared: sharedSchema.partial().optional(),
+  sources: z.array(sectionSource).min(1).optional(),
 })
 
 async function updatedAt(path) {
@@ -163,7 +175,8 @@ export async function buildContent() {
 }
 
 function componentSummary(key) {
-  return catalog.available.find(
-    (item) => item.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase() === key,
-  )?.use ?? ''
+  return (
+    catalog.available.find((item) => item.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase() === key)
+      ?.use ?? ''
+  )
 }

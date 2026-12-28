@@ -1,8 +1,39 @@
 ---
 title: Feature grid
-order: 30
+description: Show how the product works through real tasks and visible evidence.
+order: 40
+sources:
+  - layout: Workflow ledger
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/feature-grid.mdx; apps/docs/app/SectionExamples.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Pass `features` with a short `title` and a `body` for each capability. Describe one task per card and keep the reading order meaningful when the grid stacks.
+A feature grid answers **“How does it work, and what evidence supports that?”** Use it after the hero to connect each capability to a real task.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Apply [industrial minimalism](/brand/primitives/introduction/#industrial-minimalism) and [engineering clarity](/brand/primitives/introduction/#engineering-clarity). Use product nouns, flat rows and 1px rules. Prefer one readable ledger over decorative cards or repeated icons.
+
+## Workflow ledger
+
+Use this layout when the capabilities follow an order, such as deploying an app. The step numbers carry real sequence information, and each step names the object or reading the visitor will see.
+
+<FeatureGridDemo />
+
+The reference implementation gives each item a short title and supporting body. Keep one task per item, use sample data for evidence, and preserve reading order when the items stack. See the same flow on the [reference landing page](/landing/#how) and the [section layout rules](/marketing/sections/layout/). Adapt this markup in the consuming site; sections are not distributed as a package or registry item.
+
+## Compose and check
+
+- Read the step titles without the descriptions. Can you still follow the task order?
+- Keep identifiers, versions and readings in code style; keep prices, dates and counts in their final units.
+- At 320, 375 and 1440 px in both themes and languages, check that content wraps, the steps stay in order and nothing scrolls sideways.
+- Do not repeat the page’s primary action in every item. Link the section once or let the section order carry the visitor forward.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

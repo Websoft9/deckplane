@@ -1,6 +1,6 @@
 # Component strategy
 
-Use the [component catalog](../docs/product/components/component-catalog.json) to choose an implementation. Use [component documentation](../docs/product/components/index.mdx) to decide how it should behave in the task. WDS owns visual consistency, composition and verification across all five categories.
+Use the [component catalog](../docs/product/components/component-catalog.json) to choose an implementation. Use [component documentation](../docs/product/components/index.mdx) to decide how it should behave in the task. WDS owns visual consistency, composition and verification across all four categories. Marketing sections are guidance with local reference implementations rather than distributed components; adapt them in the consuming site.
 
 ## Choose by task
 
@@ -19,7 +19,6 @@ Classify by the main contract exposed to consumers. A component can compose seve
 | `primitive` | Delegate interaction mechanics to a headless provider. WDS defines structure and action semantics. | `ConfirmDialog` uses Radix AlertDialog; the caller names the target and handles failure (`confirm.destructive`). |
 | `integration` | Delegate specialized computation or rendering to an engine. Define a narrow adapter and an accessible fallback where needed. | Evaluate a table engine when selection, sorting and filtering must work together. |
 | `domain` | WDS defines the cloud object, states and presentation. The consumer supplies normalized data, permissions and operations. | `ResourceUsage` accepts measured numbers. Callers display localized unknown text for missing data (`resource.missing-reading`). |
-| `brand` | WDS defines section layout and hierarchy. The site supplies approved copy, assets, prices and links. | `FAQ` uses native disclosure behavior within a marketing section. |
 
 For example, a server list with one action per row can use `Table` and `Button` (`table.row-action`). Consider a menu when secondary actions compete for space. That change alone does not justify a new table engine.
 

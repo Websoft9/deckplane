@@ -1,8 +1,31 @@
 ---
 title: Foundations
+description: Apply shared Brand foundations to pages that help visitors discover, compare and choose.
 order: 10
+children: false
 ---
 
-Apply Brand foundations to pages that help visitors discover, compare and choose. Use `data-w9="marketing"` for spacious sections with a clear hierarchy, supporting evidence and one primary destination.
+Marketing Foundations are the application guidance for the `marketing` context. They do not define a second design system. Shared color, type, spacing, motion, accessibility and internationalization values come from [Brand foundations](/brand/primitives/); this section explains how those foundations are applied when a visitor needs to discover, compare and choose.
 
-Start with [Brand design tokens](/brand/primitives/tokens/), [accessibility](/brand/primitives/accessibility/) and [internationalization](/brand/primitives/internationalization/). Use the Marketing UI guides for campaign color, type, layout and motion, and [brand localization](/marketing/get-started/localization/) for localized campaigns.
+Use `data-w9="marketing"` on marketing pages. Theme choice stays independent with `data-theme`. Product previews inside a marketing page keep their own `data-w9="product"` context.
+
+## Division of ownership
+
+| Shared Brand foundations | Marketing Foundations |
+| --- | --- |
+| Own the values and behavior that stay constant across websites, consoles and documentation: brand assets, color scales and semantic roles, typeface and type roles, spacing, radius, shadow, focus, control height, motion duration and easing, accessibility and internationalization. | Own the decisions that change when the task is discovery, comparison and choice: the page promise and action hierarchy, use of campaign artwork, section rhythm, grouping of evidence, comparison order and the boundary around product previews. |
+
+Token values are defined once in Brand. The `context.marketing` values live in the shared token source; Marketing guidance explains when to use them and requests changes through Brand instead of forking values locally.
+
+## What changes in marketing
+
+| Topic | Shared Brand foundation | Marketing decision |
+| --- | --- | --- |
+| [Colors](/marketing/foundations/colors/) | [Semantic color roles](/brand/primitives/colors/#semantic-color-roles) and the blue scale | Lead with one primary action. Use the blue scale in artwork, and place text on a readable solid surface when imagery or a gradient sits behind it. |
+| [Typography](/marketing/foundations/typography/) | [Typeface, roles and type scale](/brand/primitives/typography/#hierarchy-and-scale) | Reserve the display role for the main promise. Follow it with a short explanation and an action that names the destination. Test translated headlines on narrow screens. |
+| [Layout & spacing](/marketing/foundations/layout/) | [Spacing, grid and density rules](/brand/primitives/tokens/) | Use marketing section spacing between decisions and smaller gaps inside a group. Keep the claim, evidence and action together, preserve comparison order when stacked, and reset product previews to Product UI density. |
+| [Motion](/marketing/foundations/motion/) | [Motion principles and reduced-motion rules](/brand/assets/motion/) | Connect a choice in a product preview with its result. Keep the call to action available from the first frame and show the final state without animation when reduced motion is requested. |
+
+When a rule is not specific to marketing, link to Brand instead of copying it here. Use [marketing sections](/marketing/sections/) and [templates](/marketing/templates/) for page composition and the handoff to Product UI. Use [Product Foundations](/product/foundations/) for controls and readings inside an embedded product preview.
+
+Start with [Brand design tokens](/brand/primitives/tokens/), [accessibility](/brand/primitives/accessibility/) and [internationalization](/brand/primitives/internationalization/). For campaign localization, see [marketing localization](/marketing/get-started/localization/).

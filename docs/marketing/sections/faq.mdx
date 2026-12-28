@@ -1,8 +1,37 @@
 ---
 title: FAQ
-order: 50
+description: State prerequisites, limits and recovery before the final action.
+order: 130
+sources:
+  - layout: Split disclosures
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/faq.mdx; apps/docs/app/SectionExamples.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Pass `items` with a `question` and `answer`. Start each question with the visitor’s concern. Keep required terms visible outside the disclosures.
+FAQ answers **“What are the limits, and what should I know before I act?”** Use it after the evidence and comparison and before the final call to action.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Apply [explain before asking](/brand/primitives/principles/#explain-before-asking). Keep required terms, costs and consequences visible outside the disclosures. Use a question only when the answer helps the visitor judge the offer.
+
+## Split disclosures
+
+Put the section question and a short explanation beside native disclosures. The reference implementation uses native `details` and `summary` for each question and answer, then styles the rows with 1px rules instead of cards. Adapt this markup in the consuming site; sections are not distributed as a package or registry item.
+
+<FaqDemo />
+
+## Compose and check
+
+- Start each question with the visitor’s concern, not an internal category name.
+- Keep required terms, exclusions and recovery steps outside closed disclosures when they affect the decision.
+- Check keyboard operation: each summary opens with Enter or Space, and answers remain readable in both themes.
+- At 320, 375 and 1440 px in both themes and languages, check that long questions wrap and the disclosure state stays visible without color alone.
+
+## Source records
+
+<SectionSources />
+
+This layout is a local reference implementation for guidance. Record a third-party layout here before adapting it, including its provider, source, revision, license, adaptation and status.

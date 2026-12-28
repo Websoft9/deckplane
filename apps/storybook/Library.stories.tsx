@@ -14,7 +14,7 @@ import { LocaleExamples } from '../docs/app/LocaleExamples'
 import '../../packages/styles/theme.css'
 import { Badge, Button, Dialog, Input, Switch, Select, Table, Tabs } from '../../packages/ui/index'
 import * as Cloud from '../../packages/components/index'
-import * as Blocks from '../../packages/blocks/index'
+import * as MarketingReference from '../docs/app/MarketingReference'
 export default {
   title: 'Websoft9/Library',
   argTypes: {
@@ -148,12 +148,16 @@ export const Marketplace = () => (
 )
 export const Marketing = () => (
   <>
-    <Blocks.Header brand="Websoft9">Apps</Blocks.Header>
-    <Blocks.Hero title="Websoft9" description="Deploy your first application." />
-    <Blocks.FeatureGrid features={[{ title: 'Apps', body: 'Deploy from the catalog.' }]} />
-    <Blocks.Pricing plans={[{ name: 'Free', price: '$0', action: <Button>Start</Button> }]} />
-    <Blocks.FAQ items={[{ question: 'Self-hosted?', answer: 'Yes' }]} />
-    <Blocks.CTA title="Get started">Install</Blocks.CTA>
-    <Blocks.Footer>Websoft9</Blocks.Footer>
+    <MarketingReference.Header brand="Websoft9">Apps</MarketingReference.Header>
+    <MarketingReference.Hero title="Websoft9" description="Deploy your first application." />
+    <MarketingReference.FeatureGrid
+      features={[{ title: 'Apps', body: 'Deploy from the catalog.' }]}
+    />
+    <MarketingReference.Pricing
+      plans={[{ name: 'Free', price: '$0', action: <Button>Start</Button> }]}
+    />
+    <MarketingReference.FAQ items={[{ question: 'Self-hosted?', answer: 'Yes' }]} />
+    <MarketingReference.CTA title="Get started">Install</MarketingReference.CTA>
+    <MarketingReference.Footer>Websoft9</MarketingReference.Footer>
   </>
 )

@@ -11,13 +11,12 @@ const compositions = [
   {
     id: 'folded-stack',
     title: 'Full composition',
-    description: 'Three layers, recessed details and construction guides for large artwork.',
+    description: 'Three open 30° folds, recessed details and construction guides for large artwork.',
   },
   {
     id: 'folded-stack-compact',
     title: 'Compact composition',
-    description:
-      'Two layers and the same fold for small surfaces, with the grid and fine detail removed.',
+    description: 'One open 30° fold and two anchors for small surfaces.',
   },
 ].map((composition) => ({ ...composition, asset: elements.find(({ id }) => id === composition.id)! }))
 

@@ -40,7 +40,7 @@ export function ancestors(url: string) {
 // The first folder selects the area. Each subdirectory has an optional index.
 function area(id: string) {
   const root = byUrl.get(`/${id}/`)!
-  const groups = new Map<string, { en: string; order: number; links: string[] }>()
+  const groups = new Map<string, { en: string; order: number; links: string[]; index?: string }>()
   for (const page of entries) {
     if (!page.url.startsWith(root.url) || page === root) continue
     const path = page.url.slice(root.url.length, -1)
@@ -61,8 +61,10 @@ function area(id: string) {
       order = meta?.order ?? 1000
     }
     const group = groups.get(en) ?? { en, order, links: [] as string[] }
-    if (page === index && nested && (!pageGroup || page.title === en)) group.links.unshift(page.key)
-    else group.links.push(page.key)
+    if (page === index && nested && (!pageGroup || page.title === en)) {
+      if (id === 'marketing') group.index = page.key
+      else group.links.unshift(page.key)
+    } else group.links.push(page.key)
     groups.set(en, group)
   }
   return {

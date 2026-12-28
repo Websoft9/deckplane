@@ -1,0 +1,23 @@
+---
+title: Shared controls
+order: 20
+icon: MousePointer2
+---
+
+Shared controls come from `@websoft9/ui` and keep their API, keyboard behavior and examples under [Product components](/product/components/). This page covers how marketing pages apply them inside [components](/marketing/components/) and [sections](/marketing/sections/).
+
+## Forms and fields
+
+Use a [Field](/product/components/field/) for a labeled signup input and an [Alert](/product/components/alert/) for a submission error. Use [Input & select](/product/components/input/) for short answers, [Textarea](/product/components/textarea/) for context, [Checkbox](/product/components/checkbox/) for choices submitted with the form and [Switch](/product/components/switch/) only for a setting that takes effect immediately.
+
+Place a visible label above its control and keep the hint and error directly below the field they describe. Use full-width inputs in a signup form and stack long fields on narrow screens; arrange short controls in a `w9-row` only when their labels still fit when wrapped. Use shared spacing tokens for gaps between a label, its input, its hint and its error.
+
+## Actions
+
+Use a [Button](/product/components/button/) that leads to another page as a link. Place one primary action at the end of a form or plan and put secondary actions beside it as outline or text links. Allow labels to wrap and keep the minimum control height from the shared tokens. Keep the focus order the same as the visual order.
+
+## Comparing plans
+
+Use a [Badge](/product/components/badge/) beside the item it qualifies, such as a recommended plan. Use [Tabs](/product/components/tabs/) for mutually exclusive views and [Accordion](/product/components/accordion/) for independent questions, directly below the content they switch or disclose. Keep prices and cancellation terms visible without opening a [Dialog](/product/components/dialog/); do not place a Dialog in front of prices, terms or the primary destination without a clear trigger.
+
+**Check:** Tab through a signup form and a plan comparison at 375 px with a long translated label. Every control keeps its label, focus ring and action visible without horizontal scrolling. See [accessibility](/brand/primitives/accessibility/).

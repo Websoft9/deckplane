@@ -1,6 +1,25 @@
 ---
 title: Marketing UI
 description: Build websites and landing pages that help people compare and choose.
+children: false
 ---
 
-Start with the visitor’s decision. [Choose a section](/marketing/sections/) for each question they need to answer, then [preview the landing page](/landing/).
+Marketing UI builds websites, campaigns and app listings that help visitors compare and choose before handing configuration to [Product UI](/product/). [Brand](/brand/) supplies foundations and assets, `@websoft9/ui` supplies shared controls, and Marketing UI composes them into sections and templates. Sections are guidance with local reference implementations; WDS does not distribute them as a package or registry item.
+
+Start with the visitor’s decision: [choose a section](/marketing/sections/) for each question they need to answer, then [preview the landing page](/landing/).
+
+## Layers
+
+- [Templates](/marketing/templates/) order sections around one visitor decision and own the handoff to Product UI.
+- [Sections](/marketing/sections/) own one page region: heading, hierarchy and spacing. The site supplies copy, assets, prices and links.
+- [Components](/marketing/components/) repeat inside a section and complete one task, such as an application card.
+
+Shared controls come from `@websoft9/ui` and keep their canonical documentation under [Product components](/product/components/). See [Shared controls](/marketing/components/shared-controls/) for their marketing rules.
+
+## Five principles
+
+1. **Own the Brand.** Use [Websoft9’s brand](/brand/) and [marketing foundations](/marketing/foundations/) to guide typography, color, layout and motion.
+2. **Reuse shared controls.** Build with [shared controls](/product/components/) so visitors get consistent semantics, keyboard behavior and focus, then apply the [marketing rules](/marketing/components/shared-controls/).
+3. **Curate the Components.** Select and adapt proven [components](/marketing/components/) for recurring tasks. Build Websoft9-specific components when the task calls for domain knowledge.
+4. **Adopt the Sections.** Start with the documented [section](/marketing/sections/) patterns and adapt their local reference implementations in the consuming site. Use third-party layouts when they fit the content, work across screen sizes and languages, meet accessibility requirements and permit adaptation under their license.
+5. **Compose the Templates.** Use [templates](/marketing/templates/) to order sections around the visitor’s decision, from understanding the offer to comparing options and taking the next step.

@@ -4,8 +4,7 @@
     "native": "Browsers provide HTML behavior. WDS owns markup, labels and defaults.",
     "primitive": "The provider supplies interaction mechanics. WDS owns composition and defaults.",
     "integration": "The provider supplies the specialist engine. WDS reviews the adapter and fallback.",
-    "domain": "WDS owns cloud semantics and presentation. Consumers supply data and execute actions.",
-    "brand": "WDS owns marketing layout and hierarchy. Consumers supply localized content and destinations."
+    "domain": "WDS owns cloud semantics and presentation. Consumers supply data and execute actions."
   },
   "available": [
     {
@@ -231,55 +230,6 @@
       "provider": "WDS",
       "package": "@websoft9/components",
       "use": "Show messages and submit text with a caller-controlled busy state."
-    },
-    {
-      "name": "Header",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Pair brand identity with marketing navigation."
-    },
-    {
-      "name": "Footer",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Group closing content and links."
-    },
-    {
-      "name": "Hero",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Introduce the page with its main heading and primary action."
-    },
-    {
-      "name": "FeatureGrid",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Group related product benefits."
-    },
-    {
-      "name": "Pricing",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Compare plans using consumer prices and actions."
-    },
-    {
-      "name": "FAQ",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Reveal individual answers with native details and summary."
-    },
-    {
-      "name": "CTA",
-      "category": "brand",
-      "provider": "WDS",
-      "package": "@websoft9/blocks",
-      "use": "Present a next step with a section heading."
     },
     {
       "name": "Sheet",

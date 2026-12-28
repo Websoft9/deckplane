@@ -42,7 +42,7 @@ flowchart TD
     Native[Native HTML and Radix UI] --> UI
     Foundations --> UI
     Foundations --> Product[Product UI: cloud components and workflows]
-    Foundations --> Brand[Marketing UI: marketing blocks and pages]
+    Foundations --> Brand[Marketing UI: marketing sections and pages]
     UI --> Product
     UI --> Brand
     Engines[Specialist libraries as needed] -.-> Product
@@ -50,7 +50,7 @@ flowchart TD
     Brand --> Website[Website and marketplace discovery]
 ```
 
-Product UI composes `@websoft9/components` with shared controls. Marketing UI pages can compose `@websoft9/blocks` alongside those controls. The marketplace uses both: comparing apps is a Marketing UI task; deploying one is a Product UI task. Documentation is a reading context for both.
+Product UI composes `@websoft9/components` with shared controls. Marketing UI sections are guidance with local reference implementations; consuming sites adapt them alongside shared controls rather than importing a section package. The marketplace uses both: comparing apps is a Marketing UI task; deploying one is a Product UI task. Documentation is a reading context for both.
 
 ### When to add a shared control
 
@@ -60,7 +60,7 @@ Document two real consumer cases and the WDS decision they share. Try composing 
 
 `brand` and `tokens` have no runtime dependencies. `styles` uses the tokens and exposes Tailwind CSS v4 mappings through a separate entry point. Consumers can use the styles without a global reset.
 
-`ui` follows the shadcn/ui approach to composition and source distribution. It uses Radix Dialog, Tabs, Switch and Slot, and native elements for Input, Select and Table. `components` depends on `ui`. `blocks` only needs React. The static Next.js documentation site consumes the workspace packages. Storybook previews components independently with Vite.
+`ui` follows the shadcn/ui approach to composition and source distribution. It uses Radix Dialog, Tabs, Switch and Slot, and native elements for Input, Select and Table. `components` depends on `ui`. Marketing sections have no distributed package. The static Next.js documentation site consumes the workspace packages. Storybook previews components independently with Vite.
 
 `pnpm prepare:site` generates DTCG tokens, CSS and downloadable catalogs from `docs/`. Documentation components take editorial content from MDX or its data; code owns rendering and interaction. Track the original brand assets, generated package tokens and component sources in Git. JavaScript packages ship ESM and type declarations. Consuming applications supply React and React DOM.
 
@@ -86,7 +86,7 @@ Import `@websoft9/styles/theme.css` once per application. Choose one distributio
 
 Follow the [governance and compatibility process](governance.md) when planning a release. The site and installation kit include `release-manifest.json`, which maps the source commit to package versions and design assets. The site release tag and npm package versions are independent.
 
-1. Run `pnpm changeset` and describe compatibility and migration steps. All six packages share a fixed version group. CI checks builds, types, packaging, accessibility and visual changes on pushes and pull requests.
+1. Run `pnpm changeset` and describe compatibility and migration steps. All five packages share a fixed version group. CI checks builds, types, packaging, accessibility and visual changes on pushes and pull requests.
 2. Configure the Cloudflare Worker `deckplane` from `wrangler.jsonc` to serve `apps/docs/out` at the domain root. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in both `preview` and `production` GitHub environments. Grant deploy access to the Worker and its custom domain routes. Enable previews on `design.websoft9.com`. A push to `main` or a manual **Verify design system** run on `main` updates `preview.design.websoft9.com` after verification.
 3. Use [Actions → Release](../README.md#publish-a-release) on `main` for production. The dispatch SHA identifies the verified build, tag and optional npm checkout. Before deployment the workflow checks the remote tag again, rejects published versions or ambiguous drafts and prepares notes against that SHA. Only after Cloudflare accepts the upload does it create a missing tag and publish the release. Tag pushes and GitHub Release events do not start workflows.
 4. For `publish_npm`, check scope ownership and package versions. Set `NPM_TOKEN` in the `npm` environment with publish access to `@websoft9` and allow Actions to open version pull requests. Pending changesets can produce a version PR; otherwise Changesets can publish unpublished package versions. This job does not push additional package tags or create GitHub Releases. The `prerelease` flag applies only to GitHub.

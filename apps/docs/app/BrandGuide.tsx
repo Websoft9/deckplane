@@ -37,16 +37,16 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
         </div>
         <h2>{t('Compose a landing page', '组合落地页')}</h2>
         <Table
-          label={t('Marketing blocks', '营销区块')}
+          label={t('Marketing sections', '营销区块')}
           columns={
-            zh ? ['区块', '用户问题', '设计要求'] : ['Block', 'Visitor question', 'Design decision']
+            zh ? ['区块', '用户问题', '设计要求'] : ['Section', 'Visitor question', 'Design decision']
           }
           rows={
             zh
               ? [
                   ['Header / Footer', '我在哪里？', '品牌标志与可预测的导航。'],
                   ['Hero', '它能帮我做什么？', '一句具体收益和一个主要入口。'],
-                  ['FeatureGrid', '有什么依据？', '每项能力对应一个实际任务。'],
+                  ['Feature grid', '有什么依据？', '每项能力对应一个实际任务。'],
                   ['Pricing', '费用如何计算？', '从同一来源读取金额、币种和周期。'],
                   ['FAQ', '有什么限制？', '提前解释前提条件和支持范围。'],
                   ['CTA', '下一步是什么？', '链接文案准确描述目标页。'],
@@ -54,7 +54,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
               : [
                   ['Header / Footer', 'Where am I?', 'Keep identity and navigation recognizable.'],
                   ['Hero', 'What can I do?', 'Lead with one outcome and destination.'],
-                  ['FeatureGrid', 'How does it work?', 'Connect each capability to a real task.'],
+                  ['Feature grid', 'How does it work?', 'Connect each capability to a real task.'],
                   ['Pricing', 'What will it cost?', 'Read price, currency and period together.'],
                   ['FAQ', 'What are the limits?', 'State prerequisites and support boundaries.'],
                   ['CTA', 'What happens next?', 'Name the destination in the link.'],
@@ -70,7 +70,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
           <span>Marketing UI</span>
           <strong>{t('Explore PostgreSQL', '了解 PostgreSQL')}</strong>
           <Button asChild>
-            <a href="/marketing/">{t('Explore marketing blocks', '查看营销区块')}</a>
+            <a href="/marketing/">{t('Explore marketing sections', '查看营销区块')}</a>
           </Button>
         </div>
         <div data-w9="product" className="product-example w9-panel">

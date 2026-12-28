@@ -4,6 +4,22 @@ order: 10
 icon: Type
 ---
 
-Reserve the display size for the main promise. Follow it with a short explanation and a verb that describes the destination. Test the longest translated headline on a phone before choosing line breaks.
+Shared foundation: [Brand typography](/brand/primitives/typography/) and [design tokens](/brand/primitives/tokens/). This page covers how marketing pages apply them.
 
-Use the [Brand typography guide](/brand/primitives/typography/#hierarchy-and-scale) for font, weight and type roles. Keep product previews in their original density.
+## Reserve display for the main promise
+
+Use the display role for one page-level promise. Use the title role for section headings, body for explanation and small for supporting metadata. Do not introduce another display face, weight or size.
+
+## Write a short path to action
+
+Follow the promise with a short explanation and an action that names the destination. Keep the explanation close to the action it supports. Do not repeat the same claim as multiple headings.
+
+## Check translated headlines
+
+Test the longest translated headline at narrow widths before choosing line breaks. Let text wrap naturally; do not tighten Chinese tracking or force a sentence onto one line. Keep product names, versions and identifiers literal.
+
+## Keep product previews in product density
+
+Embedded product previews keep their own type hierarchy and context. Set `data-w9="product"` on the preview rather than inheriting marketing display sizes.
+
+**Check:** At 375 px and 1440 px, in both themes, both languages and 200% zoom, confirm that headings wrap without clipping, heading order remains semantic, and product previews keep Product UI density.

@@ -1,8 +1,62 @@
 ---
 title: Hero
+description: Choose how to introduce the offer and give visitors a clear next step.
 order: 20
+sources:
+  - layout: Centered
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/hero.mdx; apps/docs/app/HeroExamples.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
+  - layout: Split with product preview
+    origin: local
+    provider: Deckplane
+    source: docs/marketing/sections/hero.mdx; apps/docs/app/HeroExamples.tsx
+    revision: workspace
+    license: Apache-2.0
+    adaptation: original
+    status: local-example
 ---
 
-Use `title` to describe the outcome and `description` to explain how to achieve it. Put the primary link in `children`. Check that its label still makes sense without the headline.
+A hero answers **“What can I do here, and where do I go next?”** Use it near the top of a landing page to introduce one outcome and one primary destination.
 
-[See the block in a complete page](/marketing/templates/landing-page/)
+Apply [industrial minimalism](/brand/primitives/introduction/#industrial-minimalism): a display headline for the promise, a solid reading surface, one primary action and one supporting visual from the [brand elements](/brand/assets/elements/). Keep artwork behind or beside the copy and use the blue scale only inside artwork.
+
+## Choose a layout
+
+| Layout                                                    | When to use it                                                                                     |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [Centered](#centered)                                     | Start here when a short headline and description explain the offer on their own.                   |
+| [Split with product preview](#split-with-product-preview) | Use this when visitors need to see how the product supports the claim before they follow the link. |
+
+Both examples use the same headline, description and link so you can compare what the preview adds.
+
+## Centered
+
+Use for a straightforward offer with a clear next step. Keep the description to one short paragraph. Place the compact [folded stack](/brand/assets/elements/#folded-stack-compositions) on its deep blue band above the reading surface.
+
+<HeroDemo layout="centered" />
+
+## Split with product preview
+
+Choose a preview that illustrates the claim, such as an app shown alongside its server. Keep the preview in [Product UI density](/marketing/foundations/typography/#keep-product-previews-in-product-density) and let it stack after the copy and primary link on narrow screens.
+
+<HeroDemo layout="split" />
+
+## Compose and check
+
+The reference implementations render the page’s main `h1` for the headline, follow it with the description and primary link, and compose supporting media alongside it. The layouts above are local reference implementations for guidance. See the split layout on the [reference landing page](/landing/). Adapt the markup in the consuming site; sections are not distributed as a package or registry item.
+
+- Read the headline and link on their own. Each should make sense, and the link should lead to the named destination.
+- Keep the supporting visual quiet: one brand element or product preview, 1px rules and semantic surfaces instead of decorative shadows or extra colors.
+- Try a long translated headline at 375 px. Check that the text wraps, the link remains reachable, and the preview follows it without horizontal scrolling.
+- Use sample data in previews. If you use a screenshot, describe the evidence it adds in its alternative text or a nearby caption.
+
+## Source records
+
+<SectionSources />
+
+Neither layout copies a third-party block yet. Both are local reference implementations. Before adopting a third-party layout, add its record above with the provider, source URL, revision, license and redistribution check, adaptation level and current status.

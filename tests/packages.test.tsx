@@ -58,7 +58,7 @@ test('component catalog covers registry exports and keeps candidates separate', 
     const name = item.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const entry = read(`r/${name}.json`)
     assert.match(entry.files[0].content, new RegExp(`export (function|const) ${item.name}\\b`))
-    const pkg = item.category === 'brand' ? 'blocks' : item.category === 'domain' ? 'components' : 'ui'
+    const pkg = item.category === 'domain' ? 'components' : 'ui'
     assert.equal(item.package, `@websoft9/${pkg}`, item.name)
     assert.equal(entry.type, `registry:${pkg.replace(/s$/, '')}`, item.name)
     if (item.category === 'primitive')
@@ -159,6 +159,8 @@ test('registry and skill exports', () => {
   const read = (name: string) => readFileSync('apps/docs/public/' + name, 'utf8')
   const registry = JSON.parse(read('registry.json'))
   assert.ok(registry.items.length >= 21)
+  assert.ok(!registry.items.some((item: { type: string }) => item.type === 'registry:block'))
+  assert.ok(!catalog.available.some((item) => item.package === '@websoft9/blocks'))
   for (const item of registry.items) {
     const data = JSON.parse(read(`r/${item.name}.json`))
     assert.equal(data.name, item.name)
@@ -217,7 +219,7 @@ test('governance.release: manifest versions and paths match the distributed asse
   assert.deepEqual(
     manifest.packages,
     Object.fromEntries(
-      ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui'].map((pkg) => {
+      ['brand', 'components', 'styles', 'tokens', 'ui'].map((pkg) => {
         const { name, version } = JSON.parse(read(`packages/${pkg}/package.json`))
         return [name, version]
       }),
