@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import React from 'react'
 import {
   Websoft9Logo,
@@ -15,6 +16,12 @@ import '../../packages/styles/theme.css'
 import { Badge, Button, Dialog, Input, Switch, Select, Table, Tabs } from '../../packages/ui/index'
 import * as Cloud from '../../packages/components/index'
 import * as MarketingReference from '../docs/app/MarketingReference'
+import {
+  CardsSample,
+  MediaSample,
+  PricingDisplaySample,
+  TestimonialsSample,
+} from '../docs/app/MarketingComponentSamples'
 export default {
   title: 'Websoft9/Library',
   argTypes: {
@@ -160,4 +167,12 @@ export const Marketing = () => (
     <MarketingReference.CTA title="Get started">Install</MarketingReference.CTA>
     <MarketingReference.Footer>Websoft9</MarketingReference.Footer>
   </>
+)
+export const MarketingComponentSamples = () => (
+  <div style={{ display: 'grid', gap: 24, maxWidth: 960 }}>
+    <CardsSample />
+    <PricingDisplaySample />
+    <TestimonialsSample />
+    <MediaSample />
+  </div>
 )

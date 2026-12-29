@@ -74,7 +74,7 @@ aside nav :is(button, a) {
 }
 .brand {
   font-size: var(--w9-text-title);
-  font-weight: 700;
+  font-weight: 600;
   gap: 9px;
 }
 .domains {
@@ -139,7 +139,7 @@ aside nav :is(button, a) {
   color: var(--blue);
 }
 .resources-menu a[data-highlighted] {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--w9-color-focus);
   outline-offset: -2px;
 }
 .resources-menu a:hover svg,
@@ -164,7 +164,7 @@ aside nav section a {
   min-height: 39px;
   height: auto;
   padding-block: 6px;
-  line-height: 1.4;
+  line-height: var(--w9-leading-control);
   overflow-wrap: anywhere;
 }
 .topic-list {
@@ -313,6 +313,49 @@ aside nav .group-title button {
   margin-bottom: 0;
   justify-content: center;
 }
+aside nav .nav-subgroup {
+  margin: 0;
+}
+aside nav .nav-subgroup-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 39px;
+  height: auto;
+  margin-bottom: 2px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: var(--w9-text-sm);
+  font-weight: 400;
+  line-height: var(--w9-leading-control);
+  text-align: left;
+  transition: background-color var(--w9-duration-fast);
+}
+aside nav .nav-subgroup-toggle:hover {
+  background: var(--wash);
+}
+aside nav .nav-subgroup-toggle.active {
+  color: var(--blue);
+  font-weight: 600;
+}
+aside nav .nav-subgroup-toggle > svg:first-child {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+aside nav .nav-subgroup-toggle > svg:last-child {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+aside nav .nav-subgroup a {
+  padding-inline-start: 42px;
+}
 aside a:hover {
   background: var(--wash);
 }
@@ -322,7 +365,7 @@ aside [aria-current] {
   font-weight: 600;
 }
 main {
-  --pad: clamp(36px, 5.2vw, 96px);
+  --pad: clamp(20px, 1.7vw, 32px);
   margin-left: var(--side);
   padding: 0 var(--pad);
   outline: none !important;
@@ -602,8 +645,8 @@ main {
 }
 .doc-layout {
   display: grid;
-  grid-template-columns: minmax(0, 900px) 240px;
-  gap: clamp(28px, 3.2vw, 56px);
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: clamp(28px, 3.2vw, 48px);
   align-items: start;
   justify-content: space-between;
 }
@@ -876,7 +919,7 @@ main {
     font-size: var(--w9-text-action);
   }
   main {
-    --pad: 3.5vw;
+    --pad: clamp(20px, 2.4vw, 32px);
   }
   .bar {
     gap: 12px;
@@ -929,7 +972,7 @@ main {
   .scrim {
     position: fixed;
     inset: var(--bar) 0 0;
-    background: #09133255;
+    background: color-mix(in srgb, var(--w9-color-scrim) 60%, transparent);
     z-index: 7;
   }
   main {

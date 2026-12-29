@@ -423,7 +423,7 @@ function Gaps({ zh }: Props) {
     <>
       <p>
         {zh
-          ? 'AppOS 提供任务证据。以下组件已在 WDS 工作区实现，按原评估优先级排列。使用前请核对安装版本。'
+          ? 'AppOS 提供任务证据。以下组件已在 Deckplane 工作区实现，按原评估优先级排列。使用前请核对安装版本。'
           : 'AppOS supplies task evidence. The workspace now implements the following controls, grouped by original review priority. Check your installed version.'}
       </p>
       <a href={`https://github.com/Websoft9/AppOS/tree/${model.reference.revision}/web/src`}>

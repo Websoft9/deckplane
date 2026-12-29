@@ -1,0 +1,38 @@
+---
+title: References
+description: Use external component libraries as layout inspiration while Deckplane rules stay authoritative.
+order: 10
+icon: Compass
+---
+
+External component libraries are useful for seeing how other websites solve a visitor’s decision. They are **references, not Deckplane contracts**. [shadcnblocks](https://www.shadcnblocks.com/components) is the primary external reference for this guide; other libraries may be used when they fit the same criteria.
+
+## What to use a reference for
+
+Use external examples to compare:
+
+- how a hero, feature grid, pricing area, testimonial or footer organizes the visitor’s question;
+- how a unit handles a long title, a price or a primary action;
+- which layouts work with a short catalogue, a comparison or product evidence;
+- how the same unit stacks on a narrow screen.
+
+Do not treat an external example as approved Websoft9 UI. Its presence in a commercial library does not prove accessibility, localization, performance, brand fit or conversion quality.
+
+## Selection criteria
+
+Choose a reference only when:
+
+- the content and information hierarchy match the [section](/marketing/sections/) you are building;
+- the layout can be implemented with Deckplane tokens, `data-w9="marketing"` and `@websoft9/ui` controls;
+- product previews can be isolated in `data-w9="product"` without losing their density;
+- the implementation can wrap long English and Chinese text at 320 and 375 px;
+- keyboard focus, screen reader names and reduced motion can be preserved;
+- the license allows your intended use. Check the current terms yourself; Websoft9 does not grant a shadcnblocks or third-party license.
+
+## How to adapt
+
+Write an original implementation that follows the Deckplane rules. Use the reference to decide the composition, not to copy its classes, CSS variables, components or source into Deckplane documentation, packages or registry items.
+
+When a layout is visibly adapted from a third party, record its provider, source URL, revision, license, adaptation level and status in the section source record. Keep the reference optional: Deckplane guidance must remain usable if the external site changes or is unavailable.
+
+**Check:** Open the referenced example and the local implementation side by side. Confirm the local page uses Deckplane tokens and shared controls, keeps the visitor’s primary destination clear, has no unverified claims, and remains usable at 320 px in both themes and languages. Record the source and license when the layout is adapted.

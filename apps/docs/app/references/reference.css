@@ -15,7 +15,7 @@
 .reference .w9-btn:focus-visible,
 .reference a:focus-visible,
 .reference button:focus-visible {
-  outline: var(--w9-size-focus) solid var(--w9-color-primary);
+  outline: var(--w9-size-focus) solid var(--w9-color-focus);
   outline-offset: 2px;
 }
 .ref-tools,
@@ -48,11 +48,11 @@
 }
 .reference .ref-logo {
   font-size: var(--w9-text-title);
-  font-weight: 700;
+  font-weight: 600;
   gap: var(--w9-space-sm);
 }
 .ref-identity {
-  line-height: 1.4;
+  line-height: var(--w9-leading-control);
 }
 .ref-identity small {
   margin-top: 3px;
@@ -158,7 +158,7 @@
 .ref-metrics strong {
   grid-column: 1/-1;
   font-size: var(--w9-text-display);
-  line-height: 1.1;
+  line-height: var(--w9-leading-heading);
   color: var(--w9-color-ink);
   font-variant-numeric: tabular-nums;
 }

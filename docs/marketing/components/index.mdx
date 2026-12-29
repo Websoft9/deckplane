@@ -1,12 +1,44 @@
 ---
 title: Components
+description: Apply Deckplane rules to reusable marketing units and external layout references.
 order: 30
 ---
 
-Components combine shared controls and assets into reusable units with one task. Use them inside a [section](/marketing/sections/) when the same unit repeats, such as an application card or a plan summary.
+Components are the reusable units that repeat inside a [section](/marketing/sections/) and complete one task, such as an application card, a plan summary or a testimonial with metrics. This area provides **guidance and local reference samples only**. Deckplane does not distribute marketing components as a package or registry item.
 
-Shared controls come from `@websoft9/ui` and keep their canonical documentation under [Product components](/product/components/). See [Shared controls](/marketing/components/shared-controls/) for the marketing rules that apply inside components and sections.
+## Three roles
 
-Use the shared [App card](/product/cloud-components/app-card/) to show an application’s identity and state in a catalog preview. Keep its actions as links to the destination that completes the visitor’s choice, and keep the canonical API in Product UI.
+| Role | Responsibility |
+| --- | --- |
+| External references | provide layout inspiration and proven website patterns. [shadcnblocks](https://www.shadcnblocks.com/components) is a primary reference source, not a Deckplane dependency, endorsement or required license. |
+| Deckplane | owns the brand, tokens, shared controls, product components, implementation rules and acceptance checks. |
+| Consumer | owns the local implementation, content, routes, license, localization and maintenance. |
 
-**Check:** Replace one application with another. The name, version and state should update together while the surrounding section keeps its heading order.
+## Boundaries
+
+- Use `@websoft9/ui` for interactive controls and keep their canonical API under [Product components](/product/components/). See [Shared controls](/marketing/components/shared-controls/) for marketing usage.
+- Reuse `@websoft9/components` when a unit carries product identity, state or readings, such as [App card](/product/cloud-components/app-card/), `DeploymentStatus` and `ResourceUsage`.
+- Adapt the local reference samples in [Samples](/marketing/components/samples/cards/) or write an original implementation from the rules on these pages. Do not import or copy a third-party component library into Deckplane public examples or packages.
+- Keep page navigation, section headings and section spacing outside the component. The surrounding [section](/marketing/sections/layout/) owns them.
+
+## Guide map
+
+| Page | What it decides |
+| --- | --- |
+| [References](/marketing/components/references/) | How to choose and cite an external layout reference without making it a dependency |
+| [Layout](/marketing/components/layout/) | Internal structure, repeated alignment, slots and boundaries |
+| [Shared controls](/marketing/components/shared-controls/) | How marketing pages use `@websoft9/ui` controls |
+| [Content](/marketing/components/content/) | Field order, labels, prices, quotes, metrics and localization |
+| [Interaction](/marketing/components/interaction/) | Links, buttons, focus, keyboard, disclosure and feedback |
+| [Accessibility](/marketing/components/accessibility/) | Semantics, names, contrast, motion and verification |
+
+## Samples
+
+Each sample states the rules that are specific to Websoft9 and shows a local visual example that follows the shared foundations:
+
+- [Cards](/marketing/components/samples/cards/)
+- [Pricing display](/marketing/components/samples/pricing-display/)
+- [Testimonials](/marketing/components/samples/testimonials/)
+- [Media](/marketing/components/samples/media/)
+
+**Check:** Replace one item with a longer name, a translated status and a different price. The component keeps its field order and action reachable, uses the shared tokens in both themes, and does not introduce a horizontal scrollbar at 320 px.

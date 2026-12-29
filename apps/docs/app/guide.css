@@ -661,6 +661,9 @@
     padding: var(--w9-space-sm);
   }
 }
+.status-color-examples {
+  flex-wrap: wrap;
+}
 .brand-color-swatch {
   display: inline-block;
   width: 28px;

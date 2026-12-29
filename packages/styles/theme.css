@@ -2,11 +2,13 @@
 [data-w9],
 .w9-dialog {
   font: var(--w9-text-body)/var(--w9-leading-body) var(--w9-font-sans);
+  font-synthesis: none;
   color: var(--w9-color-ink);
   background: var(--w9-color-surface);
 }
 .w9-title {
   font-size: var(--w9-text-title);
+  font-weight: 600;
   line-height: var(--w9-leading-heading);
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -16,7 +18,7 @@
   text-wrap: wrap;
 }
 :where([data-w9] *:focus-visible, [class*='w9-']:focus-visible, .w9-dialog *:focus-visible) {
-  outline: var(--w9-size-focus) solid var(--w9-color-primary);
+  outline: var(--w9-size-focus) solid var(--w9-color-focus);
   outline-offset: var(--w9-size-focus);
 }
 .w9-btn,
@@ -202,7 +204,7 @@
 }
 .w9-overlay {
   inset: 0;
-  background: color-mix(in srgb, var(--w9-color-scrim) 40%, transparent);
+  background: color-mix(in srgb, var(--w9-color-scrim) 60%, transparent);
 }
 .w9-dialog {
   left: 50%;
@@ -293,6 +295,7 @@
 }
 .w9-hero h1 {
   font-size: var(--w9-text-display);
+  font-weight: 700;
   line-height: var(--w9-leading-heading);
   text-wrap: balance;
 }
@@ -348,7 +351,7 @@
 }
 .w9-option:is([data-highlighted], [data-focused], [data-hovered]) {
   background: var(--w9-color-accent);
-  outline: 2px solid var(--w9-color-primary);
+  outline: 2px solid var(--w9-color-focus);
   outline-offset: -2px;
 }
 .w9-option[data-disabled] {
@@ -362,7 +365,7 @@
   font-size: var(--w9-text-sm);
 }
 .w9-option[data-selected] {
-  font-weight: 700;
+  font-weight: 600;
 }
 .w9-fold {
   font: inherit;
@@ -506,7 +509,7 @@
 }
 .w9-picker-input:focus-within,
 .w9-editor .cm-focused {
-  outline: var(--w9-size-focus) solid var(--w9-color-primary);
+  outline: var(--w9-size-focus) solid var(--w9-color-focus);
   outline-offset: 2px;
 }
 .w9-picker [data-invalid],
@@ -539,7 +542,7 @@
   background: var(--w9-color-primary);
 }
 .w9-float .react-aria-CalendarCell[data-focused] {
-  outline: 2px solid var(--w9-color-ink);
+  outline: 2px solid var(--w9-color-focus);
   outline-offset: -2px;
 }
 .w9-overflow {

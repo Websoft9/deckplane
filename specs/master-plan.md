@@ -6,7 +6,7 @@ Start with the [approved Websoft9 positioning](../docs/brand/primitives/introduc
 
 People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
 
-Use the [six architecture principles and system diagram](architecture.md#architecture-principles) to decide what WDS owns, what to reuse and what stays in the consuming product.
+Use the [six architecture principles and system diagram](architecture.md#architecture-principles) to decide what Deckplane owns, what to reuse and what stays in the consuming product.
 
 ## Phase 4 · Product objects
 

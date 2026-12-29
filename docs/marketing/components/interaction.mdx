@@ -1,0 +1,28 @@
+---
+title: Interaction
+description: Preserve native links, keyboard access, focus and clear feedback inside marketing components.
+order: 50
+icon: MousePointerClick
+---
+
+Marketing components should make the next step obvious without adding interaction complexity. Keep requests, permissions, authentication and mutations in the consuming product.
+
+## Links and buttons
+
+A navigation or destination action is a real link with an `href`. A control that performs an action is a button. Do not use a clickable `div` or attach a click handler to a static card.
+
+When a whole card is a link, make the card itself the single interactive element and keep its accessible name specific to the item. Do not nest another link, checkbox or menu inside that card. If a card needs a secondary action, keep the card non-interactive and place one clearly named link or button beside its content.
+
+## Keyboard and focus
+
+Keep DOM order equal to the visual order. Every interactive element keeps the shared focus ring, works with Tab and Enter or Space, and returns focus predictably after a disclosure or overlay closes. Do not remove focus outlines, trap focus in a marketing section or rely on hover to reveal required information.
+
+Use native `details` and `summary` for a simple FAQ disclosure, or the shared [Accordion](/product/components/accordion/) when coordinated state is needed. Do not place prices, terms, warnings or the primary destination behind a Dialog, tooltip or hover-only state.
+
+## Feedback and restraint
+
+Use a [Button](/product/components/button/) that leads to another page as a link. Show an inline error with [Alert](/product/components/alert/) or [Field](/product/components/field/) when a form fails; do not leave a dead link or a control that silently does nothing. Disable a control only when the reason and next step are clear.
+
+Respect reduced motion: trigger any transition with `prefers-reduced-motion` and keep the result available immediately. Avoid carousels, autoplay, hover-only menus and scroll-jacking in components; if the content changes over time, make the controls explicit and keyboard reachable.
+
+**Check:** Tab through the component in visual order at 375 px in both themes and languages. Every link has a specific accessible name, the focus ring stays visible, Escape closes any overlay and returns focus, and no required information depends on hover or color alone.

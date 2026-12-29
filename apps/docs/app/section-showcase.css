@@ -8,7 +8,7 @@
   align-items: center;
   gap: var(--w9-space-sm);
   font-size: var(--w9-text-body);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--w9-leading-control);
 }
 .showcase-brand svg {
@@ -434,7 +434,7 @@
 .proof-metrics dd {
   margin: 0;
   font-size: var(--w9-text-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--w9-leading-heading);
   font-variant-numeric: tabular-nums;
 }
@@ -449,7 +449,7 @@
   overflow-x: visible !important;
 }
 .comparison-demo .comparison-table:focus-visible {
-  outline: var(--w9-size-focus) solid var(--w9-color-primary);
+  outline: var(--w9-size-focus) solid var(--w9-color-focus);
   outline-offset: 2px;
 }
 .comparison-demo .w9-table {

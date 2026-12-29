@@ -29,7 +29,7 @@
 .section-demo-title {
   margin: 0;
   font-size: var(--w9-text-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--w9-leading-heading);
   text-wrap: balance;
 }
@@ -97,7 +97,7 @@
 .section-demo--plans .w9-panel p {
   margin: 0;
   font-size: var(--w9-text-title);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--w9-leading-heading);
   font-variant-numeric: tabular-nums;
 }

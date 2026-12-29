@@ -15,9 +15,24 @@ async function revealNavLink(page: Page, key: string) {
     await expect(area).toHaveAttribute('aria-current', 'true')
   }
   if (domain !== resources) {
-    const group = domain.groups.find((g) => g.links.includes(key) || g.index === key)!
-    const button = page.locator('aside nav section button').nth(domain.groups.indexOf(group))
+    const group = domain.groups.find(
+      (g) =>
+        g.index === key ||
+        g.links.includes(key) ||
+        g.groups?.some((sub) => sub.links.includes(key)),
+    )!
+    const groupIndex = domain.groups.indexOf(group)
+    const button = page.locator('aside nav .nav-group-toggle').nth(groupIndex)
     if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+    const sub = group.groups?.find((sub) => sub.links.includes(key))
+    if (sub) {
+      const subButton = page
+        .locator('aside nav section.nav-group')
+        .nth(groupIndex)
+        .locator('.nav-subgroup-toggle')
+        .filter({ hasText: sub.en })
+      if ((await subButton.getAttribute('aria-expanded')) === 'false') await subButton.click()
+    }
   }
   return page.locator(`aside section a[href="${docUrl(key)}"]`)
 }
@@ -307,6 +322,14 @@ test('ui.context, layout.density and type.hierarchy isolate density and share ac
 test('Storybook serves the component explorer', async ({ page }) => {
   await page.goto('/storybook/iframe.html?id=websoft9-library--shared-foundations&viewMode=story')
   await expect(page.locator('.context-comparison section')).toHaveCount(2, { timeout: 15000 })
+  await page.evaluate(() => document.fonts.ready)
+  expect(
+    await page.evaluate(() =>
+      Array.from(document.fonts).some(
+        (face) => face.family.includes('Inter Variable') && face.status === 'loaded',
+      ),
+    ),
+  ).toBe(true)
   await page.goto('/storybook/iframe.html?id=websoft9-library--design-guides&viewMode=story')
   await expect(page.getByText('Introducing Websoft9')).toBeVisible({ timeout: 15000 })
   await page.goto('/storybook/iframe.html?id=websoft9-library--buttons&viewMode=story')
@@ -507,6 +530,44 @@ test('keyboard navigation, modal focus and switch', async ({ page }) => {
   await toggle.click()
   await expect(toggle).not.toBeChecked()
 })
+test('marketing component samples use a nested sidebar group', async ({ page }) => {
+  await page.goto('/marketing/components/samples/cards/')
+  const samples = page.locator('aside nav .nav-subgroup-toggle').filter({ hasText: 'Samples' })
+  await expect(samples).toHaveAttribute('aria-expanded', 'true')
+  const links = page
+    .locator('aside nav section.nav-group')
+    .filter({ has: page.locator('.nav-subgroup') })
+    .locator('.nav-subgroup a')
+  await expect(links).toHaveCount(4)
+  await expect(page.locator('aside a[href="/marketing/components/samples/cards/"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await samples.click()
+  await expect(samples).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('aside a[href="/marketing/components/samples/cards/"]')).toHaveCount(0)
+  await expect(page.locator('aside a[href="/marketing/components/layout/"]')).toBeVisible()
+})
+
+test('type.hierarchy keeps brand weights, prose column and tracking', async ({ page }) => {
+  await page.goto('/brand/primitives/typography/')
+  await page.evaluate(() => document.fonts.ready)
+  const measure = await page.locator('.doc .guide > p').first().evaluate((p) => {
+    const style = getComputedStyle(p)
+    return { width: p.getBoundingClientRect().width, maxInlineSize: style.maxInlineSize }
+  })
+  expect(measure.maxInlineSize).toBe('none')
+  expect(measure.width).toBeGreaterThanOrEqual(850)
+  expect(measure.width).toBeLessThanOrEqual(950)
+  await page.goto('/brand/')
+  const hero = await page.locator('.brand-overview-copy h2').evaluate((el) => {
+    const style = getComputedStyle(el)
+    return [style.fontWeight, style.letterSpacing]
+  })
+  expect(hero).toEqual(['600', 'normal'])
+  await page.goto('/product/objects/views/')
+  await expect(page.locator('.w9-title').first()).toHaveCSS('font-weight', '600')
+})
 test('all pages render and examples work', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -541,6 +602,18 @@ test('all pages render and examples work', async ({ page }) => {
         await expect(page.locator('.doc > h1')).toHaveText(entries.find((p) => p.key === key)!.title)
         await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
         visited.add(key)
+      }
+      for (const sub of group.groups ?? []) {
+        const subButton = page.locator('aside nav .nav-subgroup-toggle').filter({ hasText: sub.en }).first()
+        if ((await subButton.getAttribute('aria-expanded')) === 'false') await subButton.click()
+        for (const key of sub.links) {
+          const link = page.locator(`aside section a[href="${docUrl(key)}"]`)
+          await link.click()
+          await expect(link).toHaveAttribute('aria-current', 'page')
+          await expect(page.locator('.doc > h1')).toHaveText(entries.find((p) => p.key === key)!.title)
+          await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
+          visited.add(key)
+        }
       }
     }
   }

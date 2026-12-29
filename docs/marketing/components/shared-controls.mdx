@@ -1,10 +1,15 @@
 ---
 title: Shared controls
-order: 20
+description: Apply Websoft9 shared controls inside marketing components and sections.
+order: 30
 icon: MousePointer2
 ---
 
-Shared controls come from `@websoft9/ui` and keep their API, keyboard behavior and examples under [Product components](/product/components/). This page covers how marketing pages apply them inside [components](/marketing/components/) and [sections](/marketing/sections/).
+Shared controls come from `@websoft9/ui` and keep their API, keyboard behavior and examples under [Product components](/product/components/). They are the only interactive controls distributed for marketing pages. This page covers how marketing pages apply them inside [components](/marketing/components/) and [sections](/marketing/sections/).
+
+## Package boundary
+
+Do not fork a second Button, Field, Dialog, Tabs or Accordion implementation for marketing. Import `@websoft9/ui` into the consuming site and apply the marketing context through `data-w9="marketing"` and shared tokens. Marketing wrappers and section markup stay local.
 
 ## Forms and fields
 
@@ -16,7 +21,7 @@ Place a visible label above its control and keep the hint and error directly bel
 
 Use a [Button](/product/components/button/) that leads to another page as a link. Place one primary action at the end of a form or plan and put secondary actions beside it as outline or text links. Allow labels to wrap and keep the minimum control height from the shared tokens. Keep the focus order the same as the visual order.
 
-## Comparing plans
+## Comparing plans and revealing detail
 
 Use a [Badge](/product/components/badge/) beside the item it qualifies, such as a recommended plan. Use [Tabs](/product/components/tabs/) for mutually exclusive views and [Accordion](/product/components/accordion/) for independent questions, directly below the content they switch or disclose. Keep prices and cancellation terms visible without opening a [Dialog](/product/components/dialog/); do not place a Dialog in front of prices, terms or the primary destination without a clear trigger.
 

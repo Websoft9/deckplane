@@ -13,6 +13,7 @@ import {
   X,
   Box,
   BookOpen,
+  Folder,
 } from 'lucide-react'
 import { Button } from '@websoft9/ui'
 import { Websoft9Mark } from '@websoft9/brand'
@@ -22,6 +23,9 @@ import { pages, Content } from './catalog'
 import { domains, domainFor, legacyUrl, ancestors, resources } from './navigation'
 const DocumentBody = memo(Content)
 const byKey = new Map(pages.map((page) => [page.key, page]))
+function linksOf(group: { links: string[]; groups?: { links: string[] }[] }) {
+  return [...group.links, ...(group.groups?.flatMap((sub) => sub.links) ?? [])]
+}
 function Github() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -39,13 +43,22 @@ export default function Docs({
   const home = id === 'overview'
   const pageSource = byKey.get(id)
   const domain = home ? domains[0] : domainFor(id)
-  const category = domain.groups.find((g) => g.links.includes(id) || g.index === id)
+  const category = domain.groups.find((g) => g.index === id || linksOf(g).includes(id))
   const [dark, setDark] = useState(false),
     [menu, toggle] = useState(false),
     [search, show] = useState(false),
     [query, type] = useState(''),
     [expanded, expand] = useState<string[]>(
-      expandAll ? domain.groups.map((g) => g.en) : category ? [category.en] : [],
+      expandAll
+        ? domain.groups.map((g) => g.en)
+        : category
+          ? [
+              category.en,
+              ...(category.groups
+                ?.filter((sub) => sub.links.includes(id))
+                .map((sub) => `${category.en}/${sub.en}`) ?? []),
+            ]
+          : [],
     ),
     [toc, setToc] = useState<{ id: string; text: string; level: number }[]>([]),
     [activeHeading, setActiveHeading] = useState('')
@@ -366,12 +379,13 @@ export default function Docs({
                 </a>
               </section>
             ) : (
-              domain.groups.map(({ en, links, index }) => {
+              domain.groups.map(({ en, links, index, groups }) => {
                 const closed = !expanded.includes(en)
+                const active = index === id || linksOf({ links, groups }).includes(id)
                 return (
-                  <section key={en}>
+                  <section className="nav-group" key={en}>
                     {index ? (
-                      <div className={index === id ? 'group-title active' : 'group-title'}>
+                      <div className={active ? 'group-title active' : 'group-title'}>
                         <Link
                           prefetch={false}
                           href={byKey.get(index)!.url}
@@ -382,6 +396,7 @@ export default function Docs({
                         </Link>
                         <button
                           type="button"
+                          className="nav-group-toggle"
                           aria-label={`Toggle ${en}`}
                           aria-expanded={!closed}
                           onClick={() => toggleGroup(en, closed)}
@@ -391,6 +406,8 @@ export default function Docs({
                       </div>
                     ) : (
                       <button
+                        type="button"
+                        className="nav-group-toggle"
                         aria-expanded={!closed}
                         onClick={() => toggleGroup(en, closed)}
                       >
@@ -413,6 +430,49 @@ export default function Docs({
                               <Icon />
                               {title === en ? 'Overview' : title}
                             </Link>
+                          )
+                        })}
+                        {groups?.map((sub) => {
+                          const subKey = `${en}/${sub.en}`
+                          const subClosed = !expanded.includes(subKey)
+                          const subActive = sub.links.includes(id)
+                          return (
+                            <div className="nav-subgroup" key={sub.en}>
+                              <button
+                                type="button"
+                                className={
+                                  subActive
+                                    ? 'nav-subgroup-toggle active'
+                                    : 'nav-subgroup-toggle'
+                                }
+                                aria-expanded={!subClosed}
+                                onClick={() => toggleGroup(subKey, subClosed)}
+                              >
+                                <Folder aria-hidden />
+                                <span>{sub.en}</span>
+                                {subClosed ? (
+                                  <ChevronRight aria-hidden />
+                                ) : (
+                                  <ChevronDown aria-hidden />
+                                )}
+                              </button>
+                              {!subClosed &&
+                                sub.links.map((slug) => {
+                                  const { title, url, icon: Icon } = byKey.get(slug)!
+                                  return (
+                                    <Link
+                                      prefetch={false}
+                                      key={slug}
+                                      href={url}
+                                      onClick={() => toggle(false)}
+                                      aria-current={slug === id ? 'page' : undefined}
+                                    >
+                                      <Icon />
+                                      {title}
+                                    </Link>
+                                  )
+                                })}
+                            </div>
                           )
                         })}
                       </>
@@ -514,7 +574,7 @@ export default function Docs({
                       <section key={g.en}>
                         <h2>{g.en}</h2>
                         <div className="topic-list">
-                          {g.links.map((key) => {
+                          {linksOf(g).map((key) => {
                             const p = byKey.get(key)!
                             return (
                               <a key={key} href={p.url}>

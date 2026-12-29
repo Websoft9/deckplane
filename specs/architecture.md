@@ -4,12 +4,12 @@
 
 Websoft9 owns the experience across products. Choose how much code to maintain by identifying the decision each layer needs to enforce.
 
-1. **Own the Design.** Define brand assets, tokens, typography, density, motion and visual states in WDS. Give Product UI and Marketing UI room to use those foundations differently.
+1. **Own the Design.** Define brand assets, tokens, typography, density, motion and visual states in Deckplane. Give Product UI and Marketing UI room to use those foundations differently.
 2. **Reuse the Behavior.** Start with native HTML and existing controls. Use accessible headless primitives for complex interactions. Evaluate specialist libraries when a task requires them. Verify keyboard and assistive technology behavior after composition.
 3. **Build the Domain.** Invest in Websoft9 objects and workflows: application identity, deployment progress, resource readings and failure recovery. Keep requests, permissions and retries in the consuming product.
 4. **Standardize the Experience.** Define consistent labels, states, consequences and recovery actions across surfaces. For example, a missing CPU reading must remain distinguishable from a measured zero in both a dashboard and a server detail view.
 5. **Share the Knowledge.** `docs/` is the sole source for published design guidance and its structured data, including tokens and catalogs. Keep prose and data together. Build the site and machine-readable artifacts from that source. `specs/` holds indexes, research and decision records.
-6. **Learn from Products.** Observe real tasks, recurring interactions, domain objects and operational constraints. Remove product-specific details and validate the shared requirement. WDS governs visual standards, interaction contracts and accessibility. Consumers adopt those decisions and report results.
+6. **Learn from Products.** Observe real tasks, recurring interactions, domain objects and operational constraints. Remove product-specific details and validate the shared requirement. Deckplane governs visual standards, interaction contracts and accessibility. Consumers adopt those decisions and report results.
 
 ## Product feedback
 
@@ -18,8 +18,8 @@ flowchart LR
   Product[AppOS and other consumers] --> Evidence[Task and source evidence]
   Evidence --> Decision{Shared requirement?}
   Decision -->|One product| Local[Keep local]
-  Decision -->|Reusable| Spec[WDS object or interaction rule]
-  Spec --> Example[Prototype with WDS foundations]
+  Decision -->|Reusable| Spec[Deckplane object or interaction rule]
+  Spec --> Example[Prototype with Deckplane foundations]
   Example --> Review[Verify accessibility and consumer cases]
   Review --> Product
 ```
@@ -32,8 +32,8 @@ Arrows show how decisions and capabilities reach a user experience. See [package
 
 ```mermaid
 flowchart TD
-    WDS[Websoft9 Design System] --> Knowledge[Design knowledge]
-    WDS --> Implementation[Shared implementation]
+    Deckplane[Websoft9 Design System] --> Knowledge[Design knowledge]
+    Deckplane --> Implementation[Shared implementation]
     Knowledge --> Docs[docs/: guidance and structured data]
     Docs --> Artifacts[Site, catalogs and design tokens]
     Artifacts --> Foundations
@@ -54,7 +54,7 @@ Product UI composes `@websoft9/components` with shared controls. Marketing UI se
 
 ### When to add a shared control
 
-Document two real consumer cases and the WDS decision they share. Try composing existing controls first. Add a wrapper when it enforces a useful contract, such as a consistent destructive action or an accessible field error. If a library's public API and theme already meet the need, document its use and keep the integration local until reuse is established. Record the decision and its verification in the pull request.
+Document two real consumer cases and the Deckplane decision they share. Try composing existing controls first. Add a wrapper when it enforces a useful contract, such as a consistent destructive action or an accessible field error. If a library's public API and theme already meet the need, document its use and keep the integration local until reuse is established. Record the decision and its verification in the pull request.
 
 ## Package dependencies
 

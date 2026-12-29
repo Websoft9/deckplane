@@ -72,6 +72,7 @@
   --w9-color-success: #06754b;
   --w9-color-warning: #935000;
   --w9-color-danger: #be233d;
+  --w9-color-focus: #294fe4;
 }
 [data-theme="dark"] {
   --w9-color-primary: #90b4ff;
@@ -82,18 +83,19 @@
   --w9-color-on-danger: #111829;
   --w9-color-log: #0c1528;
   --w9-color-on-log: #ecf2ff;
-  --w9-color-scrim: #030813;
+  --w9-color-scrim: #000000;
   --w9-color-on-primary: #0b1633;
   --w9-color-ink: #f2f5ff;
   --w9-color-muted: #b1bfd7;
   --w9-color-surface: #111829;
   --w9-color-wash: #192338;
-  --w9-color-line: #303e59;
+  --w9-color-line: #3a4966;
   --w9-color-control: #8596b3;
   --w9-color-accent: #20345d;
   --w9-color-success: #57dfad;
   --w9-color-warning: #ffc76e;
   --w9-color-danger: #ff93a4;
+  --w9-color-focus: #90b4ff;
 }
 [data-w9="product"] {
 

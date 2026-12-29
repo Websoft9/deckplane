@@ -1,10 +1,10 @@
 {
   "version": 1,
   "ownership": {
-    "native": "Browsers provide HTML behavior. WDS owns markup, labels and defaults.",
-    "primitive": "The provider supplies interaction mechanics. WDS owns composition and defaults.",
-    "integration": "The provider supplies the specialist engine. WDS reviews the adapter and fallback.",
-    "domain": "WDS owns cloud semantics and presentation. Consumers supply data and execute actions."
+    "native": "Browsers provide HTML behavior. Deckplane owns markup, labels and defaults.",
+    "primitive": "The provider supplies interaction mechanics. Deckplane owns composition and defaults.",
+    "integration": "The provider supplies the specialist engine. Deckplane reviews the adapter and fallback.",
+    "domain": "Deckplane owns cloud semantics and presentation. Consumers supply data and execute actions."
   },
   "available": [
     {
@@ -101,133 +101,133 @@
     {
       "name": "DeploymentStatus",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Show a normalized deployment state with an icon and text."
     },
     {
       "name": "ServerStatus",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Show server state using the DeploymentStatus alias."
     },
     {
       "name": "BackupStatus",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Show backup state using the DeploymentStatus alias."
     },
     {
       "name": "AppLogo",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Display application artwork or a fallback icon."
     },
     {
       "name": "AppVersion",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Identify a version beside the application name."
     },
     {
       "name": "AppCard",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Group application identity, version and consumer content."
     },
     {
       "name": "ResourceUsage",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Display a measured percentage. Render missing readings separately in the caller."
     },
     {
       "name": "Dashboard",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Compare server states and measured CPU values."
     },
     {
       "name": "LogViewer",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Display redacted log lines."
     },
     {
       "name": "Terminal",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Combine a log view with a command callback. No terminal emulation."
     },
     {
       "name": "CloudProvider",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Identify the provider and region together."
     },
     {
       "name": "RegionSelector",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Select a region from consumer options."
     },
     {
       "name": "EnvironmentVariable",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Enter a key and masked value."
     },
     {
       "name": "DomainBinding",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Enter a domain for the consumer to validate."
     },
     {
       "name": "PortMapping",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Pair host and container ports."
     },
     {
       "name": "DeploymentTimeline",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "List deployment steps and their states in order."
     },
     {
       "name": "SubscriptionPlan",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Summarize a subscription and its formatted price."
     },
     {
       "name": "CustomerPortal",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Present the current plan and invoice downloads."
     },
     {
       "name": "AiChat",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "package": "@websoft9/components",
       "use": "Show messages and submit text with a caller-controlled busy state."
     },
@@ -254,7 +254,7 @@
       "package": "@websoft9/components",
       "use": "Show a stable identifier and scope beside a name.",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "priority": "P0",
       "when": "Lists and pickers must disambiguate same-name records by type and scope."
     },
@@ -263,7 +263,7 @@
       "package": "@websoft9/components",
       "use": "Select an eligible reference and offer inline creation.",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "priority": "P1",
       "when": "A searchable relation needs eligibility, scope, selection and an optional inline creation callback."
     },
@@ -272,7 +272,7 @@
       "package": "@websoft9/components",
       "use": "Pair a dimension with a localized state and observation time.",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "priority": "P0",
       "when": "Multiple subjects require explicit state dimensions with observation time and freshness."
     },
@@ -281,7 +281,7 @@
       "package": "@websoft9/components",
       "use": "Preserve attempt outcomes, timing and retry actions.",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "priority": "P1",
       "when": "A failed step and separate retries need timestamps and history across workflows and deployments."
     },
@@ -290,7 +290,7 @@
       "package": "@websoft9/components",
       "use": "Choose a preset or a custom calendar interval.",
       "category": "domain",
-      "provider": "WDS",
+      "provider": "Deckplane",
       "priority": "P2",
       "when": "Monitoring surfaces share intervals, time zones and refresh behavior."
     },

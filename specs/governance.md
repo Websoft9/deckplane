@@ -1,18 +1,18 @@
 # Continuous governance
 
-Use this process for changes to shared WDS decisions, assets and packages. Start with the [master plan](master-plan.md). The [pull request template](../.github/pull_request_template.md) captures the handoff from evidence to implementation. The [consumer feedback template](../.github/ISSUE_TEMPLATE/consumer-feedback.md) captures evidence after adoption or evaluation.
+Use this process for changes to shared Deckplane decisions, assets and packages. Start with the [master plan](master-plan.md). The [pull request template](../.github/pull_request_template.md) captures the handoff from evidence to implementation. The [consumer feedback template](../.github/ISSUE_TEMPLATE/consumer-feedback.md) captures evidence after adoption or evaluation.
 
 ## Responsibilities
 
 | Role                              | Decision or evidence owned                                                                                                                                                       |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Contributor                       | Describe the task, affected consumers and proposed change. Implement the accepted scope and record verification.                                                                 |
-| WDS maintainer                    | Triage the proposal, decide what belongs in WDS, assign reviewers and approve the shared contract. Record acceptance, deferral or a decision to keep the change in the consumer. |
+| Deckplane maintainer                    | Triage the proposal, decide what belongs in Deckplane, assign reviewers and approve the shared contract. Record acceptance, deferral or a decision to keep the change in the consumer. |
 | Design and accessibility reviewer | Review rule IDs and sample behavior, including the recovery path, localization, keyboard and relevant assistive technology. Record what was actually tested.                     |
 | Consumer owner                    | Confirm the product case, impact and rollout. Own schemas, routes, permissions and execution. Report the installed version or copied registry revision and any exception.        |
 | Release maintainer                | Review compatibility, migration and the release manifest. Run the existing release workflow when authorized, and coordinate recovery if a stage fails.                           |
 
-Name the responsible reviewers in the issue or PR. For a public contract or shared behavior change, a WDS maintainer reviews the PR, with a design/accessibility reviewer for interaction or visual changes and the affected consumer owner consulted for changes that require migration. During triage, the maintainer assigns an owner and review date to unresolved issues.
+Name the responsible reviewers in the issue or PR. For a public contract or shared behavior change, a Deckplane maintainer reviews the PR, with a design/accessibility reviewer for interaction or visual changes and the affected consumer owner consulted for changes that require migration. During triage, the maintainer assigns an owner and review date to unresolved issues.
 
 ## Contribution and verification
 
@@ -43,7 +43,7 @@ Match this manifest against the consumer's lockfile or recorded registry revisio
 
 ## Review cadence and consumer feedback
 
-At least monthly, the WDS maintainer reviews open consumer feedback, recurring exceptions, regressions, provider updates and outstanding deprecations. Before a release, review the issues tied to that release. Record decisions and owners on the existing issues or in a single review issue when multiple consumers are affected. Move a repeated exception into the contribution process with evidence. Close resolved issues with a verified release or commit and notify affected consumers.
+At least monthly, the Deckplane maintainer reviews open consumer feedback, recurring exceptions, regressions, provider updates and outstanding deprecations. Before a release, review the issues tied to that release. Record decisions and owners on the existing issues or in a single review issue when multiple consumers are affected. Move a repeated exception into the contribution process with evidence. Close resolved issues with a verified release or commit and notify affected consumers.
 
 Report adoption per consumer, version and task: `proposed` (identified), `evaluating` (test in progress), `verified` (the consumer owner confirmed the task on that version), or `exception` (a documented deviation with a review date). An evaluation can use a redacted fixture; describe its scope. Reserve production adoption claims for evidence from the production consumer. No reporting integration with consumer products is required.
 

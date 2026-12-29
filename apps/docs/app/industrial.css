@@ -12,7 +12,6 @@
 }
 .industrial-label {
   color: var(--w9-color-primary);
-  font-family: var(--w9-font-mono);
   font-size: var(--w9-text-sm);
   font-weight: 600;
   line-height: var(--w9-leading-control);
@@ -69,7 +68,7 @@
 }
 .principle-demo strong {
   font-size: var(--w9-text-body);
-  line-height: 1.35;
+  line-height: var(--w9-leading-control);
 }
 .p-row {
   display: flex;
@@ -160,7 +159,6 @@
 }
 .p-tag {
   color: var(--w9-color-muted);
-  font-family: var(--w9-font-mono);
   font-size: var(--w9-text-sm);
 }
 

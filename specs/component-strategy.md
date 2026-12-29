@@ -1,12 +1,12 @@
 # Component strategy
 
-Use the [component catalog](../docs/product/components/component-catalog.json) to choose an implementation. Use [component documentation](../docs/product/components/index.mdx) to decide how it should behave in the task. WDS owns visual consistency, composition and verification across all four categories. Marketing sections are guidance with local reference implementations rather than distributed components; adapt them in the consuming site.
+Use the [component catalog](../docs/product/components/component-catalog.json) to choose an implementation. Use [component documentation](../docs/product/components/index.mdx) to decide how it should behave in the task. Deckplane owns visual consistency, composition and verification across all four categories. Marketing sections are guidance with local reference implementations rather than distributed components; adapt them in the consuming site.
 
 ## Choose by task
 
 1. Identify the task and context (`ui.context`). Search `available` by `name` or `use`. Check the installed package types and try composing existing components.
-2. If there is a gap, try native HTML with WDS styles. For complex focus, keyboard or overlay behavior, prefer the existing Radix primitives. Use public composition and theming APIs. Avoid selectors tied to a provider's internal markup.
-3. For specialized behavior, look for a matching `candidates[].when` condition. Evaluate the smallest viable integration in the consumer. A candidate is a research option; it grants no approval to install, publish or import it from WDS.
+2. If there is a gap, try native HTML with Deckplane styles. For complex focus, keyboard or overlay behavior, prefer the existing Radix primitives. Use public composition and theming APIs. Avoid selectors tied to a provider's internal markup.
+3. For specialized behavior, look for a matching `candidates[].when` condition. Evaluate the smallest viable integration in the consumer. A candidate is a research option; it grants no approval to install, publish or import it from Deckplane.
 4. Keep one-off work local. Apply the [shared control criteria](architecture.md#when-to-add-a-shared-control) before adding a public export. Capture the recurring decision in the component API and guidance.
 
 ## Who owns what?
@@ -15,10 +15,10 @@ Classify by the main contract exposed to consumers. A component can compose seve
 
 | Category | Implementation boundary | Example |
 |---|---|---|
-| `native` | Use HTML semantics and browser interactions. WDS supplies labels, relationships, styles and defaults. | `Button` uses a native button by default; Radix Slot supports composition. |
-| `primitive` | Delegate interaction mechanics to a headless provider. WDS defines structure and action semantics. | `ConfirmDialog` uses Radix AlertDialog; the caller names the target and handles failure (`confirm.destructive`). |
+| `native` | Use HTML semantics and browser interactions. Deckplane supplies labels, relationships, styles and defaults. | `Button` uses a native button by default; Radix Slot supports composition. |
+| `primitive` | Delegate interaction mechanics to a headless provider. Deckplane defines structure and action semantics. | `ConfirmDialog` uses Radix AlertDialog; the caller names the target and handles failure (`confirm.destructive`). |
 | `integration` | Delegate specialized computation or rendering to an engine. Define a narrow adapter and an accessible fallback where needed. | Evaluate a table engine when selection, sorting and filtering must work together. |
-| `domain` | WDS defines the cloud object, states and presentation. The consumer supplies normalized data, permissions and operations. | `ResourceUsage` accepts measured numbers. Callers display localized unknown text for missing data (`resource.missing-reading`). |
+| `domain` | Deckplane defines the cloud object, states and presentation. The consumer supplies normalized data, permissions and operations. | `ResourceUsage` accepts measured numbers. Callers display localized unknown text for missing data (`resource.missing-reading`). |
 
 For example, a server list with one action per row can use `Table` and `Button` (`table.row-action`). Consider a menu when secondary actions compete for space. That change alone does not justify a new table engine.
 
@@ -39,7 +39,7 @@ The [AppOS study](product-research/appos.md) informs the optional `priority` on 
 | Workflow and deployment history | Evaluate OperationTimeline. Keep DeploymentTimeline for simple steps. | Show retry attempts, timestamps, failed step and redacted evidence. |
 | Monitoring panels and charts | Compare Chart and TimeRangeSelector with ResourceUsage. | Check missing samples, time zones, units and a text equivalent. |
 
-Keep toolbars, advanced configuration, connection testing, refresh, bulk operations and dependency binding as patterns until a stable shared contract emerges. No AppOS-specific schema, API or data-fetching dependency belongs in a WDS control.
+Keep toolbars, advanced configuration, connection testing, refresh, bulk operations and dependency binding as patterns until a stable shared contract emerges. No AppOS-specific schema, API or data-fetching dependency belongs in a Deckplane control.
 
 ## Evaluate a provider
 
@@ -48,11 +48,11 @@ Record these decisions in the pull request before adoption:
 - **Need:** the two consumer cases, current limitation, alternatives tried and smallest working example. Distinguish sample screens from confirmed use in a product.
 - **Fit:** keyboard paths, focus restoration, screen reader output, localization, themes, responsive layout, server rendering and measured bundle impact.
 - **Maintenance:** license, upstream activity, peer dependencies, overlap with installed providers, upgrade owner and replacement path. Prefer one provider per capability. Explain any exception.
-- **Contract:** what WDS standardizes, which operations stay in the consumer, and how consumers migrate. For copied registry source, record its origin, version, license and who reviews upstream changes.
+- **Contract:** what Deckplane standardizes, which operations stay in the consumer, and how consumers migrate. For copied registry source, record its origin, version, license and who reviews upstream changes.
 
 ## Catalog contract and updates
 
-Version 1 uses collection membership as status. `available` contains public component exports, including aliases. Availability describes the current API and makes no claim about production adoption. `package` is the import source; `provider` describes implementation and is a display label. `ownership[category]` explains responsibility. `candidates` have an evaluation trigger and no WDS package. Increment `version` for incompatible format changes.
+Version 1 uses collection membership as status. `available` contains public component exports, including aliases. Availability describes the current API and makes no claim about production adoption. `package` is the import source; `provider` describes implementation and is a display label. `ownership[category]` explains responsibility. `candidates` have an evaluation trigger and no Deckplane package. Increment `version` for incompatible format changes.
 
 For example, look up the implementation of `Dialog` from the repository root:
 

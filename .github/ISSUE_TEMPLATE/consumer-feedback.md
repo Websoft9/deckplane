@@ -5,7 +5,7 @@ about: Report an adoption result, shared design gap or request for an exception
 
 ## Consumer and task
 
-Which product and user task are affected? Link the consumer revision, installed WDS package versions, or copied registry source tag/commit. Include the relevant rule, component, object or pattern ID if known.
+Which product and user task are affected? Link the consumer revision, installed Deckplane package versions, or copied registry source tag/commit. Include the relevant rule, component, object or pattern ID if known.
 
 ## Observation
 

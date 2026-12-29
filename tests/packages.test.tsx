@@ -132,11 +132,14 @@ test('semantic contrast in both themes', () => {
         assert.ok(contrast(colors[`${tone}${state}`], colors[`on-${tone}`]) >= 4.5, tone + state)
     }
     assert.ok(contrast(colors.log, colors['on-log']) >= 4.5)
+    for (const bg of [colors.surface, colors.wash, colors.accent]) {
+      assert.ok(contrast(colors.focus, bg) >= 3)
+    }
     for (const bg of [colors.surface, colors.wash]) {
       assert.ok(contrast(colors.primary, bg) >= 3)
       assert.ok(contrast(colors.control, bg) >= 3)
     }
-    for (const key of ['ink', 'primary', 'success', 'warning', 'danger', 'muted'] as const) {
+    for (const key of ['ink', 'primary', 'success', 'warning', 'danger', 'muted', 'focus'] as const) {
       const r = lum(colors[key]) / lum(colors.surface)
       assert.ok(Math.max(r, 1 / r) >= 4.5, key)
     }

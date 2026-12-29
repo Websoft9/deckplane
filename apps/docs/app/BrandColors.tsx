@@ -1,4 +1,5 @@
 import design from '@websoft9/tokens/design.json'
+import { DeploymentStatus } from '@websoft9/components'
 
 type ColorToken = { $value: { hex: string } }
 type ColorSet = Record<string, ColorToken | string>
@@ -13,6 +14,7 @@ const paletteGroups = [
     label: 'Primary action',
     tokens: ['primary', 'primary-hover', 'primary-active', 'on-primary'],
   },
+  { id: 'focus', label: 'Focus', tokens: ['focus'] },
   {
     id: 'destructive-action',
     label: 'Destructive action',
@@ -34,6 +36,20 @@ export function BrandColorSwatch({ token }: { token: string }) {
       style={{ background: `var(${token})` }}
       aria-hidden="true"
     />
+  )
+}
+
+export function StatusColorExamples() {
+  return (
+    <div
+      className="w9-row status-color-examples"
+      role="group"
+      aria-label="Status examples with labels and icons"
+    >
+      <DeploymentStatus status="Running" />
+      <DeploymentStatus status="Warning" />
+      <DeploymentStatus status="Failed" />
+    </div>
   )
 }
 

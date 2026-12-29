@@ -37,10 +37,20 @@ export function ancestors(url: string) {
     .filter((p) => p !== undefined)
 }
 
+type NavSubgroup = { en: string; order: number; links: string[] }
+type NavGroup = {
+  en: string
+  order: number
+  links: string[]
+  index?: string
+  groups?: NavSubgroup[]
+}
+
 // The first folder selects the area. Each subdirectory has an optional index.
 function area(id: string) {
   const root = byUrl.get(`/${id}/`)!
-  const groups = new Map<string, { en: string; order: number; links: string[]; index?: string }>()
+  const groups = new Map<string, NavGroup>()
+  const subgroups = new Map<string, Map<string, NavSubgroup>>()
   for (const page of entries) {
     if (!page.url.startsWith(root.url) || page === root) continue
     const path = page.url.slice(root.url.length, -1)
@@ -60,12 +70,30 @@ function area(id: string) {
       en = meta?.title ?? folder.replaceAll('-', ' ')
       order = meta?.order ?? 1000
     }
-    const group = groups.get(en) ?? { en, order, links: [] as string[] }
+    const group = groups.get(en) ?? { en, order, links: [] }
+    const relative = path === folder ? '' : path.slice(folder.length + 1)
+    const subfolder = relative.includes('/') ? relative.split('/')[0] : ''
     if (page === index && nested && (!pageGroup || page.title === en)) {
       if (id === 'marketing') group.index = page.key
       else group.links.unshift(page.key)
+    } else if (subfolder) {
+      const bySubgroup = subgroups.get(en) ?? new Map<string, NavSubgroup>()
+      const subPath = `${root.url}${folder}/${subfolder}/`
+      const subMeta = folderIndexes.get(subPath)
+      const sub = bySubgroup.get(subfolder) ?? {
+        en: subMeta?.title ?? subfolder.replaceAll('-', ' '),
+        order: subMeta?.order ?? 1000,
+        links: [] as string[],
+      }
+      sub.links.push(page.key)
+      bySubgroup.set(subfolder, sub)
+      subgroups.set(en, bySubgroup)
     } else group.links.push(page.key)
     groups.set(en, group)
+  }
+  for (const [en, group] of groups) {
+    const nested = subgroups.get(en)
+    if (nested) group.groups = [...nested.values()].sort((a, b) => a.order - b.order)
   }
   return {
     id,

@@ -1,0 +1,25 @@
+---
+title: Media
+description: Use approved artwork and product previews with a clear purpose and accessible description.
+order: 100
+icon: Image
+---
+
+Media supports a marketing claim with evidence: a product preview, a brand element or an approved image. Use it inside a hero, product preview, use case or customer proof section.
+
+## Deckplane rules
+
+- Use approved artwork or a screenshot that illustrates the nearby claim. Record its source and rights; do not recolour third-party marks.
+- Describe the evidence in alternative text or a nearby caption. Mark purely decorative artwork as hidden from assistive technology.
+- Isolate a product preview in its own `data-w9="product"` container so its controls keep Product UI density. Keep the marketing frame and spacing outside it.
+- Label sample data in the preview. Do not show a real account, credential or unverified status.
+- Keep captions and previews on `surface` or `wash` tokens with a 1px `line` boundary. Do not place text directly over busy imagery without a solid reading surface.
+- Preserve image proportions and avoid autoplaying or looping motion. Provide a static result when reduced motion is requested.
+
+<MediaSample />
+
+## Check
+
+- Cover the image and read its alternative text or caption. The visitor still understands what evidence it adds.
+- At 320, 375 and 1440 px in both themes and languages, check that the media stacks after the copy, captions wrap and product previews keep their density.
+- Confirm the asset rights, revision, translation and sample-data label before publishing.

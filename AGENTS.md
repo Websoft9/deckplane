@@ -2,9 +2,9 @@
 
 Start with `specs/master-plan.md`. Read the applicable guides under `docs/` and report checks by page and section or by an existing rule ID. Use `specs/references.md` to select external guidance for unresolved decisions.
 
-Check `specs/component-strategy.md` and `docs/product/components/component-catalog.json` before selecting or adding a component. Only `available` entries are WDS exports. Update the catalog with any export change.
+Check `specs/component-strategy.md` and `docs/product/components/component-catalog.json` before selecting or adding a component. Only `available` entries are Deckplane exports. Update the catalog with any export change.
 
-For domain decisions, read `specs/object-model.md` and `docs/product/objects/object-catalog.json`. Apply `object.*` rules, separate state dimensions and trace proposals to `specs/product-research/`. WDS owns design decisions; consumer schemas, routes and permissions stay local.
+For domain decisions, read `specs/object-model.md` and `docs/product/objects/object-catalog.json`. Apply `object.*` rules, separate state dimensions and trace proposals to `specs/product-research/`. Deckplane owns design decisions; consumer schemas, routes and permissions stay local.
 
 For task flows, match `docs/product/patterns/pattern-catalog.json` to `pattern.*` guides by page. Follow `specs/business-patterns.md`, including recovery checks. Keep examples local and use only redacted samples.
 

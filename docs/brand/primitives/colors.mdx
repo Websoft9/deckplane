@@ -35,7 +35,8 @@ Use semantic tokens in interfaces instead of choosing scale steps directly. The 
 | --- | --- | --- | --- |
 | Main text and surface | `ink`, `surface` | Each other | Body copy, headings and default page background |
 | Supporting text | `muted` | `surface`, `wash` | Metadata, hints and secondary labels |
-| Primary action | `primary`, `primary-hover`, `primary-active`, `on-primary` | `on-primary` on every primary fill | Main actions, links, selected tabs, focus rings and active indicators |
+| Primary action | `primary`, `primary-hover`, `primary-active`, `on-primary` | `on-primary` on every primary fill | Main actions, links, selected tabs and active indicators |
+| Focus | `focus` | `surface`, `wash`, `accent` | Keyboard focus rings and active indicators |
 | Destructive action | `danger`, `danger-hover`, `danger-active`, `on-danger` | `on-danger` on every danger fill | Irreversible or destructive actions and error messages |
 | Status | `success`, `warning`, `danger` | `surface`, `wash` | Status borders, icons and text messages that need attention |
 | Quiet surfaces | `wash`, `accent` | `ink`, `muted` | Grouped backgrounds, table headers and selected or highlighted regions |
@@ -49,7 +50,11 @@ background: var(--w9-color-primary);
 color: var(--w9-color-on-primary);
 ```
 
-Keep `on-primary` paired with the primary fill and `on-danger` paired with the danger fill, including hover and active states. Use the focus ring in `primary` and keep it visible. Reserve `warning` and `danger` for messages that need attention; do not use them as decorative accents.
+Keep `on-primary` paired with the primary fill and `on-danger` paired with the danger fill, including hover and active states. Use the `focus` token for focus rings and keep them visible. Reserve `warning` and `danger` for messages that need attention; do not use them as decorative accents.
+
+Status always combines a label with an icon so it stays identifiable without color:
+
+<StatusColorExamples />
 
 ### Layer surfaces
 

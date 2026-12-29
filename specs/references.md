@@ -2,7 +2,7 @@
 
 ## Product references
 
-[AppOS](product-research/appos.md) is the primary product reference. Use it to discover objects, relationships, user tasks and edge cases. The WDS brand, tokens, components and accessibility requirements govern the resulting design. Add dated or revision-pinned observations from the website, marketplace, portal and other consumers as they become available.
+[AppOS](product-research/appos.md) is the primary product reference. Use it to discover objects, relationships, user tasks and edge cases. The Deckplane brand, tokens, components and accessibility requirements govern the resulting design. Add dated or revision-pinned observations from the website, marketplace, portal and other consumers as they become available.
 
 ## External design and technical references
 

@@ -32,7 +32,8 @@
     "accent": "#edf3ff",
     "success": "#06754b",
     "warning": "#935000",
-    "danger": "#be233d"
+    "danger": "#be233d",
+    "focus": "#294fe4"
   },
   "dark": {
     "primary": "#90b4ff",
@@ -43,17 +44,18 @@
     "on-danger": "#111829",
     "log": "#0c1528",
     "on-log": "#ecf2ff",
-    "scrim": "#030813",
+    "scrim": "#000000",
     "on-primary": "#0b1633",
     "ink": "#f2f5ff",
     "muted": "#b1bfd7",
     "surface": "#111829",
     "wash": "#192338",
-    "line": "#303e59",
+    "line": "#3a4966",
     "control": "#8596b3",
     "accent": "#20345d",
     "success": "#57dfad",
     "warning": "#ffc76e",
-    "danger": "#ff93a4"
+    "danger": "#ff93a4",
+    "focus": "#90b4ff"
   }
 }

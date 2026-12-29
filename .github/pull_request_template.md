@@ -2,7 +2,7 @@
 
 - Issue or evidence (consumer, revision, redacted example):
 - Decision and affected consumers or contracts:
-- Reviewers for WDS, design/accessibility and consumer impact as applicable:
+- Reviewers for Deckplane, design/accessibility and consumer impact as applicable:
 
 ## Verification
 

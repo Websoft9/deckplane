@@ -10,7 +10,7 @@ import uiPackage from '../../../packages/ui/package.json'
 import shared from '../.content/shared.json'
 import { LayeredStack } from './Art'
 import { BrandGuide } from './BrandGuide'
-import { BrandColorSwatch, BrandPalette } from './BrandColors'
+import { BrandColorSwatch, BrandPalette, StatusColorExamples } from './BrandColors'
 import { LocaleExamples } from './LocaleExamples'
 import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { ObjectGuide } from './ObjectGuide'
@@ -30,6 +30,12 @@ import { AssetDownload } from './AssetDownload'
 import { SectionSources } from './SectionSources'
 import { HeroDemo } from './HeroExamples'
 import { FaqDemo, FeatureGridDemo, PricingDemo } from './SectionExamples'
+import {
+  CardsSample,
+  MediaSample,
+  PricingDisplaySample,
+  TestimonialsSample,
+} from './MarketingComponentSamples'
 import {
   ComparisonDemo,
   CtaDemo,
@@ -196,6 +202,7 @@ function guideBlocks(page: string, zh: boolean) {
     CompareUI: () => <BrandGuide page="ui-contexts" zh={zh} />,
     BrandColorSwatch,
     BrandPalette,
+    StatusColorExamples,
     IllustrationGallery,
     IconGallery,
     DomainIconGallery,
@@ -223,6 +230,10 @@ function guideBlocks(page: string, zh: boolean) {
     ComparisonDemo,
     IntegrationsCatalogDemo,
     TrustSecurityDemo,
+    CardsSample,
+    PricingDisplaySample,
+    TestimonialsSample,
+    MediaSample,
     PackageVersion: () => (
       <>
         <p>

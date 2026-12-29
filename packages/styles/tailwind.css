@@ -19,6 +19,7 @@
   --color-w9-success: var(--w9-color-success);
   --color-w9-warning: var(--w9-color-warning);
   --color-w9-danger: var(--w9-color-danger);
+  --color-w9-focus: var(--w9-color-focus);
 
   --radius-w9-sm: var(--w9-radius-sm);
   --radius-w9-md: var(--w9-radius-md);

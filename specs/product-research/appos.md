@@ -6,7 +6,7 @@ Source: [Websoft9/AppOS web](https://github.com/Websoft9/AppOS/tree/d25dbbdef7f9
 
 Paths below are relative to `web/src` at the pinned revision. The first column supplies evidence keys for [the catalog](../../docs/product/objects/object-catalog.json).
 
-| Key | Evidence | Task and WDS decision |
+| Key | Evidence | Task and Deckplane decision |
 |---|---|---|
 | `groups` | `lib/object-types.ts`, `lib/groups.ts` | Group 11 kinds of references: app, server, topic, secret, shared environment, service instance, AI provider, platform account, certificate, connector and script. Keep type and stable identity together. A group membership grants no permissions. |
 | `store` | `lib/store-types.ts` | Compare catalog entries and distributions before installation. Keep the product, template and distribution distinct from an installed instance. |
@@ -38,4 +38,4 @@ At this revision, enumerate `.tsx` files under `web/src/`, excluding paths conta
 
 ## Adoption boundary
 
-Keep AppOS routes, record fields, credential handling, query logic, authorization, styling and layout in AppOS. Rebuild the interaction with WDS tokens and accessible controls. Compare the [gap decisions](../component-strategy.md#product-evidence-and-gaps) with another task before adding an export. For updates, record a new revision and changed observations, validate the affected rules and report adoption separately. No AppOS checkout or network request is required to build WDS.
+Keep AppOS routes, record fields, credential handling, query logic, authorization, styling and layout in AppOS. Rebuild the interaction with Deckplane tokens and accessible controls. Compare the [gap decisions](../component-strategy.md#product-evidence-and-gaps) with another task before adding an export. For updates, record a new revision and changed observations, validate the affected rules and report adoption separately. No AppOS checkout or network request is required to build Deckplane.

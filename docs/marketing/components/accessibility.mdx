@@ -1,0 +1,31 @@
+---
+title: Accessibility
+description: Verify semantics, names, contrast, zoom and keyboard access in marketing components.
+order: 60
+icon: Accessibility
+---
+
+Marketing components must remain readable and operable without a pointer, without color and at high zoom. Follow the shared [accessibility rules](/brand/primitives/accessibility/); this page adds checks for repeated marketing units.
+
+## Semantic structure
+
+Use lists for repeated items, `article` for a self-contained card, `figure` and `figcaption` for a quote or media block, `dl` for paired labels and values, and native `details` and `summary` for simple disclosures. Keep one page `h1` in the section or template; a component uses subordinate headings in logical order.
+
+Give every image meaningful alternative text or mark decorative artwork as hidden from assistive technology. Give every link an accessible name that names its item or destination; an icon-only arrow needs a nearby text name or an explicit accessible label. Do not repeat the same accessible name for different destinations.
+
+## Perceivable and operable
+
+Keep text and controls on semantic `surface` or `wash` tokens and verify contrast in both light and dark themes. Never use color alone to indicate a recommended plan, error, selected state or missing value. Keep text selectable and let it wrap without clipping at 200% zoom and 320 px.
+
+Keep the shared focus ring visible on every interactive element. Give touch targets enough size and spacing, especially icon-only buttons, card links and disclosure summaries. Avoid content that flashes, autoplays or moves without a pause; respect `prefers-reduced-motion`.
+
+## Verification
+
+Test each component with a keyboard, a screen reader and automated checks:
+
+- Tab in visual order and activate every action with Enter or Space;
+- confirm headings, lists, figures, labels and names read in the intended order;
+- check light and dark themes, 320 and 375 px, English and Chinese, and 200% zoom;
+- run an accessibility checker and record any unverified manual check in the pull request.
+
+**Check:** With the stylesheet disabled, the component still exposes a meaningful heading, list or figure structure and every action keeps its label. With styles enabled, contrast, focus and reading order remain clear in both themes and languages.

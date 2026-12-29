@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import React from 'react'
 import { Pattern } from '../docs/app/Patterns'
 import '../../packages/styles/theme.css'

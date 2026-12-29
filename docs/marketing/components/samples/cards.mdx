@@ -1,0 +1,25 @@
+---
+title: Cards
+description: Present repeated items with consistent identity, detail and one clear action.
+order: 70
+icon: LayoutGrid
+---
+
+Cards repeat inside sections such as features, use cases, app catalogues and related links. Use a card when items need equal visual weight and the same fields.
+
+## Deckplane rules
+
+- Use a flat `line` boundary on a `surface` or `wash` background. Do not add a static shadow or decorative gradient.
+- Order identity, optional state, supporting detail and action consistently. Keep the title and version or category together.
+- Make the whole card one link only when it has no nested interactive content; otherwise keep the card static and give it one clearly named action.
+- Use a subordinate heading level inside the card. The surrounding section owns the heading above the group.
+- Keep the card’s height content-driven. Let long names, tags and translations wrap before shrinking text.
+- Use the shared [App card](/product/cloud-components/app-card/) when the card shows product identity and state inside Product UI; do not clone its data or state behavior in marketing markup.
+
+<CardsSample />
+
+## Check
+
+- Compare two cards: fields, order and action placement match.
+- Replace a name with a long translated title. The card grows without clipping and the action remains reachable.
+- Tab through linked cards. Each link has a specific accessible name and a visible focus ring.

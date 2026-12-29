@@ -409,7 +409,7 @@ try {
 json(`${pub}/release-manifest.json`, {
   version: 1,
   source,
-  releaseTag: process.env.WDS_RELEASE_TAG || null,
+  releaseTag: process.env.DECKPLANE_RELEASE_TAG || null,
   packages,
   catalogs,
   assets: [
