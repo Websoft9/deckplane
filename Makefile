@@ -14,7 +14,7 @@ endif
 CLOUDFLARE_ENV := set -a && . $(CURDIR)/.secrets/.env.cloudflare && set +a
 CLOUDFLARE_REQUIRED := @test -f .secrets/.env.cloudflare || (echo "Missing .secrets/.env.cloudflare; run: make connector NAME=cloudflare"; exit 1)
 
-.PHONY: help install dev storybook prepare test e2e build deploy serve consumer bundle \
+.PHONY: help install dev storybook prepare test e2e verify build deploy serve consumer bundle \
 	changeset release cms check-cms connectors connector clean clear-opencode
 
 ##@ Help
@@ -44,6 +44,9 @@ test: ## Generate assets, type-check, validate registry and run unit tests
 
 e2e: ## Run browser, accessibility and visual regression tests
 	$(PNPM) e2e
+
+verify: ## Run the same checks as the CI verify workflow
+	$(PNPM) verify
 
 ##@ Build & Release
 build: ## Build static documentation site and Storybook

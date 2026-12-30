@@ -18,6 +18,7 @@
     "build:storybook": "storybook build -c apps/storybook -o apps/docs/out/storybook",
     "test": "pnpm prepare:site && tsc --noEmit && node scripts/check-registry.mjs && node --import tsx --test tests/*.test.tsx",
     "e2e": "playwright test",
+    "verify": "pnpm test && pnpm check:governance && pnpm consumer && pnpm build && pnpm e2e",
     "deploy": "wrangler deploy --env production",
     "deploy:preview": "wrangler preview --name preview",
     "changeset": "changeset",

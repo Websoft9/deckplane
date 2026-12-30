@@ -2,6 +2,8 @@
 
 The Deckplane site in `apps/docs/` renders the English documents and structured data under `docs/{brand,marketing,product,resources}/`. `apps/docs/content.mjs` compiles pages into `apps/docs/.content/`; `apps/docs/app/navigation.ts` builds areas, groups and URLs from the `docs/` tree. Edit the source under `docs/`.
 
+Keep static images and other source assets under `apps/docs/assets/`; `pnpm prepare:site` copies them into `apps/docs/public/`, which is generated and ignored by Git. Never place required assets directly in `apps/docs/public/`.
+
 ## Global layout
 
 `apps/docs/app/Docs.tsx` owns the header, sidebar, article and footer; `apps/docs/app/site.css` styles the shell. Keep these contracts when changing either file.

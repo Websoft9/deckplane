@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync, rmSync, readdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -92,6 +92,8 @@ mkdirSync(pub + '/r', { recursive: true })
 rmSync(`${pub}/design-rules.json`, { force: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
+// Tracked source assets are copied into the generated public directory.
+if (existsSync('apps/docs/assets')) cpSync('apps/docs/assets', pub, { recursive: true })
 const catalogs = {}
 const catalogData = {}
 for (const [name, directory] of Object.entries({
