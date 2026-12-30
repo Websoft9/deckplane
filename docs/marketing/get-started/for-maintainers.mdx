@@ -1,0 +1,35 @@
+---
+title: For maintainers
+order: 20
+icon: PenLine
+---
+
+Use this guide when adding, moving or reviewing Marketing UI documentation in Deckplane. Marketing guidance explains how the [Brand foundations](/brand/) apply to discovery, comparison and choice. Shared values, accessibility and internationalization stay under Brand; component APIs and keyboard behavior stay under [Product components](/product/components/).
+
+## Choose the right home
+
+| Content | Canonical location |
+| --- | --- |
+| Tokens, color, typography, spacing, motion, accessibility and internationalization | [Brand](/brand/) |
+| Shared controls, props and keyboard behavior | [Product components](/product/components/) |
+| Marketing application rules | [Foundations](/marketing/foundations/), [Components](/marketing/components/) and [Sections](/marketing/sections/) |
+| Contribution, review and release process | [Governance](https://github.com/Websoft9/deckplane/blob/main/specs/governance.md) |
+
+- Write published guidance, navigation and contributor text in English only.
+- Keep Marketing pages about application decisions: when to use a shared rule in a marketing task. Link to the canonical Brand or Product page instead of copying tables or token values.
+- Keep examples local and use sample data. Do not add credentials, API calls, mutations or authentication.
+- Set `data-w9="marketing"` on marketing examples. Product previews inside an example keep their own `data-w9="product"` container.
+- Marketing sections and components are guidance and local reference implementations. Do not add them as package exports or registry items.
+
+## Add or change a page
+
+1. Create or edit the MDX file under `docs/marketing/`. Use frontmatter for `title`, `order` and `icon`; add `description`, `ruleIds` or `sources` only when needed. A folder `index.mdx` represents its directory. Set `children: false` on a folder index when it should not list its child pages.
+2. Local reference implementations do not need a source record. When adapting a third-party layout, record its provider, source, revision, license, adaptation and status as described in [Record the source](/marketing/sections/layout/#record-the-source). Confirm the license before adapting it.
+3. Keep existing URLs working. Add old paths to `apps/docs/redirects.json`; when a document ID moves or disappears, update the legacy aliases in `apps/docs/content.mjs` and `apps/docs/app/navigation.ts`.
+4. Update `scripts/build.mjs` when the page changes the hand-maintained `llms.txt` index.
+
+## Verify the change
+
+- Run `pnpm check:content` and `pnpm test`. Run `pnpm build` and the relevant `pnpm e2e` tests before publishing. Review screenshot changes before accepting them.
+- Check that links to Brand, Product and sibling Marketing pages resolve to canonical content.
+- Review changed pages at 375 px and 1440 px in both themes. Record what you checked and anything left unverified; follow the [review process](https://github.com/Websoft9/deckplane/blob/main/specs/governance.md).

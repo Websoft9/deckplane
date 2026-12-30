@@ -8,9 +8,9 @@ Use the [published guides](../docs/product/content/localization.mdx) as the Engl
 
 Use the [Brand internationalization rules](../docs/brand/primitives/internationalization.mdx). Verify at 320, 375 and 1440 CSS px, in both themes and at 200% zoom, with keyboard access and spoken labels.
 
-## Marketing UI · `brand.localization`
+## Campaign localization · `brand.localization`
 
-Use `/marketing/get-started/localization/` to compare headlines and destinations. Adapt the headline, CTA, image and alternative text together. Preserve the offer and verified limits. Check the target locale through the next step. For indexed pages, publish translated titles, descriptions, locale-specific canonical URLs and reciprocal `hreflang` links. Record asset rights per market. See [Brand](brand.md).
+Use [Brand internationalization](../docs/brand/primitives/internationalization.mdx#adapt-a-campaign-for-a-new-market) to compare headlines and destinations. Adapt the headline, CTA, image and alternative text together. Preserve the offer and verified limits. Check the target locale through the next step. For indexed pages, publish translated titles, descriptions, locale-specific canonical URLs and reciprocal `hreflang` links. Record asset rights per market. See [Brand](brand.md).
 
 ## Product UI · `product.localization`
 

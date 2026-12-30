@@ -88,12 +88,11 @@ export async function buildContent() {
   const folders = {}
   const paths = (await readdir(root, { recursive: true })).filter((p) => /\.mdx?$/.test(p)).sort()
   for (const path of paths) {
-    if (!/^(brand|marketing|product|resources)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.mdx?$/.test(path))
+    if (!/^(ai|brand|marketing|product|resources)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.mdx?$/.test(path))
       throw Error(`Invalid docs path: ${path}`)
     const slug = path.replace(/\.mdx?$/, '').replace(/\/index$/, '')
     const url = `/${slug}/`
     if (urls.has(url)) throw Error(`Duplicate document URL: ${url}`)
-    urls.add(url)
     const text = await readFile(root + path, 'utf8')
     const front = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text)
     const { id, shared, render, ...data } = metadata.parse(parse(front?.[1] ?? ''), {
@@ -103,9 +102,10 @@ export async function buildContent() {
       if (!/\/index\.mdx?$/.test(path))
         throw Error(`Only folder index documents can set render: false: ${path}`)
       if (Object.hasOwn(folders, url)) throw Error(`Duplicate folder metadata: ${url}`)
-      folders[url] = { title: data.title, order: data.order }
+      folders[url] = { title: data.title, order: data.order, description: data.description }
       continue
     }
+    urls.add(url)
     const key = id ?? url
     if (keys.has(key)) throw Error(`Duplicate document key: ${key}`)
     keys.add(key)
@@ -140,9 +140,11 @@ export async function buildContent() {
         .trim(),
     })
   }
+  const appRoutes = new Set(['/landing/', '/applications/'])
   for (const [from, to] of Object.entries(redirects)) {
     if (urls.has(from)) throw Error(`Redirect source is a document: ${from}`)
-    if (!entries.some((entry) => entry.url === to.split('#')[0]))
+    const target = to.split('#')[0]
+    if (!appRoutes.has(target) && !entries.some((entry) => entry.url === target))
       throw Error(`Missing redirect target for ${from}: ${to}`)
   }
   const legacyTargets = new Map([
@@ -153,6 +155,8 @@ export async function buildContent() {
     ['radius', 'design-tokens'],
     ['icons', 'brand-icons'],
     ['interaction', 'accessibility'],
+    ['marketing', '/marketing/get-started/'],
+    ['reference-pages', 'ui-contexts'],
   ])
   for (const key of Object.values(legacy).flat()) {
     const target = legacyTargets.get(key) ?? key

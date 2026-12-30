@@ -4,8 +4,12 @@ import folders from '../.content/folders.json'
 const byKey = new Map(entries.map((p) => [p.key, p]))
 const byUrl = new Map(entries.map((p) => [p.url, p]))
 const folderIndexes = new Map(
-  Object.entries(folders as Record<string, { title?: string; order?: number }>),
+  Object.entries(
+    folders as Record<string, { title?: string; order?: number; description?: string }>,
+  ),
 )
+// Areas without an overview page open their first guide instead.
+const areaEntries = new Map([['/marketing/', '/marketing/get-started/']])
 
 export function docUrl(key: string) {
   const page = byKey.get(key)
@@ -17,6 +21,11 @@ export function docUrl(key: string) {
 export const rootRoutes = new Map<string, { key?: string; expandAll?: boolean }>([
   ['/brand/', { expandAll: true }],
 ])
+
+// Direct links to full-page demos shown inside the group that owns them.
+export const demoLinks: Record<string, { group: string; title: string; url: string }[]> = {
+  product: [{ group: 'Templates', title: 'Application console demo', url: '/applications/' }],
+}
 
 export function documentFor(url: string) {
   const route = rootRoutes.get(url)
@@ -48,14 +57,18 @@ type NavGroup = {
 
 // The first folder selects the area. Each subdirectory has an optional index.
 function area(id: string) {
-  const root = byUrl.get(`/${id}/`)!
+  const rootUrl = `/${id}/`
+  const root = byUrl.get(rootUrl)
+  const rootMeta = folderIndexes.get(rootUrl) ?? root
+  if (!rootMeta?.title) throw Error(`Missing area metadata: ${rootUrl}`)
+  const entryUrl = areaEntries.get(rootUrl) ?? rootUrl
   const groups = new Map<string, NavGroup>()
   const subgroups = new Map<string, Map<string, NavSubgroup>>()
   for (const page of entries) {
-    if (!page.url.startsWith(root.url) || page === root) continue
-    const path = page.url.slice(root.url.length, -1)
+    if (!page.url.startsWith(rootUrl) || page.url === rootUrl) continue
+    const path = page.url.slice(rootUrl.length, -1)
     const folder = path.split('/')[0]
-    const indexPath = `${root.url}${folder}/`
+    const indexPath = `${rootUrl}${folder}/`
     const index = byUrl.get(indexPath)
     const meta = folderIndexes.get(indexPath) ?? index
     const nested =
@@ -78,7 +91,7 @@ function area(id: string) {
       else group.links.unshift(page.key)
     } else if (subfolder) {
       const bySubgroup = subgroups.get(en) ?? new Map<string, NavSubgroup>()
-      const subPath = `${root.url}${folder}/${subfolder}/`
+      const subPath = `${rootUrl}${folder}/${subfolder}/`
       const subMeta = folderIndexes.get(subPath)
       const sub = bySubgroup.get(subfolder) ?? {
         en: subMeta?.title ?? subfolder.replaceAll('-', ' '),
@@ -97,20 +110,21 @@ function area(id: string) {
   }
   return {
     id,
-    url: root.url,
-    en: root.title,
-    description: root.description,
+    url: entryUrl,
+    en: rootMeta.title,
+    description: rootMeta.description,
     groups: [...groups.values()].sort((a, b) => a.order - b.order),
   }
 }
 
 export const domains = ['brand', 'marketing', 'product'].map(area)
+export const ai = area('ai')
 export const resources = area('resources')
-const areas = [...domains, resources]
+const areas = [...domains, ai, resources]
 
 export function domainFor(key: string) {
   const url = docUrl(key)
-  return areas.find((d) => url.startsWith(d.url))!
+  return areas.find((d) => url.startsWith(`/${d.id}/`))!
 }
 
 // Only the former home and /docs/ entry points interpret a hash as a page.
@@ -119,7 +133,7 @@ const oldGroups = new Map(
     overview: '/',
     start: '/resources/',
     'brand-system': '/brand/',
-    'brand-ui': '/marketing/',
+    'brand-ui': '/marketing/get-started/',
     components: '/product/',
     foundations: '/product/foundations/',
     objects: '/product/objects/',
@@ -139,6 +153,8 @@ const legacyAliases = new Map([
   ['brand-layout', 'design-tokens'],
   ['icons', 'brand-icons'],
   ['interaction', 'accessibility'],
+  ['marketing', '/marketing/get-started/'],
+  ['reference-pages', 'ui-contexts'],
 ])
 
 export function legacyUrl(raw: string, preferred?: string | null) {

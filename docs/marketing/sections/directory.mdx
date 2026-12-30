@@ -1,0 +1,25 @@
+---
+title: Directory
+description: Present a set of items with consistent fields and one destination each.
+order: 110
+icon: LayoutList
+---
+
+A directory answers **“What is available, and which item fits my task?”** Use it when visitors scan a bounded set of comparable items before choosing one. It can list apps, integrations, templates or resources; the section pattern stays the same while the consuming site supplies the items.
+
+Apply [industrial minimalism](/brand/primitives/introduction/#industrial-minimalism) and [engineering clarity](/brand/primitives/introduction/#engineering-clarity). Use one field order, flat rows and 1px rules. Keep the directory a preview: search, filtering, selection and live availability belong in [Product UI](/product/), not in a marketing section.
+
+## Directory grid
+
+Use a compact two-column list for a short set. Each item leads with its name, adds one sentence of purpose and ends with a short kind and one destination, so visitors can scan the set without opening every entry.
+
+<DirectoryDemo />
+
+The reference implementation leaves item data, order and destinations to the consuming application. Reuse the [Cards](/marketing/components/samples/cards/) rules when an item needs more identity detail, such as an icon, version or status. Link each item to its detail page or Product UI destination; do not copy product data-fetching or state behavior into a marketing directory.
+
+## Compose and check
+
+- Confirm every item has a name, a one-sentence purpose, metadata in the same position and one meaningful destination.
+- Keep names, identifiers and versions literal across languages, and label sample entries.
+- Do not add search, filtering, selection, pagination or availability claims; those are product interface tasks.
+- At 320, 375 and 1440 px in both themes and languages, check that long entries wrap, rows stay aligned and every link remains reachable by keyboard.

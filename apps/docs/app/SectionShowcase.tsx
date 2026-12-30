@@ -28,6 +28,45 @@ const apps = [
   { name: 'n8n', version: '1.99', category: 'Workflow automation', Icon: Workflow },
 ]
 
+const directoryItems = [
+  {
+    name: 'Landing page',
+    description: 'Introduce an offer, show evidence and name one next step.',
+    category: 'Template',
+    href: '/landing/',
+  },
+  {
+    name: 'Resource collection',
+    description: 'Find, filter and act on a list of records without losing context.',
+    category: 'Pattern',
+    href: '/product/patterns/resource-collection/',
+  },
+  {
+    name: 'Product introduction',
+    description: 'Set up a product workspace and connect a first resource.',
+    category: 'Guide',
+    href: '/product/introduction/',
+  },
+  {
+    name: 'Colors',
+    description: 'Apply semantic color roles and accessible contrast.',
+    category: 'Reference',
+    href: '/brand/primitives/colors/',
+  },
+  {
+    name: 'Shared controls',
+    description: 'Use shared controls in marketing sections.',
+    category: 'Guide',
+    href: '/marketing/components/shared-controls/',
+  },
+  {
+    name: 'App card',
+    description: 'Group application identity, version and state inside a product preview.',
+    category: 'Component',
+    href: '/product/cloud-components/app-card/',
+  },
+]
+
 function Brand({ children }: { children?: ReactNode }) {
   return (
     <span className="showcase-brand">
@@ -358,28 +397,26 @@ export function ComparisonDemo() {
   )
 }
 
-export function IntegrationsCatalogDemo() {
+export function DirectoryDemo() {
   return (
-    <section className="section-demo catalog-demo" data-w9="marketing">
+    <section className="section-demo directory-demo" data-w9="marketing">
       <div className="section-demo-copy">
-        <h3 className="section-demo-title">Browse apps and connections</h3>
+        <h3 className="section-demo-title">Find the resource that fits the task</h3>
         <p className="section-demo-lede">
-          Give each item the same fields: identity, version, purpose and one link to its detail.
+          Repeat the same fields for every item: a name, a one-sentence purpose, a kind and one
+          destination.
         </p>
-        <p className="section-demo-note">Sample catalog data.</p>
+        <p className="section-demo-note">Sample directory entries.</p>
       </div>
-      <ul className="catalog-grid">
-        {apps.map(({ name, version, category, Icon }) => (
+      <ul className="directory-grid">
+        {directoryItems.map(({ name, description, category, href }) => (
           <li key={name}>
-            <a className="catalog-item" href="/landing/#catalog">
-              <span className="showcase-icon" aria-hidden="true">
-                <Icon size={18} />
-              </span>
-              <span className="catalog-copy">
+            <a className="directory-item" href={href}>
+              <span className="directory-copy">
                 <strong>{name}</strong>
-                <small>{category}</small>
+                <small>{description}</small>
               </span>
-              <code>{version}</code>
+              <span className="directory-meta">{category}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </li>

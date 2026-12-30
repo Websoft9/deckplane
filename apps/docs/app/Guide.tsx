@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react'
-import { Download } from 'lucide-react'
-import { Websoft9Logo, Websoft9LogoStacked, Websoft9Mark, Websoft9Wordmark } from '@websoft9/brand'
 import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { documents } from '../.content'
 import type { MDXComponents } from 'mdx/types'
@@ -26,7 +24,14 @@ import { ElementGallery, PatternGallery, ElementComposition } from './Elements'
 import { DiagramGallery } from './Diagrams'
 import { EmailSignatureExample } from './TemplateExamples'
 import { BrandOverviewHero, FoldedStackCompositions, SocialCoverExample } from './BrandOverview'
-import { AssetDownload } from './AssetDownload'
+import {
+  LogoIconGallery,
+  LogoLocalizedGallery,
+  LogoLockupGallery,
+  LogoPartnerExample,
+  LogoScale,
+  LogoSymbolColorGallery,
+} from './Logos'
 import { SectionSources } from './SectionSources'
 import { HeroDemo } from './HeroExamples'
 import { FaqDemo, FeatureGridDemo, PricingDemo } from './SectionExamples'
@@ -43,13 +48,12 @@ import {
   FooterDemo,
   HeaderDemo,
   HowItWorksDemo,
-  IntegrationsCatalogDemo,
+  DirectoryDemo,
   LogoCloudDemo,
   ProductPreviewDemo,
   TrustSecurityDemo,
   UseCasesDemo,
 } from './SectionShowcase'
-import { fileStem } from './asset-utils'
 
 const { terms } = shared
 const { context: modes, dark, light, text, space } = design
@@ -174,17 +178,6 @@ export function ContextComparison({ zh }: { zh: boolean }) {
   )
 }
 
-const logoDimensions: Record<string, { width: number; height: number }> = {
-  '/websoft9.svg': { width: 508, height: 128 },
-  '/mark.svg': { width: 118, height: 128 },
-  '/websoft9-stacked.svg': { width: 380, height: 270 },
-  '/websoft9-wordmark.svg': { width: 360, height: 66 },
-  '/websoft9-black.svg': { width: 508, height: 128 },
-  '/websoft9-white.svg': { width: 508, height: 128 },
-  '/mark-black.svg': { width: 118, height: 128 },
-  '/mark-white.svg': { width: 118, height: 128 },
-}
-
 function guideBlocks(page: string, zh: boolean) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   const instant = '2026-05-14T08:30:00Z'
@@ -197,6 +190,7 @@ function guideBlocks(page: string, zh: boolean) {
     Pattern: () => <Pattern id={page} zh={zh} />,
     ObjectGuide: () => <ObjectGuide page={page} zh={zh} />,
     LocaleExamples: () => <LocaleExamples page={page} />,
+    CampaignLocalization: () => <LocaleExamples page="brand-localization" />,
     Capitalization: () => <BrandGuide page="brand-style" zh={zh} />,
     Blocks: () => <BrandGuide page="brand-blocks" zh={zh} />,
     CompareUI: () => <BrandGuide page="ui-contexts" zh={zh} />,
@@ -228,7 +222,7 @@ function guideBlocks(page: string, zh: boolean) {
     ProductPreviewDemo,
     CustomerProofDemo,
     ComparisonDemo,
-    IntegrationsCatalogDemo,
+    DirectoryDemo,
     TrustSecurityDemo,
     CardsSample,
     PricingDisplaySample,
@@ -241,203 +235,12 @@ function guideBlocks(page: string, zh: boolean) {
         </p>
       </>
     ),
-    LogoGallery: () => {
-      const download = (href: string, en: string, zhLabel: string) => (
-        <AssetDownload
-          className="logo-download"
-          href={href}
-          fileName={fileStem(href.slice(1))}
-          {...logoDimensions[href]}
-          name={en}
-          ariaLabel={t(`Download ${en}`, `下载${zhLabel}`)}
-          title={t('Download logo', '下载标志')}
-        >
-          <Download size={20} aria-hidden="true" />
-        </AssetDownload>
-      )
-      const tile = (
-        key: string,
-        title: string,
-        note: string | null,
-        href: string,
-        en: string,
-        zhLabel: string,
-        preview: ReactNode,
-        dark = false,
-      ) => (
-        <figure className="logo-tile" key={key}>
-          <div
-            className={`logo-stage${dark ? ' is-dark' : ''}`}
-            style={{
-              background: dark ? palette.dark.surface.$value.hex : palette.light.surface.$value.hex,
-            }}
-          >
-            {preview}
-            {download(href, en, zhLabel)}
-          </div>
-          <figcaption>
-            <strong>{title}</strong>
-            {note ? <span>{note}</span> : null}
-          </figcaption>
-        </figure>
-      )
-      return (
-        <>
-          <div className="logo-primary">
-            <figure className="logo-tile">
-              <div className="logo-stage" style={{ background: palette.light.surface.$value.hex }}>
-                <Websoft9Logo width={200} height={50} title="Websoft9" />
-                {download('/websoft9.svg', 'horizontal logo', '横版标志')}
-              </div>
-              <figcaption>
-                <strong>{t('Horizontal lockup', '横版组合')}</strong>
-                <span>{t('Primary form on light surfaces.', '浅色背景上的主要形态。')}</span>
-              </figcaption>
-            </figure>
-            <figure className="logo-tile">
-              <div
-                className="logo-stage is-dark"
-                style={{
-                  background: palette.dark.surface.$value.hex,
-                  color: palette.dark.ink.$value.hex,
-                }}
-              >
-                <span className="logo-dark-lockup">
-                  <Websoft9Mark width={40} height={43} />
-                  <span>Websoft9</span>
-                </span>
-                {download('/mark.svg', 'symbol', '图形标志')}
-              </div>
-              <figcaption>
-                <strong>{t('On dark surfaces', '深色背景')}</strong>
-                <span>{t('Gradient symbol with high-contrast text.', '渐变图形搭配高对比文字。')}</span>
-              </figcaption>
-            </figure>
-          </div>
-          <h2>{t('Lockups', '组合形态')}</h2>
-          <div className="logo-variants">
-            {tile(
-              'stacked',
-              t('Stacked', '上下排列'),
-              t('Square and vertical layouts.', '方形与竖向布局。'),
-              '/websoft9-stacked.svg',
-              'stacked logo',
-              '上下排列标志',
-              <Websoft9LogoStacked width={120} height={85} title="Websoft9" />,
-            )}
-            {tile(
-              'wordmark',
-              t('Wordmark', '字标'),
-              t('When the symbol already appears nearby.', '图标已在附近出现时使用。'),
-              '/websoft9-wordmark.svg',
-              'wordmark',
-              '字标',
-              <Websoft9Wordmark width={176} height={32} title="Websoft9" />,
-            )}
-            {tile(
-              'symbol',
-              t('Symbol', '图形'),
-              t('Favicon, app icon and compact navigation.', '图标、应用图标和紧凑导航。'),
-              '/mark.svg',
-              'symbol logo',
-              '图形标志',
-              <Websoft9Mark width={48} height={52} title="Websoft9 symbol" />,
-            )}
-          </div>
-          <h2>{t('Color variants', '颜色版本')}</h2>
-          <div className="logo-variants is-four">
-            {tile(
-              'black',
-              t('Black', '黑色'),
-              null,
-              '/websoft9-black.svg',
-              'black horizontal logo',
-              '黑色横版标志',
-              <Websoft9Logo width={140} height={35} tone="black" title="Websoft9" />,
-            )}
-            {tile(
-              'white',
-              t('White', '白色'),
-              null,
-              '/websoft9-white.svg',
-              'white horizontal logo',
-              '白色横版标志',
-              <Websoft9Logo width={140} height={35} tone="white" title="Websoft9" />,
-              true,
-            )}
-            {tile(
-              'symbol-black',
-              t('Symbol · black', '图形 · 黑色'),
-              null,
-              '/mark-black.svg',
-              'black symbol',
-              '黑色图形',
-              <Websoft9Mark width={44} height={48} tone="black" />,
-            )}
-            {tile(
-              'symbol-white',
-              t('Symbol · white', '图形 · 白色'),
-              null,
-              '/mark-white.svg',
-              'white symbol',
-              '白色图形',
-              <Websoft9Mark width={44} height={48} tone="white" />,
-              true,
-            )}
-          </div>
-          <h2>{t('Clear space and scale', '安全留白与缩放')}</h2>
-          <div className="logo-scale">
-            {[24, 40, 64].map((size) => (
-              <div key={size}>
-                <div style={{ padding: size / 4 }}>
-                  <Websoft9Mark width={size} height={Math.round((size * 128) / 118)} />
-                </div>
-                <code>
-                  {size} px · {size / 4} px
-                </code>
-              </div>
-            ))}
-          </div>
-          <p>
-            {t(
-              'Symbol width · clear space per side. These sizes illustrate the ratio. Check legibility at the actual display size.',
-              '图形宽度 · 单侧留白。示例用于说明比例，交付前请按实际显示尺寸确认清晰度。',
-            )}
-          </p>
-          <Table
-            label={t('Logo placement', '标志应用场景')}
-            columns={zh ? ['场景', '使用方式'] : ['Context', 'Placement']}
-            rows={
-              zh
-                ? [
-                    ['官网首页', '首次出现用完整横版标志。背景复杂时放在纯色面板上。'],
-                    ['控制台导航', '空间紧凑时用图形标志。图标链接需提供“Websoft9 首页”等可访问名称。'],
-                    ['合作伙伴', '双方标志均保持原比例和独立留白。未经授权不得合成联合标识。'],
-                    ['应用市场', '第三方应用使用其自身标志，缺失时使用通用图标。'],
-                  ]
-                : [
-                    [
-                      'Website',
-                      'Introduce the full horizontal logo. Use a solid panel over busy backgrounds.',
-                    ],
-                    [
-                      'Console navigation',
-                      'Use the symbol in tight spaces. Give an icon-only link a name such as “Websoft9 home”.',
-                    ],
-                    [
-                      'Partners',
-                      'Preserve each logo’s proportions and clear space. Obtain approval before creating a combined mark.',
-                    ],
-                    [
-                      'Marketplace',
-                      'Use the app publisher’s artwork or a generic fallback for missing logos.',
-                    ],
-                  ]
-            }
-          />
-        </>
-      )
-    },
+    LogoIconGallery,
+    LogoLockupGallery,
+    LogoPartnerExample,
+    LogoLocalizedGallery,
+    LogoSymbolColorGallery,
+    LogoScale,
     ThemeComparison: () => (
       <>
         <div className="w9-grid">

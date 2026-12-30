@@ -4,22 +4,30 @@ order: 5
 icon: LayoutGrid
 ---
 
-One [section](/marketing/sections/) answers one visitor question and hands off to the next. It owns its internal layout, heading and responsive stacking; the [template](/marketing/templates/layout/) owns the order of sections.
+One [section](/marketing/sections/) answers one visitor question and hands off to the next. It owns its internal layout, heading and responsive stacking; the page order lives here.
 
 ## Section structure
 
 Lead with a heading that states the question or outcome. Follow with the evidence that supports it, such as a description, product preview, capability grid or comparison. End with one primary action placed near the claim it supports. Do not repeat the primary call to action in every section.
 
+## Page composition
+
+Use the [marketing page](/landing/) as the reference composition: Header, Hero, Feature grid, Pricing, FAQ, CTA and Footer. Optional sections from the [15-type section set](/marketing/sections/) fill specific visitor questions without turning every page into the same list. Keep one Header and Footer per page, one Hero that states the outcome and one primary destination above the fold. Place evidence before the comparison and answer limits before the final CTA. Keep the page short enough to reach its primary action without repeating the same argument.
+
 ## Section order
 
-Use the order in the [template layout](/marketing/templates/layout/#landing-page-composition): Header and Hero introduce the outcome; Logo cloud, Feature grid, How it works, Use cases and Product preview explain the offer; Customer proof and Trust & security add evidence; Pricing and Comparison show cost and options; Integrations / App catalog shows what connects; FAQ states limits; CTA names the next step and Footer keeps supporting links reachable. Keep each section self-contained so a template can change campaign order without rewriting its content.
+Use this order as a selection guide, not a fixed template: Header and Hero introduce the outcome; Logo cloud, Feature grid, How it works, Use cases and Product preview explain the offer; Customer proof and Trust & security add evidence; Pricing and Comparison show cost and options; Directory shows what is available; FAQ states limits; CTA names the next step and Footer keeps supporting links reachable. Keep each section self-contained so a campaign can reorder sections without rewriting its content.
 
 ## Internal layout and breakpoints
 
 Use `w9-grid` for equal columns and `w9-row` for wrapping actions. Keep the heading and action above supporting detail on narrow screens and preserve comparison order when the grid stacks. Use the container, spacing and density rules in [foundations layout](/marketing/foundations/layout/).
 
-**Check:** Hide the section headings and read the content. Can you still tell which question each section answers and where its primary link leads?
+## Hand off to Product UI
+
+End the marketing page at the choice: the named destination carries the selected app, plan or language into [Product UI](/product/). Do not add configuration fields, payment steps or irreversible actions to the page. Verify the destination matches the promise and the CTA label.
 
 ## Record the source
 
-Keep one structured record for each layout variant: provider, source URL or repository path, revision, license, adaptation (`original`, `theme`, `style`, `composition` or `custom`) and status (`local-example`, `candidate`, `adapted` or `adopted`). Check the license and redistribution terms before adapting a third-party layout. Sections are guidance and reference implementations only; Deckplane does not distribute them as package exports or registry items, so adapt the reference in the consuming site.
+Local reference implementations do not need a source record. When a layout is adapted from a third party, record its provider, source URL or repository path, revision, license, adaptation (`theme`, `style`, `composition` or `custom`) and status (`candidate`, `adapted` or `adopted`) in the page frontmatter `sources` and render it with `<SectionSources />`. Keep records only for third-party adaptations. Check the license and redistribution terms before adapting a third-party layout. Sections are guidance and reference implementations only; Deckplane does not distribute them as package exports or registry items, so adapt the reference in the consuming site.
+
+**Check:** Hide the section headings and read the content. Can you still tell which question each section answers and where its primary link leads? At 375 px, follow the primary action from the first screen and from the final CTA: both arrive at the same destination with the visitor’s choice preserved.

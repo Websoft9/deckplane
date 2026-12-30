@@ -209,7 +209,7 @@ export function Landing({ t }: PageProps) {
       </main>
       <Footer>
         <Wordmark />
-        <a href="/resources/reference-pages/">{t('Design system', '设计系统')}</a>
+        <a href="/marketing/get-started/">{t('Marketing UI', '营销界面')}</a>
       </Footer>
     </div>
   )

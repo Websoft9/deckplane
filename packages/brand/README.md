@@ -30,8 +30,14 @@ import {
 ## SVG files
 
 - `websoft9.svg` — horizontal full color
+- `websoft9-zh.svg` — Chinese localized horizontal lockup
 - `websoft9-stacked.svg` — stacked full color
+- `websoft9-stacked-black.svg` / `websoft9-stacked-white.svg` — stacked black or white
 - `websoft9-wordmark.svg` — wordmark full color
 - `websoft9-black.svg` / `websoft9-white.svg` — horizontal black or white
-- `mark.svg` — symbol full color
-- `mark-black.svg` / `mark-white.svg` — symbol black or white
+- `mark.svg` — square 128 × 128 symbol, full color, transparent background
+- `mark-black.svg` / `mark-white.svg` — square 128 × 128 symbol, black or white, transparent background
+- `mark-blue-300.svg`, `mark-blue-500.svg`, `mark-blue-600.svg`, `mark-blue-800.svg`, `mark-blue-950.svg` — square solid Blue scale symbol variants
+- `mark-white-on-blue-600.svg` / `mark-white-on-blue-950.svg` — white symbol on a square Blue 600 or Blue 950 background
+- `mark-black-on-blue-100.svg` / `mark-black-on-blue-200.svg` — black symbol on a square Blue 100 or Blue 200 background
+- `*-rounded.svg` variants — the same symbol-on-color tiles with rounded corners for app icons

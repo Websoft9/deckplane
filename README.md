@@ -4,7 +4,7 @@ Websoft9 shares design tokens, components and page layouts across its website, c
 
 Documentation is English-only. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration.
 
-The three navigation areas are Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Shared tools and release notes live at `/resources/`. The [navigation](apps/docs/app/navigation.ts) follows the content folders. Link to the canonical component API when another area uses the same control.
+The three UI navigation areas are Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). The global AI entry (`/ai/`) brings together AI experience design and workflows for maintaining and consuming Deckplane with AI. Shared tools and release notes live at `/resources/`. The [navigation](apps/docs/app/navigation.ts) follows the content folders. Link to the canonical component API when another area uses the same control.
 
 ![Design system overview](tests/docs.spec.ts-snapshots/overview-linux.png)
 
@@ -18,7 +18,7 @@ pnpm install --frozen-lockfile
 pnpm dev                         # http://localhost:3000
 ```
 
-Or use the grouped shortcuts: run `make help` to list them, `make dev` for the documentation site and `make storybook` for the component explorer on port 6006. After editing package sources, run `make prepare` (or `pnpm prepare:site`) to rebuild packages and registry entries.
+Or use the grouped shortcuts: run `make help` to list them, `make dev` for the documentation site and `make storybook` for the component explorer on port 6006. Override the documentation port with `make dev port=9003` (or `PORT=9003 make dev`). After editing package sources, run `make prepare` (or `pnpm prepare:site`) to rebuild packages and registry entries.
 
 External apps use local connector files. Run `make connectors` to check their status, and `make connector NAME=cloudflare` (or `npm`, `github`, `all`) to create `.secrets/.env.<name>` from the tracked templates in `config/connectors/`. Fill in credentials locally; `.secrets/` is ignored by Git.
 
@@ -61,7 +61,7 @@ pnpm exec serve apps/docs/out -l 4173
 
 Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/product/installation/), [dashboard](http://localhost:4173/product/templates/dashboard/), [registry](http://localhost:4173/resources/registry/) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header to change theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
 
-Under [Templates → Reference pages](http://localhost:4173/resources/reference-pages/), choose an app on the [landing page](http://localhost:4173/landing/) and configure it in the [console](http://localhost:4173/applications/). Try **Failed → Manage → Retry deployment** for Nextcloud. Reload to restore the sample data. The Storybook reference stories embed these pages; run `pnpm dev` on port 3000 alongside `pnpm storybook` for local development.
+Open **Marketing UI → Get started → Demos** and choose the [landing page demo](http://localhost:4173/landing/) card, or open the [application console demo](http://localhost:4173/applications/) from **Product UI → Templates → Application console demo**. Choose an app on the landing page and configure it in the console. Try **Failed → Manage → Retry deployment** for Nextcloud. Reload to restore the sample data. The Storybook reference stories embed these pages; run `pnpm dev` on port 3000 alongside `pnpm storybook` for local development.
 
 Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the static site and a local installation kit with package tarballs and agent skills.
 
@@ -79,7 +79,7 @@ Run **Verify design system** manually on `main` to refresh the preview. Pull req
 2. Enter `version` (for example `v1.2.3` or `v1.2.3-rc.1`). Optional `notes` appear above the generated notes. Select `prerelease` to mark the GitHub Release as a pre-release. **Pre-releases still deploy to production.** Select `publish_npm` to run Changesets afterwards; it uses the package versions in the repository.
 3. Click **Run workflow**. The workflow checks the version, tag, tests, consumer installation, build and e2e results. It rejects conflicting tags and published versions before deployment. A failed gate leaves production, tags and releases unchanged.
 
-After verification, the workflow checks `release-manifest.json` against the requested tag and source commit, deploys the tested files to [production](https://design.websoft9.com), creates the tag on the verified commit if needed and publishes the GitHub Release. The notes link the source and build run and list the workspace package versions. A matching draft gets the version as its title and the newly prepared notes as its body. The run summary links to the release and production site.
+After verification, the workflow checks `release-manifest.json` against the requested tag and source commit, deploys the tested files to [production](https://design.websoft9.com), creates the tag on the verified commit if needed and publishes the GitHub Release. The workflow generates release notes from pending changesets and the commits since the previous release tag: package contracts, guidance changes, product areas, fixes and maintenance are grouped into reviewable copy, with the touched areas and commit links listed for each change. The notes also link the source, verified build and compare range and list the workspace package versions. Manual `notes` stay at the top. A matching draft gets the version as its title and the newly prepared notes as its body. The run summary links to the release and production site.
 
 Configure the `preview` and `production` GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs deploy access to Worker `deckplane` and its custom domain routes. See [release setup and recovery](specs/architecture.md#releases) for npm and retry details.
 
@@ -88,6 +88,13 @@ For a local deployment, create the connector file, fill in the Cloudflare creden
 ```sh
 make connector NAME=cloudflare
 make deploy
+```
+
+For a local npm publish, create the npm connector, fill in a Granular Access Token with publish access to `@websoft9`, and run `make release`. The target loads `.secrets/.env.npm` into a temporary npm configuration; because `NPM_TOKEN` has a short lifetime, update it when it expires.
+
+```sh
+make connector NAME=npm
+make release
 ```
 
 ## Packages

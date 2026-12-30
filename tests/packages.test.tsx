@@ -179,7 +179,7 @@ test('llms.txt indexes main docs, all patterns and components, and API definitio
   assert.match(text, /^# Websoft9 Design System\n/)
   for (const path of [
     '/brand/',
-    '/marketing/',
+    '/marketing/get-started/',
     '/product/',
     '/resources/',
     '/brand/primitives/introduction/',

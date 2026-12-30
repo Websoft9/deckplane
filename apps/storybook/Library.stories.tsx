@@ -82,6 +82,10 @@ export const BrandOverview = {
   args: { density: 'documentation' },
   render: () => <Content id="/brand/" />,
 }
+export const BrandLogoDownloads = {
+  args: { density: 'documentation' },
+  render: () => <Guide page="brand" zh={false} />,
+}
 export const BrandCompositions = {
   args: { density: 'documentation', page: 'brand-elements' },
   argTypes: { page: { control: 'select', options: ['brand-elements', 'brand-templates'] } },

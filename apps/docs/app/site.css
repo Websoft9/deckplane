@@ -241,6 +241,12 @@ aside {
   z-index: 8;
   padding: 28px 18px;
 }
+@media (min-width: 931px) {
+  aside.ai-blank {
+    background: transparent;
+    border-right-color: transparent;
+  }
+}
 aside section {
   margin-bottom: 25px;
 }

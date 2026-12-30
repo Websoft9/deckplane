@@ -1,0 +1,47 @@
+---
+title: For consumers
+order: 10
+icon: UserRound
+---
+
+Use Marketing UI in the sites and campaigns that consume Deckplane. Marketing UI covers discovery, comparison and choice, then hands configuration to [Product UI](/product/). Shared values come from [Brand](/brand/); this guide covers installing the packages and composing a page.
+
+## Install the packages
+
+Use React 19 with `@websoft9/ui`, `@websoft9/styles` and the required peer dependency `@fontsource-variable/inter`. Before the first npm release, run `pnpm consumer` in this repository to test the packages locally in `dist/consumer`.
+
+Marketing sections are not distributed as a package. Use the [section guidance](/marketing/sections/) to compose the page and adapt its reference markup locally.
+
+## Compose a landing page
+
+Load Inter before the theme, then set the marketing context on the page or section. Use shared controls for actions and compose the section markup in the consuming site.
+
+```tsx
+import '@fontsource-variable/inter'
+import '@websoft9/styles/theme.css'
+import { Button } from '@websoft9/ui'
+
+export default function Landing() {
+  return <main data-w9="marketing">
+    <section className="w9-hero">
+      <h1>Explore apps</h1>
+      <p>Compare templates before deploying.</p>
+      <Button asChild><a href="/landing/#catalog">Browse apps</a></Button>
+    </section>
+  </main>
+}
+```
+
+Use the [brand voice](/brand/editorial/voice/) for headlines and the [shared color roles](/brand/primitives/colors/#semantic-color-roles) for text and actions. Check the [layout comparison](/marketing/foundations/layout/) before adjusting spacing, and browse the [sections](/marketing/sections/) for page patterns.
+
+## From discovery to deployment
+
+Introduce the benefit with a Hero that states the outcome. Name the destination in the primary link and show a product preview that matches it.
+
+Compare options with the same fields for each item: app name, purpose and requirements. For plans, show the currency and billing period together and keep the comparison readable on a narrow screen.
+
+Try choosing Redis on the [landing page](/landing/). The console should retain Redis as the selected template. Let people review the server and configuration before confirming. If they cancel, keep their choice available. Switch to Product UI when a visitor starts configuring a deployment. Follow [the page handoff](/marketing/sections/layout/#hand-off-to-product-ui) when building the final step.
+
+[Browse the Marketing UI demos](/marketing/get-started/demos/)
+
+**Check:** At 375 px and 1440 px, follow the primary action into the console. The selected template and language stay preserved.

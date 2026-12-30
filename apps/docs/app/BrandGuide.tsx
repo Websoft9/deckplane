@@ -70,7 +70,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
           <span>Marketing UI</span>
           <strong>{t('Explore PostgreSQL', '了解 PostgreSQL')}</strong>
           <Button asChild>
-            <a href="/marketing/">{t('Explore marketing sections', '查看营销区块')}</a>
+            <a href="/marketing/get-started/">{t('Explore marketing sections', '查看营销区块')}</a>
           </Button>
         </div>
         <div data-w9="product" className="product-example w9-panel">

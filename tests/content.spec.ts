@@ -6,9 +6,14 @@ import { legacyUrl } from '../apps/docs/app/navigation'
 test('ui.context: domain-specific foundations survive reload and history', async ({ page }) => {
   await page.goto('/')
   const areas = page.locator('header .domains')
-  await expect(areas.getByRole('link')).toHaveText(['Brand', 'Marketing UI', 'Product UI'])
+  await expect(areas.getByRole('link')).toHaveText(['Brand', 'Marketing UI', 'Product UI', 'AI'])
   await areas.getByText('Marketing UI').press('Enter')
-  await page.locator('.topic-list').getByText('Colors', { exact: true }).click()
+  await expect(page).toHaveURL(/\/marketing\/get-started\/$/)
+  await expect(page.locator('.doc > h1')).toHaveText(
+    pages.find((page) => page.url === '/marketing/get-started/')!.title,
+  )
+  await page.locator('aside').getByRole('button', { name: 'Toggle Foundations' }).click()
+  await page.locator('aside').getByText('Colors', { exact: true }).click()
   await expect(page).toHaveURL(/\/marketing\/foundations\/colors\/$/)
   await page.reload()
   await expect(areas.locator('[aria-current]')).toHaveText('Marketing UI')
@@ -38,7 +43,6 @@ test('header Resources menu and single-row footer expose contribute links', asyn
   await trigger.click()
   const menu = page.getByRole('menu', { name: 'Resources' })
   await expect(menu.getByRole('menuitem')).toHaveText([
-    'Reference pages',
     'Registry',
     'Agent skills',
     'Product UI or Marketing UI?',
@@ -54,7 +58,6 @@ test('header Resources menu and single-row footer expose contribute links', asyn
   const sidebar = page.locator('aside')
   await expect(sidebar.getByRole('button', { name: 'Overview' })).toHaveCount(0)
   await expect(sidebar.locator('section a')).toHaveText([
-    'Reference pages',
     'Registry',
     'Agent skills',
     'Product UI or Marketing UI?',
@@ -71,6 +74,31 @@ test('header Resources menu and single-row footer expose contribute links', asyn
   ])
 })
 
+test('area sidebars link to their full-page demos', async ({ page }) => {
+  await page.goto('/marketing/get-started/')
+  const marketing = page.locator('aside')
+  const demos = marketing.getByRole('link', { name: 'Demos' })
+  await expect(demos).toHaveAttribute('href', '/marketing/get-started/demos/')
+  await demos.click()
+  await expect(page).toHaveURL(/\/marketing\/get-started\/demos\/$/)
+  const card = page.locator('.demo-card')
+  const landing = card.getByRole('link', { name: 'Landing page demo' })
+  await expect(landing).toHaveAttribute('href', '/landing/')
+  await expect(card.locator('img')).toHaveAttribute('src', '/demos/landing-page.png')
+  await expect(card.locator('img')).toBeVisible()
+  await expect(card).not.toContainText('Open demo')
+  expect((await page.request.get('/demos/landing-page.png')).ok()).toBe(true)
+  await landing.click()
+  await expect(page).toHaveURL(/\/landing\/$/)
+  await page.goto('/product/')
+  const product = page.locator('aside')
+  await product.getByRole('button', { name: 'Templates', exact: true }).click()
+  const consoleLink = product.getByRole('link', { name: 'Application console demo' })
+  await expect(consoleLink).toHaveAttribute('href', '/applications/')
+  await consoleLink.click()
+  await expect(page).toHaveURL(/\/applications\/$/)
+})
+
 test('old article paths and home hashes redirect to canonical pages', async ({ page, request }) => {
   for (const [section, keys] of Object.entries(legacy)) {
     for (const key of keys) {
@@ -83,7 +111,7 @@ test('old article paths and home hashes redirect to canonical pages', async ({ p
   for (const [old, target] of [
     ['/#brand-system', '/brand/'],
     ['/#brand', '/brand/assets/logo/'],
-    ['/#brand-ui', '/marketing/'],
+    ['/#brand-ui', '/marketing/get-started/'],
     ['/#components', '/product/'],
     ['/#brand-ui/colors', '/marketing/foundations/colors/'],
     ['/docs/foundations/colors/?area=brand-ui', '/marketing/foundations/colors/'],
@@ -99,6 +127,8 @@ test('old article paths and home hashes redirect to canonical pages', async ({ p
     ['/brand/guidelines/layout/', '/brand/primitives/tokens/#choosing-page-density'],
     ['/docs/components/button/#usage', '/product/components/button/#usage'],
     ['/#button', '/product/components/button/'],
+    ['/resources/reference-pages/', '/resources/ui-contexts/'],
+    ['/marketing/templates/landing-page/', '/landing/'],
   ]) {
     await page.goto(old)
     await expect(page).toHaveURL(target)
@@ -119,7 +149,7 @@ test('Each article has an independent HTML export and title', async ({ request }
     expect(html).toContain(`href="https://github.com/Websoft9/deckplane/edit/main/docs/${page.path}"`)
     for (const [, href] of html.matchAll(/<a\b[^>]* href="([^"]+)"/g)) {
       expect(href, page.url).not.toMatch(/^\/(?:#|docs\/)|[?&]area=/)
-      if (/^\/(brand|marketing|product|resources)\//.test(href))
+      if (/^\/(ai|brand|marketing|product|resources)\//.test(href))
         expect(urls.has(href.split('#')[0]), `${page.url} → ${href}`).toBe(true)
     }
   }

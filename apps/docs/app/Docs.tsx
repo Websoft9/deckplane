@@ -1,5 +1,5 @@
 'use client'
-import { memo, useEffect, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useRef, useState } from 'react'
 import { Dialog, DropdownMenu as Drop } from 'radix-ui'
 import {
   ArrowRight,
@@ -14,13 +14,14 @@ import {
   Box,
   BookOpen,
   Folder,
+  PanelsTopLeft,
 } from 'lucide-react'
 import { Button } from '@websoft9/ui'
 import { Websoft9Mark } from '@websoft9/brand'
 import { Stack, Illustration } from './Art'
 import Link from 'next/link'
 import { pages, Content } from './catalog'
-import { domains, domainFor, legacyUrl, ancestors, resources } from './navigation'
+import { ai, demoLinks, domains, domainFor, legacyUrl, ancestors, resources } from './navigation'
 const DocumentBody = memo(Content)
 const byKey = new Map(pages.map((page) => [page.key, page]))
 function linksOf(group: { links: string[]; groups?: { links: string[] }[] }) {
@@ -134,7 +135,7 @@ export default function Docs({
         .filter((heading) => {
           const context = heading.closest('[data-w9]')
           return (
-            !heading.closest('.demo, .w9-panel, .industrial-hero') &&
+            !heading.closest('.demo, .demo-cards, .w9-panel, .industrial-hero') &&
             !heading.classList.contains('w9-title') &&
             (!context || context === document.body)
           )
@@ -218,9 +219,20 @@ export default function Docs({
     </a>
   ))
   const resourcePages = resources.groups.flatMap((g) => g.links).map((key) => byKey.get(key)!)
+  const aiLink = (
+    <a
+      key={ai.id}
+      href={ai.url}
+      aria-current={!home && domain === ai ? 'true' : undefined}
+      onClick={() => toggle(false)}
+    >
+      AI
+    </a>
+  )
   const headerLinks = (
     <nav className="domains" aria-label="Design areas">
       {areaLinks}
+      {aiLink}
       <Drop.Root>
         <Drop.Trigger asChild>
           <button
@@ -262,6 +274,7 @@ export default function Docs({
   const domainLinks = (
     <nav className="domains" aria-label="Design areas">
       {areaLinks}
+      {aiLink}
       <a
         href={resources.url}
         aria-current={!home && domain === resources ? 'true' : undefined}
@@ -352,11 +365,21 @@ export default function Docs({
         </a>
       </header>
       {menu && <button className="scrim" aria-label="Close menu" onClick={() => toggle(false)} />}
-      <aside ref={sidebar} className={menu ? 'open' : home ? 'home-menu' : ''}>
+      <aside
+        ref={sidebar}
+        className={[menu ? 'open' : home ? 'home-menu' : '', domain === ai ? 'ai-blank' : '']
+          .filter(Boolean)
+          .join(' ')}
+      >
         {domainLinks}
-        {!home && (
+        {!home && domain !== ai && (
           <nav aria-label="Topics" key={domain.id}>
-            <a className="area-title" href={domain.url} onClick={() => toggle(false)}>
+            <a
+              className="area-title"
+              href={domain.url}
+              aria-current={id === domain.url && !category ? 'page' : undefined}
+              onClick={() => toggle(false)}
+            >
               {domain.en}
             </a>
             {domain === resources ? (
@@ -417,19 +440,30 @@ export default function Docs({
                     )}
                     {!closed && (
                       <>
-                        {links.map((slug) => {
+                        {links.map((slug, index) => {
                           const { title, url, icon: Icon } = byKey.get(slug)!
                           return (
-                            <Link
-                              prefetch={false}
-                              key={slug}
-                              href={url}
-                              onClick={() => toggle(false)}
-                              aria-current={slug === id ? 'page' : undefined}
-                            >
-                              <Icon />
-                              {title === en ? 'Overview' : title}
-                            </Link>
+                            <Fragment key={slug}>
+                              <Link
+                                prefetch={false}
+                                href={url}
+                                onClick={() => toggle(false)}
+                                aria-current={slug === id ? 'page' : undefined}
+                              >
+                                <Icon />
+                                {title === en ? 'Overview' : title}
+                              </Link>
+                              {index === 0 &&
+                                (demoLinks[domain.id] ?? [])
+                                  .filter((demo) => demo.group === en)
+                                  .map(({ title: label, url: href }) => (
+                                    <a key={href} href={href} onClick={() => toggle(false)}>
+                                      <PanelsTopLeft />
+                                      {label}
+                                      <ArrowUpRight className="external" aria-hidden />
+                                    </a>
+                                  ))}
+                            </Fragment>
                           )
                         })}
                         {groups?.map((sub) => {

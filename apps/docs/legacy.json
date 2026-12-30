@@ -1,9 +1,6 @@
 {
   "brand-ui": [
-    "marketing-introduction",
     "brand-blocks",
-    "brand-localization",
-    "marketing-patterns",
     "marketing"
   ],
   "components": [

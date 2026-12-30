@@ -7,7 +7,7 @@ on:
         required: true
         type: string
       notes:
-        description: Additional notes to include before the generated release notes
+        description: Additional summary to place above the generated release notes
         type: string
       prerelease:
         description: Mark as a GitHub pre-release (still deploys to production)
@@ -80,6 +80,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
+          fetch-tags: true
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -111,17 +113,8 @@ jobs:
             exit 1
           fi
           echo "draft_id=$(jq -r '.[0].id // empty' <<< "$releases")" >> "$GITHUB_OUTPUT"
-          {
-            if [[ -n "$NOTES" ]]; then printf '%s\n\n' "$NOTES"; fi
-            printf 'Source: [`%s`](%s/%s/tree/%s) · [Verified build](%s/%s/actions/runs/%s)\n\n' \
-              "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" \
-              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-            printf 'Workspace package versions (see npm for publication status):\n\n'
-            jq -r '.packages | to_entries[] | "- `\(.key)` `\(.value)`"' "$manifest"
-            printf '\n'
-            gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
-              -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq '.body'
-          } > "$RUNNER_TEMP/release-notes.md"
+          node scripts/release-notes.mjs --tag "$TAG" --manifest "$manifest" \
+            --notes "$NOTES" --output "$RUNNER_TEMP/release-notes.md"
           bash .github/scripts/check-tag.sh
       - name: Deploy Worker static assets (production)
         run: pnpm run deploy

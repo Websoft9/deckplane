@@ -1,0 +1,49 @@
+---
+title: "AI"
+description: Design AI experiences in Websoft9 products and use AI to maintain and consume Deckplane.
+order: 0
+icon: Sparkles
+---
+
+Deckplane treats AI as a secondary assistant, not an authority. This global entry has two parts: designing AI experiences in Websoft9 products and using AI with Deckplane. Canonical guidance stays in [Brand](/brand/), [Marketing UI](/marketing/get-started/) and [Product UI](/product/); link to those pages instead of copying their rules here.
+
+## Design AI experiences
+
+Use these references when designing an AI assistant, agent, provider or AI-related workflow in a Websoft9 product. Product principles and voice live in Brand; interface patterns and the object model live in Product UI.
+
+| Topic | Canonical guidance | What it decides |
+| --- | --- | --- |
+| Principle | [Restrained AI](/brand/primitives/introduction/#restrained-ai) | Lead with state and evidence, distinguish unknown data, keep proposals separate from changes and require confirmation. |
+| Voice and terms | [Talk about AI plainly](/brand/editorial/voice/#talk-about-ai-plainly) and [Glossary](/brand/editorial/glossary/) | How the assistant speaks about its actions, limits and missing data; the distinction between an AI assistant and an AI agent. |
+| Interface template | [AI chat](/product/templates/ai-chat/) | Message log, input, busy state, evidence, proposals and confirmation in a conversation. |
+| Component | [AI chat registry item](/r/ai-chat.json) from `@websoft9/components` | Message list and caller-controlled sending; keep application data, permissions and execution in the consumer. |
+| Object model | [Object catalog](/product/objects/catalog/) for `ai-provider` and `agent`, and [Relationships](/product/objects/relations/) | Provider configuration and connectivity, agent identity and capability boundaries. |
+| Connection and recovery | [Connection testing](/product/patterns/connection-testing/) and [Failure recovery](/product/patterns/failure-recovery/) | Test providers explicitly, keep configuration independent of reachability and preserve a safe next step after failure. |
+| Accessibility and language | [Accessibility](/brand/primitives/accessibility/) and [Internationalization](/brand/primitives/internationalization/) | Keyboard, focus, reduced motion, readable labels and localized messages. |
+
+When an AI pattern is added to a product, record the canonical rule in the owning area first. Add an entry here only when the guidance or component is verified; do not present a planned capability as available.
+
+## Use AI with Deckplane
+
+Deckplane gives people and AI assistants the same published guidance. Consumer applications still own their data, routes, permissions and execution.
+
+### Maintain this documentation with AI
+
+Use the repository guidance and local skills before changing published guidance or examples:
+
+1. Start with [AGENTS.md](https://github.com/Websoft9/deckplane/blob/main/AGENTS.md), [specs/master-plan.md](https://github.com/Websoft9/deckplane/blob/main/specs/master-plan.md), the applicable files under [specs/](https://github.com/Websoft9/deckplane/tree/main/specs) and the [websoft9-design](/websoft9-design.md) skill.
+2. Edit the source under `docs/` (and site code under `apps/docs/app/` when a page needs a component). Keep guidance English-only, use local sample data and preserve existing URLs and redirects. Follow [specs/governance.md](https://github.com/Websoft9/deckplane/blob/main/specs/governance.md) for review evidence and release impact.
+3. Never hand-edit generated files. Run `pnpm prepare:site` after changing guidance or data, and include generated token and asset updates with their sources. Add a changeset for public package changes and record third-party references with provider, revision, license and adaptation metadata.
+4. Validate changes with `pnpm test`, `pnpm consumer`, `pnpm build` and `pnpm e2e`; run `pnpm check:governance` when checking generated assets and changesets. Review screenshot changes before accepting them and report checks by page section or rule ID.
+
+### Consume the design system with AI
+
+Point coding assistants and agents at the published guidance and structured data for the target release:
+
+1. Start with [Agent skills](/resources/skills/). Download the matching `SKILL.md` files, such as [websoft9-design](/websoft9-design.md), before generating or reviewing Websoft9 UI.
+2. Use [`/llms.txt`](/llms.txt) as the index of documentation, patterns, components, catalogs and assets. In a checkout or installation kit, read the same Markdown and MDX under `docs/` so the agent sees the full source guidance.
+3. Read machine-readable contracts before coding: [component catalog](/component-catalog.json), [object catalog](/object-catalog.json), [pattern catalog](/pattern-catalog.json), [registry](/registry.json), [design tokens](/design.json), [CSS variables](/tokens.css) and [theme CSS](/theme.css). Use `/r/<name>.json` for a component API.
+4. Check [`/release-manifest.json`](/release-manifest.json) and match its package versions, catalogs and assets to the consumer's lockfile or copied registry revision before mixing guidance from different releases.
+5. Verify installed exports and types, keep credentials, authentication and mutations outside Deckplane and keep examples local. Follow [Product installation](/product/installation/) when adding packages to a consumer.
+
+**Check:** Can an assistant find the canonical rule from this page, identify the release it is using and avoid inventing an AI pattern or claiming an unreleased capability?

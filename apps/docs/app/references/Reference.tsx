@@ -21,10 +21,13 @@ export function Reference({ product }: { product: boolean }) {
     document.documentElement.lang = zh ? 'zh-CN' : 'en'
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark, zh])
+  const back = product
+    ? { href: '/product/templates/', en: 'Templates', zh: '模板' }
+    : { href: '/marketing/get-started/', en: 'Marketing UI', zh: '营销界面' }
   return (
     <div className="reference" data-w9={product ? 'product' : 'marketing'}>
       <div className="ref-tools" data-w9="product">
-        <a href="/resources/reference-pages/">← {t('Design system', '设计系统')}</a>
+        <a href={back.href}>← {t(back.en, back.zh)}</a>
         <span>{t('Interactive demo · sample data', '交互演示 · 示例数据')}</span>
         <Button
           variant="ghost"

@@ -2,15 +2,20 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 PNPM ?= pnpm
+OPENCODE_BIN ?= opencode
 CMS_SRC ?= ../www.websoft9.com/cms
 NAME ?=
 FORCE ?= 0
+PORT ?= 3000
+ifneq ($(port),)
+PORT := $(port)
+endif
 
 CLOUDFLARE_ENV := set -a && . $(CURDIR)/.secrets/.env.cloudflare && set +a
 CLOUDFLARE_REQUIRED := @test -f .secrets/.env.cloudflare || (echo "Missing .secrets/.env.cloudflare; run: make connector NAME=cloudflare"; exit 1)
 
 .PHONY: help install dev storybook prepare test e2e build deploy serve consumer bundle \
-	changeset release cms check-cms connectors connector clean
+	changeset release cms check-cms connectors connector clean clear-opencode
 
 ##@ Help
 help: ## Show available commands
@@ -18,14 +23,14 @@ help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*?## "} \
 		/^##@/ { printf "\n\033[1;35m▸ %s\033[0m\n", substr($$0, 5); next } \
 		/^[a-zA-Z0-9_-]+:.*?## / { printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
-	@printf "\n  Connector example: \033[2mmake connector NAME=cloudflare\033[0m\n"
+	@printf "\n  Examples: \033[2mmake dev port=9003\033[0m · \033[2mmake connector NAME=cloudflare\033[0m\n"
 
 ##@ Development
 install: ## Install workspace dependencies
 	$(PNPM) install
 
-dev: ## Start local documentation site (http://localhost:3000)
-	$(PNPM) dev
+dev: ## Start local documentation site (default http://localhost:3000; override with port=9003)
+	PORT=$(PORT) $(PNPM) dev
 
 storybook: ## Start Storybook component explorer (http://localhost:6006)
 	$(PNPM) storybook
@@ -61,8 +66,26 @@ bundle: ## Package the static site and local installation kit in dist/
 changeset: ## Create a changeset for public package changes
 	$(PNPM) changeset
 
-release: ## Test and publish packages through Changesets
-	$(PNPM) release
+release: ## Test and publish packages through Changesets (uses .secrets/.env.npm when present)
+	@set -e; \
+	if [ -f .secrets/.env.npm ]; then \
+		set -a; . ./.secrets/.env.npm; set +a; \
+		if [ -z "$${NPM_TOKEN:-}" ]; then \
+			echo "NPM_TOKEN is empty in .secrets/.env.npm; fill it before releasing."; \
+			exit 1; \
+		fi; \
+		registry="$${NPM_REGISTRY:-https://registry.npmjs.org/}"; \
+		authpath="$${registry#*://}"; \
+		case "$$authpath" in */) ;; *) authpath="$$authpath/" ;; esac; \
+		config="$$(mktemp)"; \
+		trap 'rm -f "$$config"' EXIT; \
+		printf 'registry=%s\n//%s:_authToken=%s\n' "$$registry" "$$authpath" "$$NPM_TOKEN" > "$$config"; \
+		echo "Using npm connector: $$registry ($${NPM_SCOPE:-@websoft9})"; \
+		NPM_CONFIG_REGISTRY="$$registry" NPM_CONFIG_USERCONFIG="$$config" $(PNPM) release; \
+	else \
+		echo "No .secrets/.env.npm found; using the current npm login or environment (run: make connector NAME=npm)"; \
+		$(PNPM) release; \
+	fi
 
 ##@ Website Integration
 cms: ## Generate website integration files from the website CMS source
@@ -123,6 +146,9 @@ connector: ## Create connector env file(s): make connector NAME=cloudflare|npm|g
 	echo "Fill in the environment variables. These files are ignored by .gitignore; do not commit them."
 
 ##@ Cleanup
+clear-opencode: ## List OpenCode sessions and delete all after confirmation
+	@OPENCODE_BIN="$(OPENCODE_BIN)" node scripts/clear-opencode.mjs
+
 clean: ## Remove local build outputs, test artifacts and generated package builds
 	rm -rf apps/docs/out apps/docs/.next apps/docs/public dist test-results playwright-report \
 		packages/ui/dist packages/components/dist packages/blocks/dist

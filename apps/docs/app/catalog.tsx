@@ -12,7 +12,6 @@ import {
   Checkbox,
 } from '@websoft9/ui'
 import * as Cloud from '@websoft9/components'
-import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from './MarketingReference'
 import {
   House,
   Rocket,
@@ -58,55 +57,79 @@ import {
   ShieldAlert,
   Workflow,
   Activity,
+  AppWindow,
+  BadgeDollarSign,
+  Briefcase,
+  Building2,
+  CircleHelp,
+  Columns2,
+  Grid3X3,
+  LayoutList,
+  ListOrdered,
+  PanelBottom,
+  Quote,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import registryNames from '../public/items.json'
-import shared from '../.content/shared.json'
-import { localized } from './localized'
 import { CpuReadings } from './CpuReadings'
+import { DemoCards } from './DemoCards'
 import { Article, Guide, AppIdentity } from './Guide'
 import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
 import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
 
-const { positioning } = shared
 const icons: Record<string, LucideIcon> = {
   Accessibility,
   Activity,
   AlignLeft,
+  AppWindow,
+  BadgeDollarSign,
   Bell,
   Blend,
   Blocks,
   BookOpen,
   Box,
+  Briefcase,
+  Building2,
   CalendarClock,
   CaseSensitive,
+  CircleHelp,
   CloudIcon,
   CodeXml,
+  Columns2,
   Compass,
   Feather,
+  Grid3X3,
   History,
   House,
   Image,
   Languages,
   LayoutDashboard,
   LayoutGrid,
+  LayoutList,
   ListChecks,
+  ListOrdered,
   MessagesSquare,
   MousePointer2,
   MousePointerClick,
   MoveHorizontal,
   Package,
   Palette,
+  PanelBottom,
   PanelTop,
   PanelsTopLeft,
   PenLine,
+  Quote,
   Rocket,
   Server,
   Shapes,
   ShieldAlert,
+  ShieldCheck,
   ShoppingBag,
+  Sparkles,
   SquareCheck,
   Table2,
   Tag,
@@ -290,70 +313,6 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
   <DeploymentStatus status="Running" />
 </AppCard>`,
   ],
-  marketing: [
-    (zh) => (
-      <div data-w9="marketing" className="marketing-example">
-        <Header brand="Websoft9">
-          <a href="/product/templates/marketplace/">{zh ? '应用' : 'Apps'}</a>
-        </Header>
-        <Hero
-          title={localized(positioning.headline, zh)}
-          description={
-            zh
-              ? '查看每台服务器上的应用及其资源用量。'
-              : 'See which apps run on each server and how much capacity they use.'
-          }
-        >
-          <Button asChild>
-            <a href="/product/templates/marketplace/">{zh ? '浏览应用' : 'Browse apps'}</a>
-          </Button>
-        </Hero>
-        <h2 className="w9-title">{zh ? '工作流程' : 'How it works'}</h2>
-        <FeatureGrid
-          features={[
-            { title: zh ? '部署' : 'Deploy', body: zh ? '选择应用模板。' : 'Choose a template.' },
-            {
-              title: zh ? '监控' : 'Monitor',
-              body: zh ? '查看资源使用情况。' : 'Track resource usage.',
-            },
-          ]}
-        />
-        <h2 className="w9-title">{zh ? '定价示例' : 'Sample pricing'}</h2>
-        <Pricing
-          plans={[
-            {
-              name: zh ? '社区版' : 'Community',
-              price: zh ? '免费' : 'Free',
-              action: (
-                <a href="/product/content/formats/">{zh ? '查看价格格式' : 'View price formats'}</a>
-              ),
-            },
-          ]}
-        />
-        <FAQ
-          items={[
-            {
-              question: zh ? '可以使用自己的服务器吗？' : 'Can I use my own server?',
-              answer: zh ? '可以，连接已有服务器即可。' : 'Yes. Connect your existing server.',
-            },
-          ]}
-        />
-        <CTA title={zh ? '想了解部署步骤？' : 'Curious about deployment?'}>
-          <a href="/product/cloud-components/deployment-status/">
-            {zh ? '查看部署状态示例' : 'Explore deployment states'}
-          </a>
-        </CTA>
-        <Footer>© Websoft9</Footer>
-      </div>
-    ),
-    `<main data-w9="marketing">
-  <section className="w9-hero">
-    <h1>${localized(positioning.headline, false)}</h1>
-    <p>See which apps run on each server and how much capacity they use.</p>
-    <a href="/product/templates/marketplace/">Browse apps</a>
-  </section>
-</main>`,
-  ],
   documentation: [
     <article data-w9="documentation">
       <h2>Install the CLI</h2>
@@ -423,7 +382,7 @@ export function Content({ id }: { id: string }) {
       return (
         <>
           {' '}
-          {(id === 'dashboard' || id === 'marketing' || id === 'marketplace') && (
+          {(id === 'dashboard' || id === 'marketplace') && (
             <Button asChild variant="outline">
               <a href={id === 'dashboard' ? '/applications/' : '/landing/'}>
                 Open full reference page ↗
@@ -434,11 +393,7 @@ export function Content({ id }: { id: string }) {
           <div
             className="demo"
             data-w9={
-              id === 'marketing' || id === 'marketplace'
-                ? 'marketing'
-                : id === 'documentation'
-                  ? 'documentation'
-                  : 'product'
+              id === 'marketplace' ? 'marketing' : id === 'documentation' ? 'documentation' : 'product'
             }
           >
             {typeof preview === 'function' ? preview(false) : preview}
@@ -459,42 +414,14 @@ export function Content({ id }: { id: string }) {
             {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
               code}
           </Code>
-          {id === 'marketing' ? (
-            <p>
-              Reference implementation only. Adapt this markup and its styles in the consuming
-              site; marketing sections are not distributed as a package or registry item.
-            </p>
-          ) : (
-            <p>
-              <a href="/product/installation/">Install packages</a> ·{' '}
-              <a href="/resources/registry/">Registry</a>
-            </p>
-          )}
+          <p>
+            <a href="/product/installation/">Install packages</a> ·{' '}
+            <a href="/resources/registry/">Registry</a>
+          </p>
         </>
       )
     },
-    ReferencePages: () => (
-      <>
-        <div className="w9-grid">
-          <section className="w9-panel" data-w9="marketing">
-            <code>Marketing UI</code>
-            <h2 className="w9-title">Product landing page</h2>
-            <p>Compare apps and sample plans.</p>
-            <Button asChild>
-              <a href="/landing/">Explore apps →</a>
-            </Button>
-          </section>
-          <section className="w9-panel" data-w9="product">
-            <code>Product UI</code>
-            <h2 className="w9-title">Application management</h2>
-            <p>Filter by Failed and retry Nextcloud.</p>
-            <Button asChild>
-              <a href="/applications/">Open console →</a>
-            </Button>
-          </section>
-        </div>
-      </>
-    ),
+    DemoCards,
     RegistryCommand,
     RegistryItems: () => (
       <>

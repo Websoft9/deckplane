@@ -2,6 +2,9 @@
   "cleanUrls": [
     "/",
     "/docs/**",
+    "/ai",
+    "/ai/",
+    "/ai/**",
     "/brand",
     "/brand/",
     "/brand/**",

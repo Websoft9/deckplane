@@ -139,12 +139,47 @@ const logo = read('packages/brand/websoft9.svg')
 const symbol = logo
   .slice(logo.indexOf('<linearGradient'), logo.lastIndexOf('</svg>'))
   .trim()
+const symbolGradient = symbol.slice(0, symbol.indexOf('<path'))
+const symbolPath = /<path\b[^>]*\/>/.exec(symbol)?.[0]
+if (!symbolPath) throw Error('Missing Websoft9 mark path')
 write(
   'packages/brand/mark.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 128" shape-rendering="geometricPrecision">${symbol}</svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" shape-rendering="geometricPrecision">${symbolGradient}<g transform="translate(5 0)">${symbolPath}</g></svg>`,
 )
-for (const file of ['brand/mark.svg', 'brand/websoft9.svg', 'tokens/tokens.css', 'tokens/design.json'])
+for (const file of [
+  'brand/mark.svg',
+  'brand/websoft9.svg',
+  'brand/websoft9-zh.svg',
+  'tokens/tokens.css',
+  'tokens/design.json',
+])
   copyFileSync('packages/' + file, pub + '/' + file.split('/')[1])
+const localizedLogo = read('packages/brand/websoft9-zh.svg')
+const localizedTones = { black: '#10182d', white: '#ffffff' }
+for (const [tone, fill] of Object.entries(localizedTones)) {
+  const svg = localizedLogo
+    .replace(/<linearGradient\b[\s\S]*?<\/linearGradient>/, '')
+    .replace(/ fill="url\(#[^"]+\)"/, '')
+    .replace('<svg ', `<svg fill="${fill}" `)
+  write(`${pub}/websoft9-zh-${tone}.svg`, svg.trimEnd())
+}
+const markPath = /<path\b[^>]*\/>/.exec(read('packages/brand/mark.svg'))?.[0]
+if (!markPath) throw Error('Missing Websoft9 mark path')
+const markVariants = [
+  { file: 'mark-black.svg', fill: '#10182d', title: 'Black Websoft9 symbol' },
+  { file: 'mark-white.svg', fill: '#ffffff', title: 'White Websoft9 symbol' },
+  ...['300', '500', '600', '800', '950'].map((step) => ({
+    file: `mark-blue-${step}.svg`,
+    fill: palette.blue[step],
+    title: `Websoft9 symbol in Blue ${step}`,
+  })),
+]
+for (const { file, fill, title } of markVariants) {
+  const path = markPath.replace(/\bfill="[^"]*"/, `fill="${fill}"`)
+  const svg = `<?xml version="1.0" encoding="utf-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" role="img" aria-label="${title}" viewBox="0 0 128 128" width="128" height="128"><title>${title}</title><g transform="translate(5 0)">${path}</g></svg>`
+  write(`packages/brand/${file}`, svg)
+  write(`${pub}/${file}`, svg)
+}
 const socialCoverFile = 'social-cover-en-v1.svg'
 const socialCover = read(`docs/brand/assets/templates/${socialCoverFile}`)
   .replace(
@@ -197,6 +232,18 @@ const brandVariants = {
     height: 270,
     title: 'Websoft9',
   }),
+  'websoft9-stacked-black.svg': createElement(brand.Websoft9LogoStacked, {
+    width: 380,
+    height: 270,
+    title: 'Websoft9',
+    tone: 'black',
+  }),
+  'websoft9-stacked-white.svg': createElement(brand.Websoft9LogoStacked, {
+    width: 380,
+    height: 270,
+    title: 'Websoft9',
+    tone: 'white',
+  }),
   'websoft9-wordmark.svg': createElement(brand.Websoft9Wordmark, {
     width: 360,
     height: 66,
@@ -214,25 +261,74 @@ const brandVariants = {
     title: 'Websoft9',
     tone: 'white',
   }),
-  'mark-black.svg': createElement(brand.Websoft9Mark, {
-    width: 118,
-    height: 128,
-    title: 'Websoft9 symbol',
-    tone: 'black',
-  }),
-  'mark-white.svg': createElement(brand.Websoft9Mark, {
-    width: 118,
-    height: 128,
-    title: 'Websoft9 symbol',
-    tone: 'white',
-  }),
 }
 for (const [file, element] of Object.entries(brandVariants)) {
   const svg = `<?xml version="1.0" encoding="utf-8"?>\n${renderToStaticMarkup(element)}`
   write(`packages/brand/${file}`, svg)
   write(`${pub}/${file}`, svg)
 }
-const brandAssets = ['mark.svg', 'websoft9.svg', ...Object.keys(brandVariants)]
+const logoTileColors = [
+  {
+    slug: 'mark-white-on-blue-600',
+    label: 'White Websoft9 symbol',
+    color: 'Blue 600',
+    background: palette.blue['600'],
+    foreground: '#ffffff',
+  },
+  {
+    slug: 'mark-white-on-blue-950',
+    label: 'White Websoft9 symbol',
+    color: 'Blue 950',
+    background: palette.blue['950'],
+    foreground: '#ffffff',
+  },
+  {
+    slug: 'mark-black-on-blue-100',
+    label: 'Black Websoft9 symbol',
+    color: 'Blue 100',
+    background: palette.blue['100'],
+    foreground: '#10182d',
+  },
+  {
+    slug: 'mark-black-on-blue-200',
+    label: 'Black Websoft9 symbol',
+    color: 'Blue 200',
+    background: palette.blue['200'],
+    foreground: '#10182d',
+  },
+]
+const logoTiles = logoTileColors.flatMap(({ slug, label, color, background, foreground }) => [
+  {
+    file: `${slug}.svg`,
+    background,
+    foreground,
+    radius: 0,
+    title: `${label} on ${color}`,
+  },
+  {
+    file: `${slug}-rounded.svg`,
+    background,
+    foreground,
+    radius: 36,
+    title: `${label} on ${color}, rounded corners`,
+  },
+])
+for (const { file, background, foreground, radius, title } of logoTiles) {
+  const path = markPath.replace(/\bfill="[^"]*"/, `fill="${foreground}"`)
+  const corners = radius ? ` rx="${radius}"` : ''
+  const svg = `<?xml version="1.0" encoding="utf-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" role="img" aria-label="${title}" viewBox="0 0 160 160" width="160" height="160"><title>${title}</title><rect width="160" height="160"${corners} fill="${background}"/><g transform="translate(43.125 40) scale(0.625)">${path}</g></svg>`
+  write(`packages/brand/${file}`, svg)
+  write(`${pub}/${file}`, svg)
+}
+const brandAssets = [
+  'mark.svg',
+  ...markVariants.map(({ file }) => file),
+  'websoft9.svg',
+  'websoft9-zh.svg',
+  ...Object.keys(localizedTones).map((tone) => `websoft9-zh-${tone}.svg`),
+  ...Object.keys(brandVariants),
+  ...logoTiles.map(({ file }) => file),
+]
 const items = ['ui', 'components'].flatMap((pkg) => registryItems(pkg))
 json(
   `${pub}/items.json`,
@@ -264,8 +360,9 @@ const itemNames = new Set(items.map((item) => item.name))
 const mainDocs = [
   ['Start here', [
     ['Brand overview', '/brand/'],
-    ['Marketing UI', '/marketing/'],
+    ['Marketing UI', '/marketing/get-started/'],
     ['Product UI', '/product/'],
+    ['AI', '/ai/'],
     ['Product UI or Marketing UI?', 'ui-contexts'],
     ['Brand introduction', 'brand-introduction'],
     ['Design values', 'brand-values'],
@@ -273,7 +370,6 @@ const mainDocs = [
     ['Design tokens', 'design-tokens'],
     ['Accessibility', 'accessibility'],
     ['Product UI installation', 'installation'],
-    ['Marketing UI installation', '/marketing/get-started/installation/'],
     ['Resources', '/resources/'],
   ]],
   ['Brand', [
@@ -293,9 +389,9 @@ const mainDocs = [
     ['Image', 'brand-imagery'],
   ]],
   ['Marketing UI', [
-    ['Marketing UI introduction', 'marketing-introduction'],
-    ['From discovery to deployment', 'marketing-patterns'],
-    ['Brand localization', 'brand-localization'],
+    ['Demos', 'marketing-demos'],
+    ['For consumers', '/marketing/get-started/for-consumers/'],
+    ['For documentation maintainers', '/marketing/get-started/for-maintainers/'],
     ['Foundations', '/marketing/foundations/'],
     ['Colors', '/marketing/foundations/colors/'],
     ['Typography', '/marketing/foundations/typography/'],
@@ -304,8 +400,6 @@ const mainDocs = [
     ['Shared controls', '/marketing/components/shared-controls/'],
     ['Components', '/marketing/components/'],
     ['Sections', 'brand-blocks'],
-    ['Templates', '/marketing/templates/'],
-    ['Marketing page', 'marketing'],
   ]],
   ['Product UI', [
     ['Product UI introduction', 'product-introduction'],
@@ -324,6 +418,7 @@ const mainDocs = [
     ['Component gaps', 'object-gaps'],
     ['Business patterns', '/product/patterns/'],
     ['Templates', '/product/templates/'],
+    ['Application console demo', `${origin}/applications/`],
     ['Dashboard', 'dashboard'],
     ['Marketplace', 'marketplace'],
     ['Customer portal', 'customer-portal'],
@@ -338,7 +433,6 @@ const mainDocs = [
   ['Resources', [
     ['Registry', 'registry'],
     ['Agent skills', 'skills'],
-    ['Reference pages', 'reference-pages'],
     ['Changelog', 'changelog'],
     ['Storybook', `${origin}/storybook/`],
   ]],

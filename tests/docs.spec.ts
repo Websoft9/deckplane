@@ -1,20 +1,21 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { buffer, text } from 'node:stream/consumers'
 import shared from '../apps/docs/.content/shared.json' with { type: 'json' }
-import { domains, domainFor, resources, docUrl } from '../apps/docs/app/navigation'
+import { ai, domains, domainFor, resources, docUrl } from '../apps/docs/app/navigation'
 import entries from '../apps/docs/.content/pages.json' with { type: 'json' }
 
 const { positioning } = shared
 async function revealNavLink(page: Page, key: string) {
   const domain = domainFor(key)
   const area = page.locator(`header .domains a[href="${domain.url}"]`)
-  if (domain === resources) {
+  if (domain === resources || domain === ai) {
     if (!new URL(page.url()).pathname.startsWith(domain.url)) await page.goto(domain.url)
   } else {
     if (!(await area.getAttribute('aria-current'))) await area.click()
     await expect(area).toHaveAttribute('aria-current', 'true')
   }
-  if (domain !== resources) {
+  if (domain !== resources && domain !== ai && key !== domain.url) {
     const group = domain.groups.find(
       (g) =>
         g.index === key ||
@@ -34,7 +35,10 @@ async function revealNavLink(page: Page, key: string) {
       if ((await subButton.getAttribute('aria-expanded')) === 'false') await subButton.click()
     }
   }
-  return page.locator(`aside section a[href="${docUrl(key)}"]`)
+  if (domain === ai) return page.locator(`header .domains a[href="${docUrl(key)}"]`)
+  return key === domain.url
+    ? page.locator(`aside .area-title[href="${docUrl(key)}"]`)
+    : page.locator(`aside section a[href="${docUrl(key)}"]`)
 }
 test('design.philosophy and design.principles: keep the hero and principle examples', async ({
   page,
@@ -93,7 +97,7 @@ test('brand.identity keeps the approved definition and the two domains', async (
   await expect(page.locator('main')).toContainText(expected)
   for (const term of ['self-hosted', 'SaaS', 'AI applications', 'servers', 'containers', 'storage', 'networks', 'cloud resources'])
     await expect(page.locator('main')).toContainText(term)
-  await page.goto('/marketing/templates/landing-page/')
+  await page.goto('/landing/')
   await expect(page.locator('main .w9-hero h1')).toHaveText(headline.en)
 })
 test('/brand opens the brand overview with all sidebar groups expanded', async ({ page }) => {
@@ -218,24 +222,81 @@ test('Brand navigation and assets', async ({ page }) => {
   for (const asset of ['websoft9', 'mark']) {
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`).first()).toBeVisible()
   }
-  await expect(page.locator('main .logo-dark-lockup svg')).toHaveCount(1)
-  const horizontalLogo = page.locator('main .logo-primary').getByRole('img', { name: 'Websoft9' })
+  const horizontalLogo = page
+    .locator('main .logo-lockup-grid')
+    .getByRole('img', { name: 'Websoft9' })
+    .first()
   await expect(horizontalLogo).toHaveAttribute('viewBox', '0 0 508 128')
-  await expect(page.locator('main .logo-dark-lockup svg')).toHaveAttribute('viewBox', '0 0 118 128')
   await expect(horizontalLogo.locator('path')).toHaveCount(9)
   await expect(page.locator('main .logo-scale svg')).toHaveCount(3)
-  await expect(page.locator('main .logo-variants .logo-tile')).toHaveCount(7)
-  await expect(page.locator('main .logo-download')).toHaveCount(9)
+  await expect(page.locator('main .logo-partner-grid .logo-tile')).toHaveCount(3)
+  await expect(page.locator('main .logo-icon-grid .logo-tile')).toHaveCount(8)
+  await expect(page.locator('main .logo-lockup-grid .logo-tile')).toHaveCount(6)
+  await expect(page.locator('main .logo-localized-grid .logo-tile')).toHaveCount(3)
+  await expect(page.locator('main .logo-color-tiles .logo-tile')).toHaveCount(8)
+  await expect(page.locator('main .logo-download')).toHaveCount(28)
   for (const asset of [
-    'websoft9-stacked',
-    'websoft9-wordmark',
-    'websoft9-black',
-    'websoft9-white',
+    'mark',
     'mark-black',
     'mark-white',
+    'mark-blue-300',
+    'mark-blue-500',
+    'mark-blue-600',
+    'mark-blue-800',
+    'mark-blue-950',
+    'websoft9',
+    'websoft9-zh',
+    'websoft9-zh-black',
+    'websoft9-zh-white',
+    'websoft9-black',
+    'websoft9-white',
+    'websoft9-stacked',
+    'websoft9-stacked-black',
+    'websoft9-stacked-white',
+    'mark-white-on-blue-600',
+    'mark-white-on-blue-950',
+    'mark-black-on-blue-100',
+    'mark-black-on-blue-200',
+    'mark-white-on-blue-600-rounded',
+    'mark-white-on-blue-950-rounded',
+    'mark-black-on-blue-100-rounded',
+    'mark-black-on-blue-200-rounded',
   ])
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
 })
+test('brand.logo downloads named partner and localized logo variants', async ({ page }) => {
+  await page.goto('/brand/assets/logo/')
+  const input = page.getByRole('textbox', { name: 'Partner name' })
+  const partner = '微聚云 & <Cloud>'
+  await input.fill(partner)
+  await expect(page.getByRole('img', { name: `Websoft9 and ${partner}` })).toHaveCount(3)
+  const dialog = page.getByRole('dialog')
+  const svgTrigger = page.getByRole('button', { name: 'Download white partner logo' })
+  await svgTrigger.press('Enter')
+  const svgReady = page.waitForEvent('download')
+  await dialog.getByRole('radio', { name: /SVG/ }).click()
+  const svg = await svgReady
+  expect(svg.suggestedFilename()).toBe('websoft9-partner-white.svg')
+  const source = await text(await svg.createReadStream())
+  expect(await page.evaluate((markup) => {
+    const document = new DOMParser().parseFromString(markup, 'image/svg+xml')
+    return document.querySelector('text')?.textContent
+  }, source)).toBe(partner)
+  await expect(svgTrigger).toBeFocused()
+
+  for (const [name, file] of [
+    ['original partner logo', 'websoft9-partner'],
+    ['black Chinese localized logo', 'websoft9-zh-black'],
+  ]) {
+    await page.getByLabel(`Download ${name}`, { exact: true }).click()
+    const pngReady = page.waitForEvent('download')
+    await dialog.getByRole('button', { name: 'Download PNG' }).click()
+    const png = await pngReady
+    expect(png.suggestedFilename()).toBe(`${file}.png`)
+    expect((await buffer(await png.createReadStream())).subarray(1, 4).toString()).toBe('PNG')
+  }
+})
+
 test('content.terms keeps app identity across views, themes and widths', async ({ page }) => {
   await page.goto('/product/templates/marketplace/')
   for (const width of [1440, 375]) {
@@ -440,7 +501,7 @@ test('brand.values, brand.style and ui.context use the English guidance', async 
   await page.goto('/brand/editorial/style/')
   await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
   await page.goto('/resources/ui-contexts/')
-  for (const href of ['/product/', '/marketing/', '/product/foundations/'])
+  for (const href of ['/product/', '/marketing/get-started/', '/product/foundations/'])
     await expect(page.locator(`.guide a[href="${href}"]`)).toBeVisible()
   for (const context of ['product', 'marketing'])
     await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
@@ -480,7 +541,7 @@ test('brand.localization follows each CTA and content.formats preserves the inst
     ['浏览应用', '你想部署什么应用？', 'zh-CN'],
     ['Explore apps', 'What will you deploy?', 'en'],
   ]) {
-    await page.goto('/marketing/get-started/localization/')
+    await page.goto('/brand/primitives/internationalization/')
     await page.getByRole('link', { name: label, exact: true }).click()
     await expect(page.locator('#catalog h2')).toHaveText(title)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
@@ -568,17 +629,43 @@ test('type.hierarchy keeps brand weights, prose column and tracking', async ({ p
   await page.goto('/product/objects/views/')
   await expect(page.locator('.w9-title').first()).toHaveCSS('font-weight', '600')
 })
+test('AI global entry references product AI guidance and AI workflows', async ({ page }) => {
+  await page.goto('/ai/')
+  await expect(page.locator('.doc > h1')).toHaveText('AI')
+  await expect(page.locator('header .domains a[href="/ai/"]')).toHaveAttribute('aria-current', 'true')
+  await expect(page.locator('aside nav[aria-label="Topics"]')).toHaveCount(0)
+  await expect(page.locator('aside.ai-blank')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Design AI experiences' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Maintain this documentation with AI' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Consume the design system with AI' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'AI chat', exact: true })).toHaveAttribute(
+    'href',
+    '/product/templates/ai-chat/',
+  )
+  await expect(page.getByRole('link', { name: 'Restrained AI' })).toHaveAttribute(
+    'href',
+    '/brand/primitives/introduction/#restrained-ai',
+  )
+  await expect(page.getByRole('link', { name: 'Agent skills' })).toHaveAttribute(
+    'href',
+    '/resources/skills/',
+  )
+})
 test('all pages render and examples work', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
   const visited = new Set<string>()
   test.setTimeout(180000)
-  for (const domain of [...domains, resources]) {
+  for (const domain of [...domains, ai, resources]) {
     if (domain === resources) await page.goto(domain.url)
     else await page.locator(`header .domains a[href="${domain.url}"]`).click()
     visited.add(domain.url)
-    await expect(page.locator('.doc > h1')).toHaveText(domain.en)
+    await expect(page.locator('.doc > h1')).toHaveText(
+      domain.id === 'marketing'
+        ? entries.find((entry) => entry.url === domain.url)!.title
+        : domain.en,
+    )
     for (const group of domain.groups) {
       if (domain !== resources) {
         const button = page.locator('aside').getByRole('button', {
@@ -636,7 +723,7 @@ test('automated accessibility checks', async ({ page }) => {
     'dialog',
     'dashboard',
     'ai-chat',
-    'marketing',
+    '/marketing/get-started/',
     'field',
     'textarea',
     'checkbox',
@@ -646,10 +733,7 @@ test('automated accessibility checks', async ({ page }) => {
   ])) {
     if (hash !== 'overview') {
       await (await revealNavLink(page, hash)).click()
-      await expect(page.locator(`aside a[href="${docUrl(hash)}"]`)).toHaveAttribute(
-        'aria-current',
-        'page',
-      )
+      await expect(page.locator('aside [aria-current="page"]')).toHaveAttribute('href', docUrl(hash))
     }
     if (hash === 'dialog') await page.getByRole('button', { name: 'View server' }).click()
     const { violations } = await new AxeBuilder({ page })
