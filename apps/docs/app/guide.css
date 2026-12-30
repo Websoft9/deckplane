@@ -556,17 +556,13 @@
   height: auto;
 }
 .logo-download {
-  position: absolute;
-  top: var(--w9-space-sm);
-  right: var(--w9-space-sm);
+  grid-column: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--w9-color-line);
+  width: 28px;
+  height: 28px;
   border-radius: var(--w9-radius-sm);
-  background: var(--w9-color-surface);
   color: var(--w9-color-primary);
 }
 .logo-download:hover {
@@ -575,13 +571,20 @@
 }
 .logo-tile figcaption {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 28px minmax(0, auto) 28px;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--w9-space-sm);
   min-width: 0;
 }
 .logo-tile figcaption strong {
+  grid-column: 2;
+  min-width: 0;
+  text-align: center;
   font-size: var(--w9-text-body);
   font-weight: 600;
   line-height: var(--w9-leading-control);
+  overflow-wrap: anywhere;
 }
 .logo-tile figcaption span {
   color: var(--w9-color-muted);
@@ -650,10 +653,6 @@
 .logo-partner-grid .logo-stage {
   aspect-ratio: 2 / 1;
   padding: var(--w9-space-sm);
-}
-.logo-localized-grid .logo-stage,
-.logo-partner-grid .logo-stage {
-  padding-block-start: calc(32px + var(--w9-space-sm));
 }
 .logo-localized-grid .logo-stage img {
   display: block;

@@ -64,12 +64,10 @@ function LogoTile({
 }) {
   return (
     <figure className="logo-tile">
-      <div className={`logo-stage${dark ? ' is-dark' : ''}`}>
-        {preview}
-        {action}
-      </div>
+      <div className={`logo-stage${dark ? ' is-dark' : ''}`}>{preview}</div>
       <figcaption>
         <strong>{title}</strong>
+        {action}
       </figcaption>
     </figure>
   )
@@ -185,10 +183,10 @@ export function LogoSymbolColorGallery({ shape }: { shape: 'square' | 'rounded' 
           <figure className="logo-tile logo-color-tile" key={`${key}-${shape}`}>
             <div className="logo-stage">
               <img src={href} width={160} height={160} alt="" />
-              {download(href, shape === 'rounded' ? `${name} with rounded corners` : name)}
             </div>
             <figcaption>
               <strong>{title}</strong>
+              {download(href, shape === 'rounded' ? `${name} with rounded corners` : name)}
             </figcaption>
           </figure>
         )
